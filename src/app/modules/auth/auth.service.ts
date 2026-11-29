@@ -8,6 +8,7 @@ import {
     IRedisForgetPasswordPayload,
     IRedisRegisterPayload,
     IResetPassword,
+    IUpdateUserProfilePayload,
     IUserRegisterPayload,
     IVerifyEmail,
 } from "./auth.interface";
@@ -441,7 +442,7 @@ const loginUserWithRefreshToken = async (token: string) => {
 // A function to fetch user profile from the database
 // ================================================================
 const getProfile = async (userId: string) => {
-    const user = await prisma.user.findUniqueOrThrow({
+    const user = await prisma.user.findUnique({
         where: {
             id: userId,
         },
@@ -661,6 +662,65 @@ const resetPassword = async (payload: IResetPassword) => {
     return { accessToken, refreshToken };
 };
 
+// ================================================================
+// A function to update profile for registered user
+// ================================================================
+const updateUserProfile = async (
+    payload: IUpdateUserProfilePayload,
+    userId: string,
+) => {
+    const { name, age, contactNo, imageUrl, imagePublicId } = payload;
+
+    // Checks if the user already exists in the system
+    const isUserExists = await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+            id: true,
+            email: true,
+            status: true,
+            isDeleted: true,
+            emailVerified: true,
+            googleId: true,
+            authProvider: true,
+        },
+    });
+
+    if (!isUserExists) {
+        throw new AppError(httpStatus.BAD_REQUEST, "user does not exists!");
+    }
+
+    // Check if the user has proper access
+    if (isUserExists.status === "BANNED") {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Suspended");
+    }
+
+    if (isUserExists.isDeleted) {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Terminated");
+    }
+
+    if (!isUserExists.emailVerified) {
+        throw new AppError(httpStatus.FORBIDDEN, "Email Not Verified!");
+    }
+
+    if (
+        isUserExists.googleId &&
+        isUserExists.authProvider === AuthProvider.GOOGLE
+    ) {
+        throw new AppError(
+            httpStatus.FORBIDDEN,
+            "User Has Account With Google!",
+        );
+    }
+
+    const user = await prisma.user.update({
+        where: { email: isUserExists.email },
+        data: { name, age, contactNo, imageUrl, imagePublicId },
+        select: { id: true, name: true, email: true, role: true },
+    });
+
+    return user;
+};
+
 export const authService = {
     registerUser,
     verifyEmail,
@@ -670,4 +730,5 @@ export const authService = {
     loginUserWithRefreshToken,
     forgetPassword,
     resetPassword,
+    updateUserProfile,
 };

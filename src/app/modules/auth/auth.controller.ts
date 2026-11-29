@@ -197,6 +197,23 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
+// ================================================================
+// A function to update profile for registered user
+// ================================================================
+const updateUserProfile = catchAsync(async (req: Request, res: Response) => {
+    const payload = req.body;
+    const userId = req.params.id as string;
+
+    const result = await authService.updateUserProfile(payload, userId.trim());
+
+    sendResponse(res, {
+        success: true,
+        statusCode: httpstatus.OK,
+        message: "Profile Updated Successfully.",
+        data: result,
+    });
+});
+
 // const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
 // const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
 
@@ -209,4 +226,5 @@ export const authController = {
     loginUserWithRefreshToken,
     forgetPassword,
     resetPassword,
+    updateUserProfile,
 };

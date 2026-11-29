@@ -40,5 +40,10 @@ router.post(
     validateResquest(UserValidation.ResetPasswordZSchema),
     authController.resetPassword,
 );
+router.patch(
+    "/me/:id",
+    auth(Role.ADMIN, Role.LANDLORD, Role.TENANT),
+    authController.updateUserProfile,
+);
 
 export const authRoutes = router;

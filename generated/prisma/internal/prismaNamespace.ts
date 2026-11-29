@@ -1235,13 +1235,15 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   age: 'age',
   contactNo: 'contactNo',
-  profilePhoto: 'profilePhoto',
   googleId: 'googleId',
   authProvider: 'authProvider',
   emailVerified: 'emailVerified',
   role: 'role',
   status: 'status',
   isDeleted: 'isDeleted',
+  needPasswordChange: 'needPasswordChange',
+  imageUrl: 'imageUrl',
+  imagePublicId: 'imagePublicId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

@@ -41,13 +41,15 @@ export type UserMinAggregateOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
-  profilePhoto: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
   emailVerified: boolean | null
   role: $Enums.Role | null
   status: $Enums.UserStatus | null
   isDeleted: boolean | null
+  needPasswordChange: boolean | null
+  imageUrl: string | null
+  imagePublicId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -59,13 +61,15 @@ export type UserMaxAggregateOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
-  profilePhoto: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
   emailVerified: boolean | null
   role: $Enums.Role | null
   status: $Enums.UserStatus | null
   isDeleted: boolean | null
+  needPasswordChange: boolean | null
+  imageUrl: string | null
+  imagePublicId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -77,13 +81,15 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   age: number
   contactNo: number
-  profilePhoto: number
   googleId: number
   authProvider: number
   emailVerified: number
   role: number
   status: number
   isDeleted: number
+  needPasswordChange: number
+  imageUrl: number
+  imagePublicId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -105,13 +111,15 @@ export type UserMinAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
-  profilePhoto?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
   role?: true
   status?: true
   isDeleted?: true
+  needPasswordChange?: true
+  imageUrl?: true
+  imagePublicId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -123,13 +131,15 @@ export type UserMaxAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
-  profilePhoto?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
   role?: true
   status?: true
   isDeleted?: true
+  needPasswordChange?: true
+  imageUrl?: true
+  imagePublicId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -141,13 +151,15 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
-  profilePhoto?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
   role?: true
   status?: true
   isDeleted?: true
+  needPasswordChange?: true
+  imageUrl?: true
+  imagePublicId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -246,13 +258,15 @@ export type UserGroupByOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
-  profilePhoto: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider
   emailVerified: boolean
   role: $Enums.Role
   status: $Enums.UserStatus
   isDeleted: boolean
+  needPasswordChange: boolean
+  imageUrl: string
+  imagePublicId: string
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -287,13 +301,15 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   age?: Prisma.IntNullableFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableFilter<"User"> | string | null
-  profilePhoto?: Prisma.StringNullableFilter<"User"> | string | null
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   isDeleted?: Prisma.BoolFilter<"User"> | boolean
+  needPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  imageUrl?: Prisma.StringFilter<"User"> | string
+  imagePublicId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
@@ -307,13 +323,15 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   age?: Prisma.SortOrderInput | Prisma.SortOrder
   contactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  profilePhoto?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  needPasswordChange?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imagePublicId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   landLord?: Prisma.LandlordOrderByWithRelationInput
@@ -330,13 +348,15 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   age?: Prisma.IntNullableFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableFilter<"User"> | string | null
-  profilePhoto?: Prisma.StringNullableFilter<"User"> | string | null
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
   role?: Prisma.EnumRoleFilter<"User"> | $Enums.Role
   status?: Prisma.EnumUserStatusFilter<"User"> | $Enums.UserStatus
   isDeleted?: Prisma.BoolFilter<"User"> | boolean
+  needPasswordChange?: Prisma.BoolFilter<"User"> | boolean
+  imageUrl?: Prisma.StringFilter<"User"> | string
+  imagePublicId?: Prisma.StringFilter<"User"> | string
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
@@ -350,13 +370,15 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   age?: Prisma.SortOrderInput | Prisma.SortOrder
   contactNo?: Prisma.SortOrderInput | Prisma.SortOrder
-  profilePhoto?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  needPasswordChange?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imagePublicId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -376,13 +398,15 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   age?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
-  profilePhoto?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderWithAggregatesFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   role?: Prisma.EnumRoleWithAggregatesFilter<"User"> | $Enums.Role
   status?: Prisma.EnumUserStatusWithAggregatesFilter<"User"> | $Enums.UserStatus
   isDeleted?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  needPasswordChange?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
+  imageUrl?: Prisma.StringWithAggregatesFilter<"User"> | string
+  imagePublicId?: Prisma.StringWithAggregatesFilter<"User"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -394,13 +418,15 @@ export type UserCreateInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
@@ -414,13 +440,15 @@ export type UserUncheckedCreateInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
@@ -434,13 +462,15 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
@@ -454,13 +484,15 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
@@ -474,13 +506,15 @@ export type UserCreateManyInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -492,13 +526,15 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -510,13 +546,15 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -533,13 +571,15 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
-  profilePhoto?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  needPasswordChange?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imagePublicId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -555,13 +595,15 @@ export type UserMaxOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
-  profilePhoto?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  needPasswordChange?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imagePublicId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -573,13 +615,15 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
-  profilePhoto?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
   role?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  needPasswordChange?: Prisma.SortOrder
+  imageUrl?: Prisma.SortOrder
+  imagePublicId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -643,13 +687,15 @@ export type UserCreateWithoutLandLordInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantCreateNestedOneWithoutUserInput
@@ -662,13 +708,15 @@ export type UserUncheckedCreateWithoutLandLordInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantUncheckedCreateNestedOneWithoutUserInput
@@ -697,13 +745,15 @@ export type UserUpdateWithoutLandLordInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneWithoutUserNestedInput
@@ -716,13 +766,15 @@ export type UserUncheckedUpdateWithoutLandLordInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUncheckedUpdateOneWithoutUserNestedInput
@@ -735,13 +787,15 @@ export type UserCreateWithoutTenantInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
@@ -754,13 +808,15 @@ export type UserUncheckedCreateWithoutTenantInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
-  profilePhoto?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
   role: $Enums.Role
   status?: $Enums.UserStatus
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
@@ -789,13 +845,15 @@ export type UserUpdateWithoutTenantInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
@@ -808,13 +866,15 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  profilePhoto?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
@@ -829,13 +889,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
-  profilePhoto?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
   role?: boolean
   status?: boolean
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: boolean
+  imagePublicId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
@@ -849,13 +911,15 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
-  profilePhoto?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
   role?: boolean
   status?: boolean
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: boolean
+  imagePublicId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -867,13 +931,15 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
-  profilePhoto?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
   role?: boolean
   status?: boolean
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: boolean
+  imagePublicId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -885,18 +951,20 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
-  profilePhoto?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
   role?: boolean
   status?: boolean
   isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: boolean
+  imagePublicId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "profilePhoto" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "needPasswordChange" | "imageUrl" | "imagePublicId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
   tenant?: boolean | Prisma.User$tenantArgs<ExtArgs>
@@ -917,13 +985,15 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string | null
     age: number | null
     contactNo: string | null
-    profilePhoto: string | null
     googleId: string | null
     authProvider: $Enums.AuthProvider
     emailVerified: boolean
     role: $Enums.Role
     status: $Enums.UserStatus
     isDeleted: boolean
+    needPasswordChange: boolean
+    imageUrl: string
+    imagePublicId: string
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1357,13 +1427,15 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly age: Prisma.FieldRef<"User", 'Int'>
   readonly contactNo: Prisma.FieldRef<"User", 'String'>
-  readonly profilePhoto: Prisma.FieldRef<"User", 'String'>
   readonly googleId: Prisma.FieldRef<"User", 'String'>
   readonly authProvider: Prisma.FieldRef<"User", 'AuthProvider'>
   readonly emailVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly role: Prisma.FieldRef<"User", 'Role'>
   readonly status: Prisma.FieldRef<"User", 'UserStatus'>
   readonly isDeleted: Prisma.FieldRef<"User", 'Boolean'>
+  readonly needPasswordChange: Prisma.FieldRef<"User", 'Boolean'>
+  readonly imageUrl: Prisma.FieldRef<"User", 'String'>
+  readonly imagePublicId: Prisma.FieldRef<"User", 'String'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }

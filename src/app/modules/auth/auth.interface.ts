@@ -56,3 +56,11 @@ export interface IResetPassword {
     otpValue: string;
     password: string;
 }
+
+export interface IUpdateUserProfilePayload {
+    name?: string;
+    age?: number;
+    contactNo?: string;
+    imageUrl?: string;
+    imagePublicId?: string;
+}
