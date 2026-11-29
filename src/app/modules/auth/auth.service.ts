@@ -39,7 +39,7 @@ const registerUser = async (payload: IUserRegisterPayload) => {
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
-        where: { email: payload.email },
+        where: { email: payload.email.trim().toLocaleLowerCase() },
         select: { id: true, email: true },
     });
 
@@ -105,7 +105,7 @@ const verifyEmail = async (payload: IVerifyEmail) => {
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
-        where: { email },
+        where: { email: payload.email.trim().toLocaleLowerCase() },
         select: { id: true, email: true },
     });
 
@@ -292,6 +292,26 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
                     },
                 },
             });
+
+            const templatePath = path.join(
+                process.cwd(),
+                "src/app/templates/welcome-email.ejs",
+            );
+
+            const templateData = {
+                appName: "RentNest",
+                name: user.name,
+                supportEmail: "support@rentnest.com",
+            };
+
+            const html = await ejs.renderFile(templatePath, templateData);
+
+            await transporter.sendMail({
+                from: config.email_sender,
+                to: user.email,
+                subject: "Welcome to RentNest",
+                html,
+            });
         }
     }
 
@@ -328,11 +348,11 @@ const googleLogin = async (payload: IGoogleLoginPayload) => {
 // A function to login user into the system
 // ================================================================
 const loginUser = async (payload: ILoginUser) => {
-    const { email, password } = payload;
+    const { password } = payload;
 
     // Check if the user exists
     const user = await prisma.user.findUnique({
-        where: { email },
+        where: { email: payload.email.trim().toLocaleLowerCase() },
         select: {
             id: true,
             name: true,
@@ -462,11 +482,11 @@ const getProfile = async (userId: string) => {
 // ================================================================
 const forgetPassword = async (payload: IForgetPassword) => {
     // Striping password and relations which are unavailale during registration from payload
-    const { email } = payload;
+    // const { email } = payload;
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
-        where: { email: payload.email },
+        where: { email: payload.email.trim().toLocaleLowerCase() },
         select: {
             id: true,
             email: true,
@@ -513,10 +533,10 @@ const forgetPassword = async (payload: IForgetPassword) => {
     // Cache user data in redis for email verification
     const redisPayloadKey = `forget-password-payload: ${isUserExists.email}`;
     const otpValue = crypto.randomInt(100000, 1000000).toString();
-    const redisPayload = { email, otpValue };
+    const redisPayload = { redisPayloadKey, otpValue };
 
     if (config.node_env === "development") {
-        console.log(`${redisPayload.email}: ${otpValue}`);
+        console.log(`${redisPayload.redisPayloadKey}: ${otpValue}`);
     }
 
     await redisClient.set(redisPayloadKey, JSON.stringify(redisPayload), {
@@ -541,7 +561,7 @@ const forgetPassword = async (payload: IForgetPassword) => {
 
     await transporter.sendMail({
         from: config.email_sender,
-        to: email,
+        to: isUserExists.email,
         subject: "Password Reset Request",
         html,
     });
@@ -553,11 +573,11 @@ const forgetPassword = async (payload: IForgetPassword) => {
 // A function to verify email and reset password for user
 // ================================================================
 const resetPassword = async (payload: IResetPassword) => {
-    const { email, otpValue, password } = payload;
+    const { otpValue, password } = payload;
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
-        where: { email },
+        where: { email: payload.email.trim().toLocaleLowerCase() },
         select: {
             id: true,
             email: true,
