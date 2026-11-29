@@ -61,6 +61,6 @@ export interface IUpdateUserProfilePayload {
     name?: string;
     age?: number;
     contactNo?: string;
-    imageUrl?: string;
-    imagePublicId?: string;
+    // imageUrl?: string;
+    // imagePublicId?: string;
 }

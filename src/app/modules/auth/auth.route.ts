@@ -4,6 +4,7 @@ import { auth } from "../../middlewares/auth";
 import { Role } from "../../../../generated/prisma/enums";
 import { UserValidation } from "./auth.validation";
 import { validateResquest } from "../../middlewares/validateRequest";
+import { upload } from "../../lib/multer";
 
 const router = Router();
 
@@ -41,9 +42,15 @@ router.post(
     authController.resetPassword,
 );
 router.patch(
-    "/me/:id",
+    "/me/update-profile",
     auth(Role.ADMIN, Role.LANDLORD, Role.TENANT),
     authController.updateUserProfile,
+);
+router.patch(
+    "/me/profile-image",
+    auth(Role.ADMIN, Role.LANDLORD, Role.TENANT),
+    upload.single("profileImage"),
+    authController.uploadUserProfileIMage,
 );
 
 export const authRoutes = router;

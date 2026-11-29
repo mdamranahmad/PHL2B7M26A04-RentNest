@@ -5,6 +5,7 @@ import { sendResponse } from "../../utils/sendResponse";
 import httpstatus from "http-status";
 import config from "../../config";
 import { defaultCookieOptions } from "../../config/cookie";
+import { AppError } from "../../middlewares/appError";
 
 // ================================================================
 // A function to register user into the system
@@ -202,9 +203,13 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
 // ================================================================
 const updateUserProfile = catchAsync(async (req: Request, res: Response) => {
     const payload = req.body;
-    const userId = req.params.id as string;
+    const userId = req.user?.id;
 
-    const result = await authService.updateUserProfile(payload, userId.trim());
+    if (!userId) {
+        throw new AppError(httpstatus.UNAUTHORIZED, "Please log in!");
+    }
+
+    const result = await authService.updateUserProfile(payload, userId);
 
     sendResponse(res, {
         success: true,
@@ -213,6 +218,36 @@ const updateUserProfile = catchAsync(async (req: Request, res: Response) => {
         data: result,
     });
 });
+
+// ================================================================
+// A function to upload profile picture for registered user
+// ================================================================
+const uploadUserProfileIMage = catchAsync(
+    async (req: Request, res: Response) => {
+        const payload = req.file;
+        const userId = req.user?.id;
+
+        if (!payload) {
+            throw new AppError(httpstatus.NO_CONTENT, "No image uploaded!");
+        }
+
+        if (!userId) {
+            throw new AppError(httpstatus.UNAUTHORIZED, "Please log in!");
+        }
+
+        const result = await authService.uploadUserProfileIMage(
+            payload.buffer,
+            userId,
+        );
+
+        sendResponse(res, {
+            success: true,
+            statusCode: httpstatus.OK,
+            message: "Profile Image Updated Successfully.",
+            data: result,
+        });
+    },
+);
 
 // const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
 // const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
@@ -227,4 +262,5 @@ export const authController = {
     forgetPassword,
     resetPassword,
     updateUserProfile,
+    uploadUserProfileIMage,
 };

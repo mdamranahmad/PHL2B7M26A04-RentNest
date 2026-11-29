@@ -29,6 +29,8 @@ import {
 import { googleClient } from "../../lib/googleAuth";
 import { TokenPayload } from "google-auth-library";
 import { accessRefreshTokenGenerate } from "../../utils/accessRefreshTokenGenerate";
+import { cloudinary } from "../../lib/cloudinary";
+import { UploadApiResponse } from "cloudinary";
 
 // ================================================================
 // A function to register user into the system
@@ -689,7 +691,7 @@ const updateUserProfile = async (
     payload: IUpdateUserProfilePayload,
     userId: string,
 ) => {
-    const { name, age, contactNo, imageUrl, imagePublicId } = payload;
+    const { name, age, contactNo } = payload;
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
@@ -733,12 +735,103 @@ const updateUserProfile = async (
     }
 
     const user = await prisma.user.update({
-        where: { email: isUserExists.email },
-        data: { name, age, contactNo, imageUrl, imagePublicId },
+        where: { id: isUserExists.id },
+        data: { name, age, contactNo },
         select: { id: true, name: true, email: true, role: true },
     });
 
     return user;
+};
+
+// ================================================================
+// A function to upload profile picture for registered user
+// ================================================================
+const uploadUserProfileIMage = async (buffer: Buffer, userId: string) => {
+    // Checks if the user already exists in the system
+    const isUserExists = await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+            id: true,
+            email: true,
+            status: true,
+            isDeleted: true,
+            emailVerified: true,
+            googleId: true,
+            authProvider: true,
+            imageUrl: true,
+            imagePublicId: true,
+        },
+    });
+
+    if (!isUserExists) {
+        throw new AppError(httpStatus.BAD_REQUEST, "user does not exists!");
+    }
+
+    // Check if the user has proper access
+    if (isUserExists.status === "BANNED") {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Suspended");
+    }
+
+    if (isUserExists.isDeleted) {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Terminated");
+    }
+
+    if (!isUserExists.emailVerified) {
+        throw new AppError(httpStatus.FORBIDDEN, "Email Not Verified!");
+    }
+
+    const cloudinaryResult = await new Promise<UploadApiResponse>(
+        (resolve, reject) => {
+            cloudinary.uploader
+                .upload_stream(
+                    {
+                        resource_type: "auto",
+                    },
+                    async (error, result) => {
+                        if (error) {
+                            console.log("UploadProfileImage Error: ", error);
+                            // throw new AppError(
+                            //     httpStatus.BAD_REQUEST,
+                            //     error.message,
+                            // );
+                            return reject(error);
+                        }
+
+                        if (!result) {
+                            throw new AppError(
+                                httpStatus.BAD_REQUEST,
+                                "No result from cloudinary",
+                            );
+                        }
+
+                        resolve(result);
+                    },
+                )
+                .end(buffer);
+        },
+    );
+
+    const updatedUser = await prisma.user.update({
+        where: { id: isUserExists.id },
+        data: {
+            imageUrl: cloudinaryResult.secure_url,
+            imagePublicId: cloudinaryResult.public_id,
+        },
+        select: {
+            id: true,
+            name: true,
+            email: true,
+            role: true,
+            imageUrl: true,
+            imagePublicId: true,
+        },
+    });
+
+    if (isUserExists.imagePublicId && isUserExists.imageUrl) {
+        await cloudinary.uploader.destroy(isUserExists.imagePublicId);
+    }
+
+    return updatedUser;
 };
 
 export const authService = {
@@ -751,4 +844,32 @@ export const authService = {
     forgetPassword,
     resetPassword,
     updateUserProfile,
+    uploadUserProfileIMage,
 };
+
+/**
+{
+  asset_id: 'f6baea7b5daf991ffa57e5ca1d38f763',
+  public_id: 'lhkduk4kevdqmnnzgdfe',
+  version: 1795979197,
+  version_id: '017d9c8d5899d3febb1c7295edda8f5f',
+  signature: 'a74a3439232bd9f45da711a8517a75f624692a19',
+  width: 1080,
+  height: 699,
+  format: 'jpg',
+  resource_type: 'image',
+  created_at: '2026-11-29T19:06:37Z',
+  tags: [],
+  bytes: 65636,
+  type: 'upload',
+  etag: 'ce689b22206fd005f4e6ed2f7ce5e746',
+  placeholder: false,
+  url: 'http://res.cloudinary.com/at66v6up/image/upload/v1795979197/lhkduk4kevdqmnnzgdfe.jpg',
+  secure_url: 'https://res.cloudinary.com/at66v6up/image/upload/v1795979197/lhkduk4kevdqmnnzgdfe.jpg',
+  asset_folder: '',
+  display_name: 'lhkduk4kevdqmnnzgdfe',
+  original_filename: 'file',
+  api_key: '119659977945955'
+} 
+ 
+ */
