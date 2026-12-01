@@ -52,7 +52,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/categories", categoriesRoutes);
-app.use("/api/landlord", landlordRoutes);
+app.use("/api/v1/landlord", landlordRoutes);
 app.use("/api/admin", adminRoutes);
 app.use("/api/properties", propertyRoutes);
 app.get("/api/categories", categoriesController.getAllCategories);

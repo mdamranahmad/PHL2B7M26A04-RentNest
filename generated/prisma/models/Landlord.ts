@@ -29,6 +29,15 @@ export type LandlordMinAggregateOutputType = {
   name: string | null
   email: string | null
   isDeleted: boolean | null
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean | null
+  registrationStatus: $Enums.LlRegiStatus | null
   userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -39,6 +48,15 @@ export type LandlordMaxAggregateOutputType = {
   name: string | null
   email: string | null
   isDeleted: boolean | null
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean | null
+  registrationStatus: $Enums.LlRegiStatus | null
   userId: string | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -49,6 +67,15 @@ export type LandlordCountAggregateOutputType = {
   name: number
   email: number
   isDeleted: number
+  nidNo: number
+  passportNo: number
+  drivingLicense: number
+  idFrontImageUrl: number
+  idFrontImagePublicId: number
+  idBackImageUrl: number
+  idBackImagePublicId: number
+  isIdVerified: number
+  registrationStatus: number
   userId: number
   createdAt: number
   updatedAt: number
@@ -61,6 +88,15 @@ export type LandlordMinAggregateInputType = {
   name?: true
   email?: true
   isDeleted?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
+  registrationStatus?: true
   userId?: true
   createdAt?: true
   updatedAt?: true
@@ -71,6 +107,15 @@ export type LandlordMaxAggregateInputType = {
   name?: true
   email?: true
   isDeleted?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
+  registrationStatus?: true
   userId?: true
   createdAt?: true
   updatedAt?: true
@@ -81,6 +126,15 @@ export type LandlordCountAggregateInputType = {
   name?: true
   email?: true
   isDeleted?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
+  registrationStatus?: true
   userId?: true
   createdAt?: true
   updatedAt?: true
@@ -164,6 +218,15 @@ export type LandlordGroupByOutputType = {
   name: string
   email: string
   isDeleted: boolean
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt: Date
   updatedAt: Date
@@ -195,9 +258,19 @@ export type LandlordWhereInput = {
   name?: Prisma.StringFilter<"Landlord"> | string
   email?: Prisma.StringFilter<"Landlord"> | string
   isDeleted?: Prisma.BoolFilter<"Landlord"> | boolean
+  nidNo?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  passportNo?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  drivingLicense?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idBackImageUrl?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  isIdVerified?: Prisma.BoolFilter<"Landlord"> | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFilter<"Landlord"> | $Enums.LlRegiStatus
   userId?: Prisma.StringFilter<"Landlord"> | string
   createdAt?: Prisma.DateTimeFilter<"Landlord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Landlord"> | Date | string
+  landlordApplications?: Prisma.LandlordApplicationListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   properties?: Prisma.PropertyListRelationFilter
   bookings?: Prisma.BookingsListRelationFilter
@@ -209,9 +282,19 @@ export type LandlordOrderByWithRelationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  passportNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
+  registrationStatus?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  landlordApplications?: Prisma.LandlordApplicationOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   properties?: Prisma.PropertyOrderByRelationAggregateInput
   bookings?: Prisma.BookingsOrderByRelationAggregateInput
@@ -227,8 +310,18 @@ export type LandlordWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.LandlordWhereInput | Prisma.LandlordWhereInput[]
   name?: Prisma.StringFilter<"Landlord"> | string
   isDeleted?: Prisma.BoolFilter<"Landlord"> | boolean
+  nidNo?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  passportNo?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  drivingLicense?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idBackImageUrl?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableFilter<"Landlord"> | string | null
+  isIdVerified?: Prisma.BoolFilter<"Landlord"> | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFilter<"Landlord"> | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFilter<"Landlord"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Landlord"> | Date | string
+  landlordApplications?: Prisma.LandlordApplicationListRelationFilter
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   properties?: Prisma.PropertyListRelationFilter
   bookings?: Prisma.BookingsListRelationFilter
@@ -240,6 +333,15 @@ export type LandlordOrderByWithAggregationInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  passportNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
+  registrationStatus?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -256,6 +358,15 @@ export type LandlordScalarWhereWithAggregatesInput = {
   name?: Prisma.StringWithAggregatesFilter<"Landlord"> | string
   email?: Prisma.StringWithAggregatesFilter<"Landlord"> | string
   isDeleted?: Prisma.BoolWithAggregatesFilter<"Landlord"> | boolean
+  nidNo?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  passportNo?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  drivingLicense?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  idBackImageUrl?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableWithAggregatesFilter<"Landlord"> | string | null
+  isIdVerified?: Prisma.BoolWithAggregatesFilter<"Landlord"> | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusWithAggregatesFilter<"Landlord"> | $Enums.LlRegiStatus
   userId?: Prisma.StringWithAggregatesFilter<"Landlord"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Landlord"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Landlord"> | Date | string
@@ -266,8 +377,18 @@ export type LandlordCreateInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationCreateNestedManyWithoutLandlordInput
   user: Prisma.UserCreateNestedOneWithoutLandLordInput
   properties?: Prisma.PropertyCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutLandLordInput
@@ -279,9 +400,19 @@ export type LandlordUncheckedCreateInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedCreateNestedManyWithoutLandlordInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutLandLordInput
@@ -292,8 +423,18 @@ export type LandlordUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUpdateManyWithoutLandlordNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutLandLordNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutLandLordNestedInput
@@ -305,9 +446,19 @@ export type LandlordUncheckedUpdateInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedUpdateManyWithoutLandlordNestedInput
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutLandLordNestedInput
@@ -318,6 +469,15 @@ export type LandlordCreateManyInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -328,6 +488,15 @@ export type LandlordUpdateManyMutationInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -337,6 +506,15 @@ export type LandlordUncheckedUpdateManyInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -352,6 +530,15 @@ export type LandlordCountOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
+  registrationStatus?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -362,6 +549,15 @@ export type LandlordMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
+  registrationStatus?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -372,6 +568,15 @@ export type LandlordMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
+  registrationStatus?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -396,8 +601,26 @@ export type LandlordUpdateOneRequiredWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LandlordUpdateToOneWithWhereWithoutBookingsInput, Prisma.LandlordUpdateWithoutBookingsInput>, Prisma.LandlordUncheckedUpdateWithoutBookingsInput>
 }
 
+export type LandlordCreateNestedOneWithoutLandlordApplicationsInput = {
+  create?: Prisma.XOR<Prisma.LandlordCreateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedCreateWithoutLandlordApplicationsInput>
+  connectOrCreate?: Prisma.LandlordCreateOrConnectWithoutLandlordApplicationsInput
+  connect?: Prisma.LandlordWhereUniqueInput
+}
+
+export type LandlordUpdateOneRequiredWithoutLandlordApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.LandlordCreateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedCreateWithoutLandlordApplicationsInput>
+  connectOrCreate?: Prisma.LandlordCreateOrConnectWithoutLandlordApplicationsInput
+  upsert?: Prisma.LandlordUpsertWithoutLandlordApplicationsInput
+  connect?: Prisma.LandlordWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.LandlordUpdateToOneWithWhereWithoutLandlordApplicationsInput, Prisma.LandlordUpdateWithoutLandlordApplicationsInput>, Prisma.LandlordUncheckedUpdateWithoutLandlordApplicationsInput>
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type EnumLlRegiStatusFieldUpdateOperationsInput = {
+  set?: $Enums.LlRegiStatus
 }
 
 export type LandlordCreateNestedOneWithoutPaymentInput = {
@@ -465,8 +688,18 @@ export type LandlordCreateWithoutBookingsInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationCreateNestedManyWithoutLandlordInput
   user: Prisma.UserCreateNestedOneWithoutLandLordInput
   properties?: Prisma.PropertyCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentCreateNestedManyWithoutLandLordInput
@@ -477,9 +710,19 @@ export type LandlordUncheckedCreateWithoutBookingsInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedCreateNestedManyWithoutLandlordInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutLandLordInput
 }
@@ -505,8 +748,18 @@ export type LandlordUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUpdateManyWithoutLandlordNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutLandLordNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutLandLordNestedInput
@@ -517,10 +770,124 @@ export type LandlordUncheckedUpdateWithoutBookingsInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedUpdateManyWithoutLandlordNestedInput
+  properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandLordNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutLandLordNestedInput
+}
+
+export type LandlordCreateWithoutLandlordApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutLandLordInput
+  properties?: Prisma.PropertyCreateNestedManyWithoutLandLordInput
+  bookings?: Prisma.BookingsCreateNestedManyWithoutLandLordInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutLandLordInput
+}
+
+export type LandlordUncheckedCreateWithoutLandlordApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandLordInput
+  bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutLandLordInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutLandLordInput
+}
+
+export type LandlordCreateOrConnectWithoutLandlordApplicationsInput = {
+  where: Prisma.LandlordWhereUniqueInput
+  create: Prisma.XOR<Prisma.LandlordCreateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedCreateWithoutLandlordApplicationsInput>
+}
+
+export type LandlordUpsertWithoutLandlordApplicationsInput = {
+  update: Prisma.XOR<Prisma.LandlordUpdateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedUpdateWithoutLandlordApplicationsInput>
+  create: Prisma.XOR<Prisma.LandlordCreateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedCreateWithoutLandlordApplicationsInput>
+  where?: Prisma.LandlordWhereInput
+}
+
+export type LandlordUpdateToOneWithWhereWithoutLandlordApplicationsInput = {
+  where?: Prisma.LandlordWhereInput
+  data: Prisma.XOR<Prisma.LandlordUpdateWithoutLandlordApplicationsInput, Prisma.LandlordUncheckedUpdateWithoutLandlordApplicationsInput>
+}
+
+export type LandlordUpdateWithoutLandlordApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutLandLordNestedInput
+  properties?: Prisma.PropertyUpdateManyWithoutLandLordNestedInput
+  bookings?: Prisma.BookingsUpdateManyWithoutLandLordNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutLandLordNestedInput
+}
+
+export type LandlordUncheckedUpdateWithoutLandlordApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandLordNestedInput
+  bookings?: Prisma.BookingsUncheckedUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutLandLordNestedInput
 }
 
@@ -529,8 +896,18 @@ export type LandlordCreateWithoutPaymentInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationCreateNestedManyWithoutLandlordInput
   user: Prisma.UserCreateNestedOneWithoutLandLordInput
   properties?: Prisma.PropertyCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutLandLordInput
@@ -541,9 +918,19 @@ export type LandlordUncheckedCreateWithoutPaymentInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedCreateNestedManyWithoutLandlordInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutLandLordInput
 }
@@ -569,8 +956,18 @@ export type LandlordUpdateWithoutPaymentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUpdateManyWithoutLandlordNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutLandLordNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutLandLordNestedInput
@@ -581,9 +978,19 @@ export type LandlordUncheckedUpdateWithoutPaymentInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedUpdateManyWithoutLandlordNestedInput
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutLandLordNestedInput
 }
@@ -593,8 +1000,18 @@ export type LandlordCreateWithoutPropertiesInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationCreateNestedManyWithoutLandlordInput
   user: Prisma.UserCreateNestedOneWithoutLandLordInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentCreateNestedManyWithoutLandLordInput
@@ -605,9 +1022,19 @@ export type LandlordUncheckedCreateWithoutPropertiesInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   userId: string
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedCreateNestedManyWithoutLandlordInput
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutLandLordInput
 }
@@ -633,8 +1060,18 @@ export type LandlordUpdateWithoutPropertiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUpdateManyWithoutLandlordNestedInput
   user?: Prisma.UserUpdateOneRequiredWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutLandLordNestedInput
@@ -645,9 +1082,19 @@ export type LandlordUncheckedUpdateWithoutPropertiesInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedUpdateManyWithoutLandlordNestedInput
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutLandLordNestedInput
 }
@@ -657,8 +1104,18 @@ export type LandlordCreateWithoutUserInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationCreateNestedManyWithoutLandlordInput
   properties?: Prisma.PropertyCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentCreateNestedManyWithoutLandLordInput
@@ -669,8 +1126,18 @@ export type LandlordUncheckedCreateWithoutUserInput = {
   name: string
   email: string
   isDeleted?: boolean
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
+  registrationStatus: $Enums.LlRegiStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedCreateNestedManyWithoutLandlordInput
   properties?: Prisma.PropertyUncheckedCreateNestedManyWithoutLandLordInput
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutLandLordInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutLandLordInput
@@ -697,8 +1164,18 @@ export type LandlordUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUpdateManyWithoutLandlordNestedInput
   properties?: Prisma.PropertyUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutLandLordNestedInput
@@ -709,8 +1186,18 @@ export type LandlordUncheckedUpdateWithoutUserInput = {
   name?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  registrationStatus?: Prisma.EnumLlRegiStatusFieldUpdateOperationsInput | $Enums.LlRegiStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landlordApplications?: Prisma.LandlordApplicationUncheckedUpdateManyWithoutLandlordNestedInput
   properties?: Prisma.PropertyUncheckedUpdateManyWithoutLandLordNestedInput
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutLandLordNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutLandLordNestedInput
@@ -722,12 +1209,14 @@ export type LandlordUncheckedUpdateWithoutUserInput = {
  */
 
 export type LandlordCountOutputType = {
+  landlordApplications: number
   properties: number
   bookings: number
   payment: number
 }
 
 export type LandlordCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  landlordApplications?: boolean | LandlordCountOutputTypeCountLandlordApplicationsArgs
   properties?: boolean | LandlordCountOutputTypeCountPropertiesArgs
   bookings?: boolean | LandlordCountOutputTypeCountBookingsArgs
   payment?: boolean | LandlordCountOutputTypeCountPaymentArgs
@@ -741,6 +1230,13 @@ export type LandlordCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the LandlordCountOutputType
    */
   select?: Prisma.LandlordCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * LandlordCountOutputType without action
+ */
+export type LandlordCountOutputTypeCountLandlordApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.LandlordApplicationWhereInput
 }
 
 /**
@@ -770,9 +1266,19 @@ export type LandlordSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   name?: boolean
   email?: boolean
   isDeleted?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
+  registrationStatus?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  landlordApplications?: boolean | Prisma.Landlord$landlordApplicationsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   properties?: boolean | Prisma.Landlord$propertiesArgs<ExtArgs>
   bookings?: boolean | Prisma.Landlord$bookingsArgs<ExtArgs>
@@ -785,6 +1291,15 @@ export type LandlordSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   email?: boolean
   isDeleted?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
+  registrationStatus?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -796,6 +1311,15 @@ export type LandlordSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   name?: boolean
   email?: boolean
   isDeleted?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
+  registrationStatus?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -807,13 +1331,23 @@ export type LandlordSelectScalar = {
   name?: boolean
   email?: boolean
   isDeleted?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
+  registrationStatus?: boolean
   userId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type LandlordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "isDeleted" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["landlord"]>
+export type LandlordOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "isDeleted" | "nidNo" | "passportNo" | "drivingLicense" | "idFrontImageUrl" | "idFrontImagePublicId" | "idBackImageUrl" | "idBackImagePublicId" | "isIdVerified" | "registrationStatus" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["landlord"]>
 export type LandlordInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  landlordApplications?: boolean | Prisma.Landlord$landlordApplicationsArgs<ExtArgs>
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   properties?: boolean | Prisma.Landlord$propertiesArgs<ExtArgs>
   bookings?: boolean | Prisma.Landlord$bookingsArgs<ExtArgs>
@@ -830,6 +1364,7 @@ export type LandlordIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $LandlordPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Landlord"
   objects: {
+    landlordApplications: Prisma.$LandlordApplicationPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs>
     properties: Prisma.$PropertyPayload<ExtArgs>[]
     bookings: Prisma.$BookingsPayload<ExtArgs>[]
@@ -840,6 +1375,15 @@ export type $LandlordPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     name: string
     email: string
     isDeleted: boolean
+    nidNo: string | null
+    passportNo: string | null
+    drivingLicense: string | null
+    idFrontImageUrl: string | null
+    idFrontImagePublicId: string | null
+    idBackImageUrl: string | null
+    idBackImagePublicId: string | null
+    isIdVerified: boolean
+    registrationStatus: $Enums.LlRegiStatus
     userId: string
     createdAt: Date
     updatedAt: Date
@@ -1237,6 +1781,7 @@ readonly fields: LandlordFieldRefs;
  */
 export interface Prisma__LandlordClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  landlordApplications<T extends Prisma.Landlord$landlordApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Landlord$landlordApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$LandlordApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   properties<T extends Prisma.Landlord$propertiesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Landlord$propertiesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   bookings<T extends Prisma.Landlord$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Landlord$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1274,6 +1819,15 @@ export interface LandlordFieldRefs {
   readonly name: Prisma.FieldRef<"Landlord", 'String'>
   readonly email: Prisma.FieldRef<"Landlord", 'String'>
   readonly isDeleted: Prisma.FieldRef<"Landlord", 'Boolean'>
+  readonly nidNo: Prisma.FieldRef<"Landlord", 'String'>
+  readonly passportNo: Prisma.FieldRef<"Landlord", 'String'>
+  readonly drivingLicense: Prisma.FieldRef<"Landlord", 'String'>
+  readonly idFrontImageUrl: Prisma.FieldRef<"Landlord", 'String'>
+  readonly idFrontImagePublicId: Prisma.FieldRef<"Landlord", 'String'>
+  readonly idBackImageUrl: Prisma.FieldRef<"Landlord", 'String'>
+  readonly idBackImagePublicId: Prisma.FieldRef<"Landlord", 'String'>
+  readonly isIdVerified: Prisma.FieldRef<"Landlord", 'Boolean'>
+  readonly registrationStatus: Prisma.FieldRef<"Landlord", 'LlRegiStatus'>
   readonly userId: Prisma.FieldRef<"Landlord", 'String'>
   readonly createdAt: Prisma.FieldRef<"Landlord", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Landlord", 'DateTime'>
@@ -1675,6 +2229,30 @@ export type LandlordDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Landlords to delete.
    */
   limit?: number
+}
+
+/**
+ * Landlord.landlordApplications
+ */
+export type Landlord$landlordApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the LandlordApplication
+   */
+  select?: Prisma.LandlordApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the LandlordApplication
+   */
+  omit?: Prisma.LandlordApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.LandlordApplicationInclude<ExtArgs> | null
+  where?: Prisma.LandlordApplicationWhereInput
+  orderBy?: Prisma.LandlordApplicationOrderByWithRelationInput | Prisma.LandlordApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.LandlordApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.LandlordApplicationScalarFieldEnum | Prisma.LandlordApplicationScalarFieldEnum[]
 }
 
 /**

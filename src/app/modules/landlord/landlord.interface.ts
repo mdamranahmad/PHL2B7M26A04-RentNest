@@ -1,7 +1,15 @@
 import {
     AvailabilityStatus,
     CategoryType,
+    Role,
 } from "../../../../generated/prisma/enums";
+
+export interface IUser {
+    id: string;
+    name: string;
+    email: string;
+    role: Role;
+}
 
 export interface IProperties {
     title: string;
@@ -24,4 +32,22 @@ export interface IUpdateProperties {
     price?: number;
     amenities?: string[];
     isAvailable?: AvailabilityStatus;
+}
+
+// Type for id documents will be declared and use later
+export type TTitleDeed = {
+    url: string;
+    publicId: string;
+};
+
+export interface IRegisterLandlordPayloadBody {
+    nidNo?: string;
+    passportNo?: string;
+    drivingLicense?: string;
+}
+
+export interface IRegisterLandlordPayloadFiles {
+    idFrontImage?: Express.Multer.File | null;
+    idBackImage?: Express.Multer.File | null;
+    titleDeeds: Express.Multer.File[];
 }

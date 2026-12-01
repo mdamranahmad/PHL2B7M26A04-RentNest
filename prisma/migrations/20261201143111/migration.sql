@@ -1,0 +1,5 @@
+-- AlterTable
+ALTER TABLE "landlord-applications" ALTER COLUMN "regiAppStatus" SET DEFAULT 'PENDING_VERIFICATION',
+ALTER COLUMN "reviewedBy" DROP NOT NULL,
+ALTER COLUMN "reviewerId" DROP NOT NULL,
+ALTER COLUMN "reviewedAt" DROP NOT NULL;

@@ -52,6 +52,11 @@ export type Bookings = Prisma.BookingsModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model LandlordApplication
+ * 
+ */
+export type LandlordApplication = Prisma.LandlordApplicationModel
+/**
  * Model Landlord
  * 
  */

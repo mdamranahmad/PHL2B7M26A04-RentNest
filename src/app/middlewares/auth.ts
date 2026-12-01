@@ -1,5 +1,4 @@
 import { NextFunction, Request, Response } from "express";
-import { Role } from "../../generated/prisma/enums";
 import { catchAsync } from "../utils/catchAsync";
 import { AppError } from "./appError";
 import httpStatus from "http-status";
@@ -7,6 +6,7 @@ import jwt, { JwtPayload } from "jsonwebtoken";
 import { jwtUtils } from "../utils/jwt";
 import config from "../config";
 import { prisma } from "../lib/prisma";
+import { Role } from "../../../generated/prisma/enums";
 
 declare global {
     namespace Express {

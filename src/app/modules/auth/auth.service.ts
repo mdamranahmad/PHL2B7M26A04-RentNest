@@ -691,7 +691,7 @@ const updateUserProfile = async (
     payload: IUpdateUserProfilePayload,
     userId: string,
 ) => {
-    const { name, age, contactNo } = payload;
+    const { name, age, contactNo, address } = payload;
 
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
@@ -736,7 +736,7 @@ const updateUserProfile = async (
 
     const user = await prisma.user.update({
         where: { id: isUserExists.id },
-        data: { name, age, contactNo },
+        data: { name, age, contactNo, address },
         select: { id: true, name: true, email: true, role: true },
     });
 

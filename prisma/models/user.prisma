@@ -5,6 +5,7 @@ model User {
   passwordHash       String?
   age                Int?
   contactNo          String?      @db.VarChar(20)
+  address            String?
   googleId           String?
   authProvider       AuthProvider @default(CREDENTIAL)
   emailVerified      Boolean      @default(false)

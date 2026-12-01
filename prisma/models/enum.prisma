@@ -58,3 +58,17 @@ enum AuthProvider {
   LINKEDIN
   GITHUB
 }
+
+enum LlRegiStatus {
+  PENDING_VERIFICATION
+  APPROVED
+  REJECTED
+  REVOKED
+}
+
+enum LlRegiAppStatus {
+  PENDING_VERIFICATION
+  APPROVED
+  REJECTED
+  REVOKED
+}

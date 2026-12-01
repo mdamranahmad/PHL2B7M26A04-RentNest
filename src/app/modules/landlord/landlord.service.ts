@@ -1,8 +1,214 @@
-import { Role } from "../../../../generated/prisma/enums";
+import { UploadApiResponse } from "cloudinary";
+import {
+    LlRegiAppStatus,
+    LlRegiStatus,
+    Role,
+} from "../../../../generated/prisma/enums";
+import { cloudinary } from "../../lib/cloudinary";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../middlewares/appError";
-import { IProperties, IUpdateProperties } from "./landlord.interface";
+import {
+    IProperties,
+    IRegisterLandlordPayloadBody,
+    IRegisterLandlordPayloadFiles,
+    IUpdateProperties,
+} from "./landlord.interface";
 import httpStatus from "http-status";
+import crypto from "crypto";
+import path from "path";
+import ejs from "ejs";
+import { transporter } from "../../lib/nodemailer";
+import config from "../../config";
+
+// ================================================================
+// A function to register as landlord into the system
+// ================================================================
+const registerAsLandlord = async (
+    payload: IRegisterLandlordPayloadBody,
+    bufferFile: IRegisterLandlordPayloadFiles,
+    userId: string,
+) => {
+    // Checks if the user already exists in the system
+    const isUserExists = await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+            id: true,
+            name: true,
+            email: true,
+            status: true,
+            isDeleted: true,
+            emailVerified: true,
+            role: true,
+            landLord: true,
+        },
+    });
+
+    if (!isUserExists) {
+        throw new AppError(httpStatus.BAD_REQUEST, "user does not exists!");
+    }
+
+    // Check if the user has proper access
+    if (isUserExists.status === "BANNED") {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Suspended");
+    }
+
+    if (isUserExists.isDeleted) {
+        throw new AppError(httpStatus.FORBIDDEN, "User Account Terminated");
+    }
+
+    if (!isUserExists.emailVerified) {
+        throw new AppError(httpStatus.FORBIDDEN, "Email Not Verified!");
+    }
+
+    if (isUserExists.landLord?.userId === userId) {
+        throw new AppError(httpStatus.BAD_REQUEST, "user already applied as landlord!");
+    }
+
+    if (isUserExists.role === Role.LANDLORD) {
+        throw new AppError(
+            httpStatus.FORBIDDEN,
+            "User already registered as landlord!",
+        );
+    }
+
+    const [
+        idFrontUploadResult,
+        idBackImageUploadResult,
+        titleDeedsUploadResults,
+    ] = await Promise.all([
+        await new Promise<UploadApiResponse>((resolve, reject) => {
+            cloudinary.uploader
+                .upload_stream(
+                    { resource_type: "auto" },
+                    async (error, result) => {
+                        if (error) {
+                            return reject(error);
+                        }
+
+                        if (!result) {
+                            return reject(
+                                new Error(
+                                    "No upload result returmed from cloudinary for ID front image!",
+                                ),
+                            );
+                        }
+
+                        resolve(result);
+                    },
+                )
+                .end(bufferFile.idFrontImage?.buffer);
+        }),
+
+        await new Promise<UploadApiResponse>((resolve, reject) => {
+            cloudinary.uploader
+                .upload_stream(
+                    { resource_type: "auto" },
+                    async (error, result) => {
+                        if (error) {
+                            return reject(error);
+                        }
+
+                        if (!result) {
+                            return reject(
+                                new Error(
+                                    "No upload result returned from cloudinery for ID back image!",
+                                ),
+                            );
+                        }
+
+                        resolve(result);
+                    },
+                )
+                .end(bufferFile.idBackImage?.buffer);
+        }),
+
+        await Promise.all(
+            bufferFile.titleDeeds.map((deed) => {
+                return new Promise<UploadApiResponse>((resolve, reject) => {
+                    cloudinary.uploader
+                        .upload_stream(
+                            { resource_type: "auto" },
+                            async (error, result) => {
+                                if (error) {
+                                    return reject(error);
+                                }
+
+                                if (!result) {
+                                    return reject(
+                                        new Error(
+                                            "No upload result returened from cloudinary for deeds!",
+                                        ),
+                                    );
+                                }
+
+                                resolve(result);
+                            },
+                        )
+                        .end(deed.buffer);
+                });
+            }),
+        ),
+    ]);
+
+    const generateTrackingId = (prefix: "LND" | "REQ" | "PAY"): string => {
+        const year = new Date().getFullYear();
+        const randomCode = crypto.randomBytes(3).toString("hex").toUpperCase();
+        return `${prefix}-${year}-${randomCode}`;
+    };
+
+    const landlord = await prisma.landlord.create({
+        data: {
+            name: isUserExists.name,
+            email: isUserExists.email,
+            nidNo: payload.nidNo,
+            idFrontImageUrl: idFrontUploadResult.secure_url,
+            idFrontImagePublicId: idFrontUploadResult.public_id,
+            idBackImageUrl: idBackImageUploadResult.secure_url,
+            idBackImagePublicId: idBackImageUploadResult.public_id,
+            passportNo: payload.passportNo,
+            drivingLicense: payload.drivingLicense,
+            registrationStatus: LlRegiStatus.PENDING_VERIFICATION,
+            userId: isUserExists.id,
+        },
+    });
+
+    const application = await prisma.landlordApplication.create({
+        data: {
+            name: isUserExists.name,
+            email: isUserExists.email,
+            trackingId: generateTrackingId("LND"),
+            titleDeeds: titleDeedsUploadResults.map((deed) => ({
+                url: deed.secure_url,
+                publicId: deed.public_id,
+            })),
+            regiAppStatus: LlRegiAppStatus.PENDING_VERIFICATION,
+            landlordId: landlord.id,
+        },
+    });
+
+    const templatePath = path.join(
+        process.cwd(),
+        "src/app/templates/application-under-review.ejs",
+    );
+
+    const templateData = {
+        appName: "RentNest",
+        name: landlord.name,
+        applicationId: application.trackingId,
+        supportEmail: "support@rentnest.com",
+    };
+
+    const html = await ejs.renderFile(templatePath, templateData);
+
+    await transporter.sendMail({
+        from: config.email_sender,
+        to: landlord.email,
+        subject: "Landlord Application Received",
+        html,
+    });
+
+    return { landlord, application };
+};
 
 // ================================================================
 // A function to fetch all proeprties for the user from the system
@@ -221,4 +427,5 @@ export const landlordService = {
     rentalRequestsForLandlord,
     updateRentRequestStatus,
     getAllPropertiesForUser,
+    registerAsLandlord,
 };

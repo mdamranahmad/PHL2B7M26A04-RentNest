@@ -95,3 +95,23 @@ export const AuthProvider = {
 } as const
 
 export type AuthProvider = (typeof AuthProvider)[keyof typeof AuthProvider]
+
+
+export const LlRegiStatus = {
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type LlRegiStatus = (typeof LlRegiStatus)[keyof typeof LlRegiStatus]
+
+
+export const LlRegiAppStatus = {
+  PENDING_VERIFICATION: 'PENDING_VERIFICATION',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  REVOKED: 'REVOKED'
+} as const
+
+export type LlRegiAppStatus = (typeof LlRegiAppStatus)[keyof typeof LlRegiAppStatus]

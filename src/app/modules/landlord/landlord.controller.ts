@@ -6,6 +6,34 @@ import httpStatus from "http-status";
 import { sendResponse } from "../../utils/sendResponse";
 
 // ================================================================
+// A function to register as landlord into the system
+// ================================================================
+
+const registerAsLandlord = catchAsync(async (req: Request, res: Response) => {
+    const landlordId = req.user?.id as string;
+    const payload = req.body.data;
+    const files = req.files as { [fieldname: string]: Express.Multer.File[] };
+    const idFrontImage = files?.["idFrontImage"]?.[0];
+    const idBackImage = files?.["idBackImage"]?.[0];
+    const titleDeeds = files?.["titleDeeds"] ?? [];
+    const bufferFiles = { idFrontImage, idBackImage, titleDeeds };
+    // console.log("req: ", req)
+    // console.log(payload, bufferFiles);
+
+    const result = await landlordService.registerAsLandlord(
+        payload,
+        bufferFiles,
+        landlordId,
+    );
+
+    sendResponse(res, {
+        success: true,
+        statusCode: httpStatus.OK,
+        message: "Landlord Application Received",
+        data: result,
+    });
+});
+// ================================================================
 // A function to get all property listings for user from the system
 // ================================================================
 
@@ -140,4 +168,5 @@ export const landlordController = {
     rentalRequestsForLandlord,
     updateRentRequestStatus,
     getAllPropertiesForUser,
+    registerAsLandlord,
 };

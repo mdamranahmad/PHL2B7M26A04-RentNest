@@ -41,6 +41,7 @@ export type UserMinAggregateOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
+  address: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
   emailVerified: boolean | null
@@ -61,6 +62,7 @@ export type UserMaxAggregateOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
+  address: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider | null
   emailVerified: boolean | null
@@ -81,6 +83,7 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   age: number
   contactNo: number
+  address: number
   googleId: number
   authProvider: number
   emailVerified: number
@@ -111,6 +114,7 @@ export type UserMinAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
+  address?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
@@ -131,6 +135,7 @@ export type UserMaxAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
+  address?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
@@ -151,6 +156,7 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   age?: true
   contactNo?: true
+  address?: true
   googleId?: true
   authProvider?: true
   emailVerified?: true
@@ -258,6 +264,7 @@ export type UserGroupByOutputType = {
   passwordHash: string | null
   age: number | null
   contactNo: string | null
+  address: string | null
   googleId: string | null
   authProvider: $Enums.AuthProvider
   emailVerified: boolean
@@ -301,6 +308,7 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   age?: Prisma.IntNullableFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableFilter<"User"> | string | null
+  address?: Prisma.StringNullableFilter<"User"> | string | null
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -323,6 +331,7 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   age?: Prisma.SortOrderInput | Prisma.SortOrder
   contactNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
@@ -348,6 +357,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringNullableFilter<"User"> | string | null
   age?: Prisma.IntNullableFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableFilter<"User"> | string | null
+  address?: Prisma.StringNullableFilter<"User"> | string | null
   googleId?: Prisma.StringNullableFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFilter<"User"> | boolean
@@ -370,6 +380,7 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrderInput | Prisma.SortOrder
   age?: Prisma.SortOrderInput | Prisma.SortOrder
   contactNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  address?: Prisma.SortOrderInput | Prisma.SortOrder
   googleId?: Prisma.SortOrderInput | Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
@@ -398,6 +409,7 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   age?: Prisma.IntNullableWithAggregatesFilter<"User"> | number | null
   contactNo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  address?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   googleId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
   authProvider?: Prisma.EnumAuthProviderWithAggregatesFilter<"User"> | $Enums.AuthProvider
   emailVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
@@ -418,6 +430,7 @@ export type UserCreateInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -440,6 +453,7 @@ export type UserUncheckedCreateInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -462,6 +476,7 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -484,6 +499,7 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -506,6 +522,7 @@ export type UserCreateManyInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -526,6 +543,7 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -546,6 +564,7 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -571,6 +590,7 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
@@ -595,6 +615,7 @@ export type UserMaxOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
@@ -615,6 +636,7 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   age?: Prisma.SortOrder
   contactNo?: Prisma.SortOrder
+  address?: Prisma.SortOrder
   googleId?: Prisma.SortOrder
   authProvider?: Prisma.SortOrder
   emailVerified?: Prisma.SortOrder
@@ -687,6 +709,7 @@ export type UserCreateWithoutLandLordInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -708,6 +731,7 @@ export type UserUncheckedCreateWithoutLandLordInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -745,6 +769,7 @@ export type UserUpdateWithoutLandLordInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -766,6 +791,7 @@ export type UserUncheckedUpdateWithoutLandLordInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -787,6 +813,7 @@ export type UserCreateWithoutTenantInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -808,6 +835,7 @@ export type UserUncheckedCreateWithoutTenantInput = {
   passwordHash?: string | null
   age?: number | null
   contactNo?: string | null
+  address?: string | null
   googleId?: string | null
   authProvider?: $Enums.AuthProvider
   emailVerified?: boolean
@@ -845,6 +873,7 @@ export type UserUpdateWithoutTenantInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -866,6 +895,7 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
   emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -889,6 +919,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
+  address?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
@@ -911,6 +942,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
+  address?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
@@ -931,6 +963,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
+  address?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
@@ -951,6 +984,7 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   age?: boolean
   contactNo?: boolean
+  address?: boolean
   googleId?: boolean
   authProvider?: boolean
   emailVerified?: boolean
@@ -964,7 +998,7 @@ export type UserSelectScalar = {
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "needPasswordChange" | "imageUrl" | "imagePublicId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "address" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "needPasswordChange" | "imageUrl" | "imagePublicId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
   tenant?: boolean | Prisma.User$tenantArgs<ExtArgs>
@@ -985,6 +1019,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string | null
     age: number | null
     contactNo: string | null
+    address: string | null
     googleId: string | null
     authProvider: $Enums.AuthProvider
     emailVerified: boolean
@@ -1427,6 +1462,7 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly age: Prisma.FieldRef<"User", 'Int'>
   readonly contactNo: Prisma.FieldRef<"User", 'String'>
+  readonly address: Prisma.FieldRef<"User", 'String'>
   readonly googleId: Prisma.FieldRef<"User", 'String'>
   readonly authProvider: Prisma.FieldRef<"User", 'AuthProvider'>
   readonly emailVerified: Prisma.FieldRef<"User", 'Boolean'>

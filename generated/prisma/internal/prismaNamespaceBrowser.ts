@@ -53,6 +53,7 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Bookings: 'Bookings',
   Category: 'Category',
+  LandlordApplication: 'LandlordApplication',
   Landlord: 'Landlord',
   Payment: 'Payment',
   Property: 'Property',
@@ -99,11 +100,38 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const LandlordApplicationScalarFieldEnum = {
+  id: 'id',
+  trackingId: 'trackingId',
+  name: 'name',
+  email: 'email',
+  titleDeeds: 'titleDeeds',
+  regiAppStatus: 'regiAppStatus',
+  reviewedBy: 'reviewedBy',
+  reviewerId: 'reviewerId',
+  reviewedAt: 'reviewedAt',
+  landlordId: 'landlordId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type LandlordApplicationScalarFieldEnum = (typeof LandlordApplicationScalarFieldEnum)[keyof typeof LandlordApplicationScalarFieldEnum]
+
+
 export const LandlordScalarFieldEnum = {
   id: 'id',
   name: 'name',
   email: 'email',
   isDeleted: 'isDeleted',
+  nidNo: 'nidNo',
+  passportNo: 'passportNo',
+  drivingLicense: 'drivingLicense',
+  idFrontImageUrl: 'idFrontImageUrl',
+  idFrontImagePublicId: 'idFrontImagePublicId',
+  idBackImageUrl: 'idBackImageUrl',
+  idBackImagePublicId: 'idBackImagePublicId',
+  isIdVerified: 'isIdVerified',
+  registrationStatus: 'registrationStatus',
   userId: 'userId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -196,6 +224,7 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   age: 'age',
   contactNo: 'contactNo',
+  address: 'address',
   googleId: 'googleId',
   authProvider: 'authProvider',
   emailVerified: 'emailVerified',
@@ -220,12 +249,29 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 export const NullsOrder = {
