@@ -322,6 +322,7 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
   tenant?: Prisma.XOR<Prisma.TenantNullableScalarRelationFilter, Prisma.TenantWhereInput> | null
+  userApplications?: Prisma.UserApplicationListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -345,6 +346,7 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   landLord?: Prisma.LandlordOrderByWithRelationInput
   tenant?: Prisma.TenantOrderByWithRelationInput
+  userApplications?: Prisma.UserApplicationOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -371,6 +373,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
   tenant?: Prisma.XOR<Prisma.TenantNullableScalarRelationFilter, Prisma.TenantWhereInput> | null
+  userApplications?: Prisma.UserApplicationListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -444,6 +447,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
   tenant?: Prisma.TenantCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -467,6 +471,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
   tenant?: Prisma.TenantUncheckedCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserUpdateInput = {
@@ -490,6 +495,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
   tenant?: Prisma.TenantUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -513,6 +519,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
   tenant?: Prisma.TenantUncheckedUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -682,6 +689,20 @@ export type UserUpdateOneRequiredWithoutTenantNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutTenantInput, Prisma.UserUpdateWithoutTenantInput>, Prisma.UserUncheckedUpdateWithoutTenantInput>
 }
 
+export type UserCreateNestedOneWithoutUserApplicationsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserApplicationsInput, Prisma.UserUncheckedCreateWithoutUserApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserApplicationsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutUserApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutUserApplicationsInput, Prisma.UserUncheckedCreateWithoutUserApplicationsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutUserApplicationsInput
+  upsert?: Prisma.UserUpsertWithoutUserApplicationsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutUserApplicationsInput, Prisma.UserUpdateWithoutUserApplicationsInput>, Prisma.UserUncheckedUpdateWithoutUserApplicationsInput>
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -722,6 +743,7 @@ export type UserCreateWithoutLandLordInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutLandLordInput = {
@@ -744,6 +766,7 @@ export type UserUncheckedCreateWithoutLandLordInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantUncheckedCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutLandLordInput = {
@@ -782,6 +805,7 @@ export type UserUpdateWithoutLandLordInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutLandLordInput = {
@@ -804,6 +828,7 @@ export type UserUncheckedUpdateWithoutLandLordInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUncheckedUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUncheckedUpdateManyWithoutUserNestedInput
 }
 
 export type UserCreateWithoutTenantInput = {
@@ -826,6 +851,7 @@ export type UserCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutTenantInput = {
@@ -848,6 +874,7 @@ export type UserUncheckedCreateWithoutTenantInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
+  userApplications?: Prisma.UserApplicationUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutTenantInput = {
@@ -886,6 +913,7 @@ export type UserUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutTenantInput = {
@@ -908,8 +936,146 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
+  userApplications?: Prisma.UserApplicationUncheckedUpdateManyWithoutUserNestedInput
 }
 
+export type UserCreateWithoutUserApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  age?: number | null
+  contactNo?: string | null
+  address?: string | null
+  googleId?: string | null
+  authProvider?: $Enums.AuthProvider
+  emailVerified?: boolean
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutUserApplicationsInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash?: string | null
+  age?: number | null
+  contactNo?: string | null
+  address?: string | null
+  googleId?: string | null
+  authProvider?: $Enums.AuthProvider
+  emailVerified?: boolean
+  role: $Enums.Role
+  status?: $Enums.UserStatus
+  isDeleted?: boolean
+  needPasswordChange?: boolean
+  imageUrl?: string
+  imagePublicId?: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
+  tenant?: Prisma.TenantUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutUserApplicationsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserApplicationsInput, Prisma.UserUncheckedCreateWithoutUserApplicationsInput>
+}
+
+export type UserUpsertWithoutUserApplicationsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutUserApplicationsInput, Prisma.UserUncheckedUpdateWithoutUserApplicationsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutUserApplicationsInput, Prisma.UserUncheckedCreateWithoutUserApplicationsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutUserApplicationsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutUserApplicationsInput, Prisma.UserUncheckedUpdateWithoutUserApplicationsInput>
+}
+
+export type UserUpdateWithoutUserApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutUserApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  age?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  contactNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  googleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  authProvider?: Prisma.EnumAuthProviderFieldUpdateOperationsInput | $Enums.AuthProvider
+  emailVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  status?: Prisma.EnumUserStatusFieldUpdateOperationsInput | $Enums.UserStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
+  imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
+  tenant?: Prisma.TenantUncheckedUpdateOneWithoutUserNestedInput
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  userApplications: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  userApplications?: boolean | UserCountOutputTypeCountUserApplicationsArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountUserApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.UserApplicationWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -933,6 +1099,8 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   updatedAt?: boolean
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
   tenant?: boolean | Prisma.User$tenantArgs<ExtArgs>
+  userApplications?: boolean | Prisma.User$userApplicationsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1002,6 +1170,8 @@ export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = run
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
   tenant?: boolean | Prisma.User$tenantArgs<ExtArgs>
+  userApplications?: boolean | Prisma.User$userApplicationsArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1011,6 +1181,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     landLord: Prisma.$LandlordPayload<ExtArgs> | null
     tenant: Prisma.$TenantPayload<ExtArgs> | null
+    userApplications: Prisma.$UserApplicationPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1427,6 +1598,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   landLord<T extends Prisma.User$landLordArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$landLordArgs<ExtArgs>>): Prisma.Prisma__LandlordClient<runtime.Types.Result.GetResult<Prisma.$LandlordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   tenant<T extends Prisma.User$tenantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tenantArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  userApplications<T extends Prisma.User$userApplicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$userApplicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1902,6 +2074,30 @@ export type User$tenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    */
   include?: Prisma.TenantInclude<ExtArgs> | null
   where?: Prisma.TenantWhereInput
+}
+
+/**
+ * User.userApplications
+ */
+export type User$userApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserApplication
+   */
+  select?: Prisma.UserApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the UserApplication
+   */
+  omit?: Prisma.UserApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserApplicationInclude<ExtArgs> | null
+  where?: Prisma.UserApplicationWhereInput
+  orderBy?: Prisma.UserApplicationOrderByWithRelationInput | Prisma.UserApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.UserApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.UserApplicationScalarFieldEnum | Prisma.UserApplicationScalarFieldEnum[]
 }
 
 /**

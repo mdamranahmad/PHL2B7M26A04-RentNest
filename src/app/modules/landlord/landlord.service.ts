@@ -24,7 +24,7 @@ import config from "../../config";
 // A function to register as landlord into the system
 // ================================================================
 const registerAsLandlord = async (
-    payload: IRegisterLandlordPayloadBody,
+    // payload: IRegisterLandlordPayloadBody,
     bufferFile: IRegisterLandlordPayloadFiles,
     userId: string,
 ) => {
@@ -61,7 +61,10 @@ const registerAsLandlord = async (
     }
 
     if (isUserExists.landLord?.userId === userId) {
-        throw new AppError(httpStatus.BAD_REQUEST, "user already applied as landlord!");
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "user already applied as landlord!",
+        );
     }
 
     if (isUserExists.role === Role.LANDLORD) {
@@ -72,55 +75,55 @@ const registerAsLandlord = async (
     }
 
     const [
-        idFrontUploadResult,
-        idBackImageUploadResult,
+        // idFrontUploadResult,
+        // idBackImageUploadResult,
         titleDeedsUploadResults,
     ] = await Promise.all([
-        await new Promise<UploadApiResponse>((resolve, reject) => {
-            cloudinary.uploader
-                .upload_stream(
-                    { resource_type: "auto" },
-                    async (error, result) => {
-                        if (error) {
-                            return reject(error);
-                        }
+        // await new Promise<UploadApiResponse>((resolve, reject) => {
+        //     cloudinary.uploader
+        //         .upload_stream(
+        //             { resource_type: "auto" },
+        //             async (error, result) => {
+        //                 if (error) {
+        //                     return reject(error);
+        //                 }
 
-                        if (!result) {
-                            return reject(
-                                new Error(
-                                    "No upload result returmed from cloudinary for ID front image!",
-                                ),
-                            );
-                        }
+        //                 if (!result) {
+        //                     return reject(
+        //                         new Error(
+        //                             "No upload result returmed from cloudinary for ID front image!",
+        //                         ),
+        //                     );
+        //                 }
 
-                        resolve(result);
-                    },
-                )
-                .end(bufferFile.idFrontImage?.buffer);
-        }),
+        //                 resolve(result);
+        //             },
+        //         )
+        //         .end(bufferFile.idFrontImage?.buffer);
+        // }),
 
-        await new Promise<UploadApiResponse>((resolve, reject) => {
-            cloudinary.uploader
-                .upload_stream(
-                    { resource_type: "auto" },
-                    async (error, result) => {
-                        if (error) {
-                            return reject(error);
-                        }
+        // await new Promise<UploadApiResponse>((resolve, reject) => {
+        //     cloudinary.uploader
+        //         .upload_stream(
+        //             { resource_type: "auto" },
+        //             async (error, result) => {
+        //                 if (error) {
+        //                     return reject(error);
+        //                 }
 
-                        if (!result) {
-                            return reject(
-                                new Error(
-                                    "No upload result returned from cloudinery for ID back image!",
-                                ),
-                            );
-                        }
+        //                 if (!result) {
+        //                     return reject(
+        //                         new Error(
+        //                             "No upload result returned from cloudinery for ID back image!",
+        //                         ),
+        //                     );
+        //                 }
 
-                        resolve(result);
-                    },
-                )
-                .end(bufferFile.idBackImage?.buffer);
-        }),
+        //                 resolve(result);
+        //             },
+        //         )
+        //         .end(bufferFile.idBackImage?.buffer);
+        // }),
 
         await Promise.all(
             bufferFile.titleDeeds.map((deed) => {
@@ -156,23 +159,23 @@ const registerAsLandlord = async (
         return `${prefix}-${year}-${randomCode}`;
     };
 
-    const landlord = await prisma.landlord.create({
-        data: {
-            name: isUserExists.name,
-            email: isUserExists.email,
-            nidNo: payload.nidNo,
-            idFrontImageUrl: idFrontUploadResult.secure_url,
-            idFrontImagePublicId: idFrontUploadResult.public_id,
-            idBackImageUrl: idBackImageUploadResult.secure_url,
-            idBackImagePublicId: idBackImageUploadResult.public_id,
-            passportNo: payload.passportNo,
-            drivingLicense: payload.drivingLicense,
-            registrationStatus: LlRegiStatus.PENDING_VERIFICATION,
-            userId: isUserExists.id,
-        },
-    });
+    // const landlord = await prisma.landlord.create({
+    //     data: {
+    //         name: isUserExists.name,
+    //         email: isUserExists.email,
+    //         nidNo: payload.nidNo,
+    //         idFrontImageUrl: idFrontUploadResult.secure_url,
+    //         idFrontImagePublicId: idFrontUploadResult.public_id,
+    //         idBackImageUrl: idBackImageUploadResult.secure_url,
+    //         idBackImagePublicId: idBackImageUploadResult.public_id,
+    //         passportNo: payload.passportNo,
+    //         drivingLicense: payload.drivingLicense,
+    //         registrationStatus: LlRegiStatus.PENDING_VERIFICATION,
+    //         userId: isUserExists.id,
+    //     },
+    // });
 
-    const application = await prisma.landlordApplication.create({
+    const application = await prisma.userApplication.create({
         data: {
             name: isUserExists.name,
             email: isUserExists.email,
@@ -182,7 +185,7 @@ const registerAsLandlord = async (
                 publicId: deed.public_id,
             })),
             regiAppStatus: LlRegiAppStatus.PENDING_VERIFICATION,
-            landlordId: landlord.id,
+            userId: isUserExists.id,
         },
     });
 
@@ -193,7 +196,7 @@ const registerAsLandlord = async (
 
     const templateData = {
         appName: "RentNest",
-        name: landlord.name,
+        name: application.name,
         applicationId: application.trackingId,
         supportEmail: "support@rentnest.com",
     };
@@ -202,12 +205,12 @@ const registerAsLandlord = async (
 
     await transporter.sendMail({
         from: config.email_sender,
-        to: landlord.email,
+        to: application.email,
         subject: "Landlord Application Received",
         html,
     });
 
-    return { landlord, application };
+    return application;
 };
 
 // ================================================================

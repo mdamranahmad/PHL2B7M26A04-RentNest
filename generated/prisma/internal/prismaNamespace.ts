@@ -386,13 +386,13 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Bookings: 'Bookings',
   Category: 'Category',
-  LandlordApplication: 'LandlordApplication',
   Landlord: 'Landlord',
   Payment: 'Payment',
   Property: 'Property',
   Review: 'Review',
   Subscription: 'Subscription',
   Tenant: 'Tenant',
+  UserApplication: 'UserApplication',
   User: 'User'
 } as const
 
@@ -409,7 +409,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "bookings" | "category" | "landlordApplication" | "landlord" | "payment" | "property" | "review" | "subscription" | "tenant" | "user"
+    modelProps: "bookings" | "category" | "landlord" | "payment" | "property" | "review" | "subscription" | "tenant" | "userApplication" | "user"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -558,80 +558,6 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.CategoryCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.CategoryCountAggregateOutputType> | number
-        }
-      }
-    }
-    LandlordApplication: {
-      payload: Prisma.$LandlordApplicationPayload<ExtArgs>
-      fields: Prisma.LandlordApplicationFieldRefs
-      operations: {
-        findUnique: {
-          args: Prisma.LandlordApplicationFindUniqueArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload> | null
-        }
-        findUniqueOrThrow: {
-          args: Prisma.LandlordApplicationFindUniqueOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        findFirst: {
-          args: Prisma.LandlordApplicationFindFirstArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload> | null
-        }
-        findFirstOrThrow: {
-          args: Prisma.LandlordApplicationFindFirstOrThrowArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        findMany: {
-          args: Prisma.LandlordApplicationFindManyArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>[]
-        }
-        create: {
-          args: Prisma.LandlordApplicationCreateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        createMany: {
-          args: Prisma.LandlordApplicationCreateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        createManyAndReturn: {
-          args: Prisma.LandlordApplicationCreateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>[]
-        }
-        delete: {
-          args: Prisma.LandlordApplicationDeleteArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        update: {
-          args: Prisma.LandlordApplicationUpdateArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        deleteMany: {
-          args: Prisma.LandlordApplicationDeleteManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateMany: {
-          args: Prisma.LandlordApplicationUpdateManyArgs<ExtArgs>
-          result: BatchPayload
-        }
-        updateManyAndReturn: {
-          args: Prisma.LandlordApplicationUpdateManyAndReturnArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>[]
-        }
-        upsert: {
-          args: Prisma.LandlordApplicationUpsertArgs<ExtArgs>
-          result: runtime.Types.Utils.PayloadToResult<Prisma.$LandlordApplicationPayload>
-        }
-        aggregate: {
-          args: Prisma.LandlordApplicationAggregateArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.AggregateLandlordApplication>
-        }
-        groupBy: {
-          args: Prisma.LandlordApplicationGroupByArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LandlordApplicationGroupByOutputType>[]
-        }
-        count: {
-          args: Prisma.LandlordApplicationCountArgs<ExtArgs>
-          result: runtime.Types.Utils.Optional<Prisma.LandlordApplicationCountAggregateOutputType> | number
         }
       }
     }
@@ -1079,6 +1005,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    UserApplication: {
+      payload: Prisma.$UserApplicationPayload<ExtArgs>
+      fields: Prisma.UserApplicationFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.UserApplicationFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.UserApplicationFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        findFirst: {
+          args: Prisma.UserApplicationFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.UserApplicationFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        findMany: {
+          args: Prisma.UserApplicationFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>[]
+        }
+        create: {
+          args: Prisma.UserApplicationCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        createMany: {
+          args: Prisma.UserApplicationCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.UserApplicationCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>[]
+        }
+        delete: {
+          args: Prisma.UserApplicationDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        update: {
+          args: Prisma.UserApplicationUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        deleteMany: {
+          args: Prisma.UserApplicationDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.UserApplicationUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.UserApplicationUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>[]
+        }
+        upsert: {
+          args: Prisma.UserApplicationUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$UserApplicationPayload>
+        }
+        aggregate: {
+          args: Prisma.UserApplicationAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateUserApplication>
+        }
+        groupBy: {
+          args: Prisma.UserApplicationGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserApplicationGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.UserApplicationCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.UserApplicationCountAggregateOutputType> | number
+        }
+      }
+    }
     User: {
       payload: Prisma.$UserPayload<ExtArgs>
       fields: Prisma.UserFieldRefs
@@ -1213,24 +1213,6 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
-export const LandlordApplicationScalarFieldEnum = {
-  id: 'id',
-  trackingId: 'trackingId',
-  name: 'name',
-  email: 'email',
-  titleDeeds: 'titleDeeds',
-  regiAppStatus: 'regiAppStatus',
-  reviewedBy: 'reviewedBy',
-  reviewerId: 'reviewerId',
-  reviewedAt: 'reviewedAt',
-  landlordId: 'landlordId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type LandlordApplicationScalarFieldEnum = (typeof LandlordApplicationScalarFieldEnum)[keyof typeof LandlordApplicationScalarFieldEnum]
-
-
 export const LandlordScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1330,6 +1312,23 @@ export const TenantScalarFieldEnum = {
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
 
 
+export const UserApplicationScalarFieldEnum = {
+  id: 'id',
+  trackingId: 'trackingId',
+  name: 'name',
+  email: 'email',
+  titleDeeds: 'titleDeeds',
+  regiAppStatus: 'regiAppStatus',
+  reviewedBy: 'reviewedBy',
+  reviewerId: 'reviewerId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserApplicationScalarFieldEnum = (typeof UserApplicationScalarFieldEnum)[keyof typeof UserApplicationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -1378,6 +1377,14 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -1385,14 +1392,6 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 
@@ -1454,34 +1453,6 @@ export type EnumCategoryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pri
  * Reference to a field of type 'CategoryType[]'
  */
 export type ListEnumCategoryTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CategoryType[]'>
-    
-
-
-/**
- * Reference to a field of type 'Json'
- */
-export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
-    
-
-
-/**
- * Reference to a field of type 'QueryMode'
- */
-export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
-    
-
-
-/**
- * Reference to a field of type 'LlRegiAppStatus'
- */
-export type EnumLlRegiAppStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlRegiAppStatus'>
-    
-
-
-/**
- * Reference to a field of type 'LlRegiAppStatus[]'
- */
-export type ListEnumLlRegiAppStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlRegiAppStatus[]'>
     
 
 
@@ -1587,6 +1558,34 @@ export type EnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputTyp
  * Reference to a field of type 'SubscriptionStatus[]'
  */
 export type ListEnumSubscriptionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SubscriptionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+/**
+ * Reference to a field of type 'LlRegiAppStatus'
+ */
+export type EnumLlRegiAppStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlRegiAppStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'LlRegiAppStatus[]'
+ */
+export type ListEnumLlRegiAppStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LlRegiAppStatus[]'>
     
 
 
@@ -1757,13 +1756,13 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   bookings?: Prisma.BookingsOmit
   category?: Prisma.CategoryOmit
-  landlordApplication?: Prisma.LandlordApplicationOmit
   landlord?: Prisma.LandlordOmit
   payment?: Prisma.PaymentOmit
   property?: Prisma.PropertyOmit
   review?: Prisma.ReviewOmit
   subscription?: Prisma.SubscriptionOmit
   tenant?: Prisma.TenantOmit
+  userApplication?: Prisma.UserApplicationOmit
   user?: Prisma.UserOmit
 }
 

@@ -11,8 +11,8 @@ router.use(auth(Role.ADMIN, Role.LANDLORD, Role.TENANT));
 
 router.post("/apply", 
     upload.fields([
-        {name: "idFrontImage", maxCount: 1},
-        {name: "idBackImage", maxCount: 1},
+        // {name: "idFrontImage", maxCount: 1},
+        // {name: "idBackImage", maxCount: 1},
         {name: "titleDeeds", maxCount: 10},
     ]), landlordController.registerAsLandlord);
 router.get("/properties", landlordController.getAllPropertiesForUser);

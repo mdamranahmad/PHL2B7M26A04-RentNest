@@ -53,13 +53,13 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Bookings: 'Bookings',
   Category: 'Category',
-  LandlordApplication: 'LandlordApplication',
   Landlord: 'Landlord',
   Payment: 'Payment',
   Property: 'Property',
   Review: 'Review',
   Subscription: 'Subscription',
   Tenant: 'Tenant',
+  UserApplication: 'UserApplication',
   User: 'User'
 } as const
 
@@ -98,24 +98,6 @@ export const CategoryScalarFieldEnum = {
 } as const
 
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
-
-
-export const LandlordApplicationScalarFieldEnum = {
-  id: 'id',
-  trackingId: 'trackingId',
-  name: 'name',
-  email: 'email',
-  titleDeeds: 'titleDeeds',
-  regiAppStatus: 'regiAppStatus',
-  reviewedBy: 'reviewedBy',
-  reviewerId: 'reviewerId',
-  reviewedAt: 'reviewedAt',
-  landlordId: 'landlordId',
-  createdAt: 'createdAt',
-  updatedAt: 'updatedAt'
-} as const
-
-export type LandlordApplicationScalarFieldEnum = (typeof LandlordApplicationScalarFieldEnum)[keyof typeof LandlordApplicationScalarFieldEnum]
 
 
 export const LandlordScalarFieldEnum = {
@@ -217,6 +199,23 @@ export const TenantScalarFieldEnum = {
 export type TenantScalarFieldEnum = (typeof TenantScalarFieldEnum)[keyof typeof TenantScalarFieldEnum]
 
 
+export const UserApplicationScalarFieldEnum = {
+  id: 'id',
+  trackingId: 'trackingId',
+  name: 'name',
+  email: 'email',
+  titleDeeds: 'titleDeeds',
+  regiAppStatus: 'regiAppStatus',
+  reviewedBy: 'reviewedBy',
+  reviewerId: 'reviewerId',
+  userId: 'userId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type UserApplicationScalarFieldEnum = (typeof UserApplicationScalarFieldEnum)[keyof typeof UserApplicationScalarFieldEnum]
+
+
 export const UserScalarFieldEnum = {
   id: 'id',
   name: 'name',
@@ -265,6 +264,14 @@ export const QueryMode = {
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -272,12 +279,4 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
-
-
-export const NullsOrder = {
-  first: 'first',
-  last: 'last'
-} as const
-
-export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
