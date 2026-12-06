@@ -3,11 +3,15 @@ import config from "./app/config";
 import { transporter } from "./app/lib/nodemailer";
 import { prisma } from "./app/lib/prisma";
 import { redisClient } from "./app/lib/redis";
+import { seedAdmin, seedLandlord, seedTenant } from "./app/utils/seed";
 
 async function main() {
     try {
         await prisma.$connect(); // Check if database connection is ok
         console.log("Database Connected Successfully.");
+        await seedAdmin();
+        await seedLandlord();
+        await seedTenant();
         await redisClient.connect();
         console.log("Redis Connected Successfully.");
         await transporter.verify();

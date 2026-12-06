@@ -42,4 +42,19 @@ export default {
     cloudinary_api_key: process.env.CLOUDINARY_API_KEY,
     cloudinary_api_secret: process.env.CLOUDINARY_API_SECRET,
     // cloudinary_url: process.env.CLOUDINARY_URL,
+
+    // Admin Credentials
+    admin_name: process.env.ADMIN_NAME,
+    admin_email: process.env.ADMIN_EMAIL,
+    admin_password: process.env.ADMIN_PASSWORD,
+
+    // Test Landlord Credentials
+    landlord_name: process.env.LANDLORD_NAME,
+    landlord_email: process.env.LANDLORD_EMAIL,
+    landlord_password: process.env.LANDLORD_PASSWORD,
+
+    // Test Tenant Credentials
+    tenant_name: process.env.TENANT_NAME,
+    tenant_email: process.env.TENANT_EMAIL,
+    tenant_password: process.env.TENANT_PASSWORD,
 };

@@ -51,6 +51,14 @@ export type UserMinAggregateOutputType = {
   needPasswordChange: boolean | null
   imageUrl: string | null
   imagePublicId: string | null
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -72,6 +80,14 @@ export type UserMaxAggregateOutputType = {
   needPasswordChange: boolean | null
   imageUrl: string | null
   imagePublicId: string | null
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -93,6 +109,14 @@ export type UserCountAggregateOutputType = {
   needPasswordChange: number
   imageUrl: number
   imagePublicId: number
+  nidNo: number
+  passportNo: number
+  drivingLicense: number
+  idFrontImageUrl: number
+  idFrontImagePublicId: number
+  idBackImageUrl: number
+  idBackImagePublicId: number
+  isIdVerified: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -124,6 +148,14 @@ export type UserMinAggregateInputType = {
   needPasswordChange?: true
   imageUrl?: true
   imagePublicId?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -145,6 +177,14 @@ export type UserMaxAggregateInputType = {
   needPasswordChange?: true
   imageUrl?: true
   imagePublicId?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -166,6 +206,14 @@ export type UserCountAggregateInputType = {
   needPasswordChange?: true
   imageUrl?: true
   imagePublicId?: true
+  nidNo?: true
+  passportNo?: true
+  drivingLicense?: true
+  idFrontImageUrl?: true
+  idFrontImagePublicId?: true
+  idBackImageUrl?: true
+  idBackImagePublicId?: true
+  isIdVerified?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -274,6 +322,14 @@ export type UserGroupByOutputType = {
   needPasswordChange: boolean
   imageUrl: string
   imagePublicId: string
+  nidNo: string | null
+  passportNo: string | null
+  drivingLicense: string | null
+  idFrontImageUrl: string | null
+  idFrontImagePublicId: string | null
+  idBackImageUrl: string | null
+  idBackImagePublicId: string | null
+  isIdVerified: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -318,6 +374,14 @@ export type UserWhereInput = {
   needPasswordChange?: Prisma.BoolFilter<"User"> | boolean
   imageUrl?: Prisma.StringFilter<"User"> | string
   imagePublicId?: Prisma.StringFilter<"User"> | string
+  nidNo?: Prisma.StringNullableFilter<"User"> | string | null
+  passportNo?: Prisma.StringNullableFilter<"User"> | string | null
+  drivingLicense?: Prisma.StringNullableFilter<"User"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableFilter<"User"> | string | null
+  idBackImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableFilter<"User"> | string | null
+  isIdVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
@@ -342,6 +406,14 @@ export type UserOrderByWithRelationInput = {
   needPasswordChange?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   imagePublicId?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  passportNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   landLord?: Prisma.LandlordOrderByWithRelationInput
@@ -369,6 +441,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   needPasswordChange?: Prisma.BoolFilter<"User"> | boolean
   imageUrl?: Prisma.StringFilter<"User"> | string
   imagePublicId?: Prisma.StringFilter<"User"> | string
+  nidNo?: Prisma.StringNullableFilter<"User"> | string | null
+  passportNo?: Prisma.StringNullableFilter<"User"> | string | null
+  drivingLicense?: Prisma.StringNullableFilter<"User"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableFilter<"User"> | string | null
+  idBackImageUrl?: Prisma.StringNullableFilter<"User"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableFilter<"User"> | string | null
+  isIdVerified?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   landLord?: Prisma.XOR<Prisma.LandlordNullableScalarRelationFilter, Prisma.LandlordWhereInput> | null
@@ -393,6 +473,14 @@ export type UserOrderByWithAggregationInput = {
   needPasswordChange?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   imagePublicId?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  passportNo?: Prisma.SortOrderInput | Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrderInput | Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -422,6 +510,14 @@ export type UserScalarWhereWithAggregatesInput = {
   needPasswordChange?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   imageUrl?: Prisma.StringWithAggregatesFilter<"User"> | string
   imagePublicId?: Prisma.StringWithAggregatesFilter<"User"> | string
+  nidNo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  passportNo?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  drivingLicense?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  idFrontImageUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  idFrontImagePublicId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  idBackImageUrl?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  idBackImagePublicId?: Prisma.StringNullableWithAggregatesFilter<"User"> | string | null
+  isIdVerified?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -443,6 +539,14 @@ export type UserCreateInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
@@ -467,6 +571,14 @@ export type UserUncheckedCreateInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
@@ -491,6 +603,14 @@ export type UserUpdateInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
@@ -515,6 +635,14 @@ export type UserUncheckedUpdateInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
@@ -539,6 +667,14 @@ export type UserCreateManyInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -560,6 +696,14 @@ export type UserUpdateManyMutationInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -581,6 +725,14 @@ export type UserUncheckedUpdateManyInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -607,6 +759,14 @@ export type UserCountOrderByAggregateInput = {
   needPasswordChange?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   imagePublicId?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -632,6 +792,14 @@ export type UserMaxOrderByAggregateInput = {
   needPasswordChange?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   imagePublicId?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -653,6 +821,14 @@ export type UserMinOrderByAggregateInput = {
   needPasswordChange?: Prisma.SortOrder
   imageUrl?: Prisma.SortOrder
   imagePublicId?: Prisma.SortOrder
+  nidNo?: Prisma.SortOrder
+  passportNo?: Prisma.SortOrder
+  drivingLicense?: Prisma.SortOrder
+  idFrontImageUrl?: Prisma.SortOrder
+  idFrontImagePublicId?: Prisma.SortOrder
+  idBackImageUrl?: Prisma.SortOrder
+  idBackImagePublicId?: Prisma.SortOrder
+  isIdVerified?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -740,6 +916,14 @@ export type UserCreateWithoutLandLordInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantCreateNestedOneWithoutUserInput
@@ -763,6 +947,14 @@ export type UserUncheckedCreateWithoutLandLordInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant?: Prisma.TenantUncheckedCreateNestedOneWithoutUserInput
@@ -802,6 +994,14 @@ export type UserUpdateWithoutLandLordInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneWithoutUserNestedInput
@@ -825,6 +1025,14 @@ export type UserUncheckedUpdateWithoutLandLordInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUncheckedUpdateOneWithoutUserNestedInput
@@ -848,6 +1056,14 @@ export type UserCreateWithoutTenantInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
@@ -871,6 +1087,14 @@ export type UserUncheckedCreateWithoutTenantInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
@@ -910,6 +1134,14 @@ export type UserUpdateWithoutTenantInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
@@ -933,6 +1165,14 @@ export type UserUncheckedUpdateWithoutTenantInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
@@ -956,6 +1196,14 @@ export type UserCreateWithoutUserApplicationsInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordCreateNestedOneWithoutUserInput
@@ -979,6 +1227,14 @@ export type UserUncheckedCreateWithoutUserApplicationsInput = {
   needPasswordChange?: boolean
   imageUrl?: string
   imagePublicId?: string
+  nidNo?: string | null
+  passportNo?: string | null
+  drivingLicense?: string | null
+  idFrontImageUrl?: string | null
+  idFrontImagePublicId?: string | null
+  idBackImageUrl?: string | null
+  idBackImagePublicId?: string | null
+  isIdVerified?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord?: Prisma.LandlordUncheckedCreateNestedOneWithoutUserInput
@@ -1018,6 +1274,14 @@ export type UserUpdateWithoutUserApplicationsInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneWithoutUserNestedInput
@@ -1041,6 +1305,14 @@ export type UserUncheckedUpdateWithoutUserApplicationsInput = {
   needPasswordChange?: Prisma.BoolFieldUpdateOperationsInput | boolean
   imageUrl?: Prisma.StringFieldUpdateOperationsInput | string
   imagePublicId?: Prisma.StringFieldUpdateOperationsInput | string
+  nidNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  passportNo?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  drivingLicense?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idFrontImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImageUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idBackImagePublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isIdVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUncheckedUpdateOneWithoutUserNestedInput
@@ -1095,6 +1367,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   needPasswordChange?: boolean
   imageUrl?: boolean
   imagePublicId?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
@@ -1120,6 +1400,14 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   needPasswordChange?: boolean
   imageUrl?: boolean
   imagePublicId?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1141,6 +1429,14 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   needPasswordChange?: boolean
   imageUrl?: boolean
   imagePublicId?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -1162,11 +1458,19 @@ export type UserSelectScalar = {
   needPasswordChange?: boolean
   imageUrl?: boolean
   imagePublicId?: boolean
+  nidNo?: boolean
+  passportNo?: boolean
+  drivingLicense?: boolean
+  idFrontImageUrl?: boolean
+  idFrontImagePublicId?: boolean
+  idBackImageUrl?: boolean
+  idBackImagePublicId?: boolean
+  isIdVerified?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "address" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "needPasswordChange" | "imageUrl" | "imagePublicId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "age" | "contactNo" | "address" | "googleId" | "authProvider" | "emailVerified" | "role" | "status" | "isDeleted" | "needPasswordChange" | "imageUrl" | "imagePublicId" | "nidNo" | "passportNo" | "drivingLicense" | "idFrontImageUrl" | "idFrontImagePublicId" | "idBackImageUrl" | "idBackImagePublicId" | "isIdVerified" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   landLord?: boolean | Prisma.User$landLordArgs<ExtArgs>
   tenant?: boolean | Prisma.User$tenantArgs<ExtArgs>
@@ -1200,6 +1504,14 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     needPasswordChange: boolean
     imageUrl: string
     imagePublicId: string
+    nidNo: string | null
+    passportNo: string | null
+    drivingLicense: string | null
+    idFrontImageUrl: string | null
+    idFrontImagePublicId: string | null
+    idBackImageUrl: string | null
+    idBackImagePublicId: string | null
+    isIdVerified: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1644,6 +1956,14 @@ export interface UserFieldRefs {
   readonly needPasswordChange: Prisma.FieldRef<"User", 'Boolean'>
   readonly imageUrl: Prisma.FieldRef<"User", 'String'>
   readonly imagePublicId: Prisma.FieldRef<"User", 'String'>
+  readonly nidNo: Prisma.FieldRef<"User", 'String'>
+  readonly passportNo: Prisma.FieldRef<"User", 'String'>
+  readonly drivingLicense: Prisma.FieldRef<"User", 'String'>
+  readonly idFrontImageUrl: Prisma.FieldRef<"User", 'String'>
+  readonly idFrontImagePublicId: Prisma.FieldRef<"User", 'String'>
+  readonly idBackImageUrl: Prisma.FieldRef<"User", 'String'>
+  readonly idBackImagePublicId: Prisma.FieldRef<"User", 'String'>
+  readonly isIdVerified: Prisma.FieldRef<"User", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
