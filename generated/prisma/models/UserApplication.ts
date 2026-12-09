@@ -30,8 +30,10 @@ export type UserApplicationMinAggregateOutputType = {
   name: string | null
   email: string | null
   regiAppStatus: $Enums.LlRegiAppStatus | null
+  rejectReason: string | null
   reviewedBy: string | null
   reviewerId: string | null
+  reviewedAt: Date | null
   userId: string | null
   isDeleted: boolean | null
   createdAt: Date | null
@@ -44,8 +46,10 @@ export type UserApplicationMaxAggregateOutputType = {
   name: string | null
   email: string | null
   regiAppStatus: $Enums.LlRegiAppStatus | null
+  rejectReason: string | null
   reviewedBy: string | null
   reviewerId: string | null
+  reviewedAt: Date | null
   userId: string | null
   isDeleted: boolean | null
   createdAt: Date | null
@@ -59,8 +63,10 @@ export type UserApplicationCountAggregateOutputType = {
   email: number
   titleDeeds: number
   regiAppStatus: number
+  rejectReason: number
   reviewedBy: number
   reviewerId: number
+  reviewedAt: number
   userId: number
   isDeleted: number
   createdAt: number
@@ -75,8 +81,10 @@ export type UserApplicationMinAggregateInputType = {
   name?: true
   email?: true
   regiAppStatus?: true
+  rejectReason?: true
   reviewedBy?: true
   reviewerId?: true
+  reviewedAt?: true
   userId?: true
   isDeleted?: true
   createdAt?: true
@@ -89,8 +97,10 @@ export type UserApplicationMaxAggregateInputType = {
   name?: true
   email?: true
   regiAppStatus?: true
+  rejectReason?: true
   reviewedBy?: true
   reviewerId?: true
+  reviewedAt?: true
   userId?: true
   isDeleted?: true
   createdAt?: true
@@ -104,8 +114,10 @@ export type UserApplicationCountAggregateInputType = {
   email?: true
   titleDeeds?: true
   regiAppStatus?: true
+  rejectReason?: true
   reviewedBy?: true
   reviewerId?: true
+  reviewedAt?: true
   userId?: true
   isDeleted?: true
   createdAt?: true
@@ -192,8 +204,10 @@ export type UserApplicationGroupByOutputType = {
   email: string
   titleDeeds: runtime.JsonValue | null
   regiAppStatus: $Enums.LlRegiAppStatus
+  rejectReason: string | null
   reviewedBy: string | null
   reviewerId: string | null
+  reviewedAt: Date | null
   userId: string
   isDeleted: boolean
   createdAt: Date
@@ -228,8 +242,10 @@ export type UserApplicationWhereInput = {
   email?: Prisma.StringFilter<"UserApplication"> | string
   titleDeeds?: Prisma.JsonNullableFilter<"UserApplication">
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFilter<"UserApplication"> | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"UserApplication"> | Date | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
   isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
@@ -244,8 +260,10 @@ export type UserApplicationOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   titleDeeds?: Prisma.SortOrderInput | Prisma.SortOrder
   regiAppStatus?: Prisma.SortOrder
+  rejectReason?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -263,8 +281,10 @@ export type UserApplicationWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringFilter<"UserApplication"> | string
   titleDeeds?: Prisma.JsonNullableFilter<"UserApplication">
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFilter<"UserApplication"> | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"UserApplication"> | Date | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
   isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
@@ -279,8 +299,10 @@ export type UserApplicationOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   titleDeeds?: Prisma.SortOrderInput | Prisma.SortOrder
   regiAppStatus?: Prisma.SortOrder
+  rejectReason?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -300,8 +322,10 @@ export type UserApplicationScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"UserApplication"> | string
   titleDeeds?: Prisma.JsonNullableWithAggregatesFilter<"UserApplication">
   regiAppStatus?: Prisma.EnumLlRegiAppStatusWithAggregatesFilter<"UserApplication"> | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.StringNullableWithAggregatesFilter<"UserApplication"> | string | null
   reviewedBy?: Prisma.StringNullableWithAggregatesFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableWithAggregatesFilter<"UserApplication"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"UserApplication"> | Date | string | null
   userId?: Prisma.StringWithAggregatesFilter<"UserApplication"> | string
   isDeleted?: Prisma.BoolWithAggregatesFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserApplication"> | Date | string
@@ -315,8 +339,10 @@ export type UserApplicationCreateInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -330,8 +356,10 @@ export type UserApplicationUncheckedCreateInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   userId: string
   isDeleted?: boolean
   createdAt?: Date | string
@@ -345,8 +373,10 @@ export type UserApplicationUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -360,8 +390,10 @@ export type UserApplicationUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -375,8 +407,10 @@ export type UserApplicationCreateManyInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   userId: string
   isDeleted?: boolean
   createdAt?: Date | string
@@ -390,8 +424,10 @@ export type UserApplicationUpdateManyMutationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -404,8 +440,10 @@ export type UserApplicationUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -419,8 +457,10 @@ export type UserApplicationCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   titleDeeds?: Prisma.SortOrder
   regiAppStatus?: Prisma.SortOrder
+  rejectReason?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -433,8 +473,10 @@ export type UserApplicationMaxOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   regiAppStatus?: Prisma.SortOrder
+  rejectReason?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -447,8 +489,10 @@ export type UserApplicationMinOrderByAggregateInput = {
   name?: Prisma.SortOrder
   email?: Prisma.SortOrder
   regiAppStatus?: Prisma.SortOrder
+  rejectReason?: Prisma.SortOrder
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
+  reviewedAt?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -518,8 +562,10 @@ export type UserApplicationCreateWithoutUserInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -532,8 +578,10 @@ export type UserApplicationUncheckedCreateWithoutUserInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -575,8 +623,10 @@ export type UserApplicationScalarWhereInput = {
   email?: Prisma.StringFilter<"UserApplication"> | string
   titleDeeds?: Prisma.JsonNullableFilter<"UserApplication">
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFilter<"UserApplication"> | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
+  reviewedAt?: Prisma.DateTimeNullableFilter<"UserApplication"> | Date | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
   isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
@@ -590,8 +640,10 @@ export type UserApplicationCreateManyUserInput = {
   email: string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: $Enums.LlRegiAppStatus
+  rejectReason?: string | null
   reviewedBy?: string | null
   reviewerId?: string | null
+  reviewedAt?: Date | string | null
   isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -604,8 +656,10 @@ export type UserApplicationUpdateWithoutUserInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -618,8 +672,10 @@ export type UserApplicationUncheckedUpdateWithoutUserInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -632,8 +688,10 @@ export type UserApplicationUncheckedUpdateManyWithoutUserInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   titleDeeds?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
+  rejectReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -648,8 +706,10 @@ export type UserApplicationSelect<ExtArgs extends runtime.Types.Extensions.Inter
   email?: boolean
   titleDeeds?: boolean
   regiAppStatus?: boolean
+  rejectReason?: boolean
   reviewedBy?: boolean
   reviewerId?: boolean
+  reviewedAt?: boolean
   userId?: boolean
   isDeleted?: boolean
   createdAt?: boolean
@@ -664,8 +724,10 @@ export type UserApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   email?: boolean
   titleDeeds?: boolean
   regiAppStatus?: boolean
+  rejectReason?: boolean
   reviewedBy?: boolean
   reviewerId?: boolean
+  reviewedAt?: boolean
   userId?: boolean
   isDeleted?: boolean
   createdAt?: boolean
@@ -680,8 +742,10 @@ export type UserApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   email?: boolean
   titleDeeds?: boolean
   regiAppStatus?: boolean
+  rejectReason?: boolean
   reviewedBy?: boolean
   reviewerId?: boolean
+  reviewedAt?: boolean
   userId?: boolean
   isDeleted?: boolean
   createdAt?: boolean
@@ -696,15 +760,17 @@ export type UserApplicationSelectScalar = {
   email?: boolean
   titleDeeds?: boolean
   regiAppStatus?: boolean
+  rejectReason?: boolean
   reviewedBy?: boolean
   reviewerId?: boolean
+  reviewedAt?: boolean
   userId?: boolean
   isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingId" | "name" | "email" | "titleDeeds" | "regiAppStatus" | "reviewedBy" | "reviewerId" | "userId" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["userApplication"]>
+export type UserApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingId" | "name" | "email" | "titleDeeds" | "regiAppStatus" | "rejectReason" | "reviewedBy" | "reviewerId" | "reviewedAt" | "userId" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["userApplication"]>
 export type UserApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -727,8 +793,10 @@ export type $UserApplicationPayload<ExtArgs extends runtime.Types.Extensions.Int
     email: string
     titleDeeds: runtime.JsonValue | null
     regiAppStatus: $Enums.LlRegiAppStatus
+    rejectReason: string | null
     reviewedBy: string | null
     reviewerId: string | null
+    reviewedAt: Date | null
     userId: string
     isDeleted: boolean
     createdAt: Date
@@ -1163,8 +1231,10 @@ export interface UserApplicationFieldRefs {
   readonly email: Prisma.FieldRef<"UserApplication", 'String'>
   readonly titleDeeds: Prisma.FieldRef<"UserApplication", 'Json'>
   readonly regiAppStatus: Prisma.FieldRef<"UserApplication", 'LlRegiAppStatus'>
+  readonly rejectReason: Prisma.FieldRef<"UserApplication", 'String'>
   readonly reviewedBy: Prisma.FieldRef<"UserApplication", 'String'>
   readonly reviewerId: Prisma.FieldRef<"UserApplication", 'String'>
+  readonly reviewedAt: Prisma.FieldRef<"UserApplication", 'DateTime'>
   readonly userId: Prisma.FieldRef<"UserApplication", 'String'>
   readonly isDeleted: Prisma.FieldRef<"UserApplication", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"UserApplication", 'DateTime'>

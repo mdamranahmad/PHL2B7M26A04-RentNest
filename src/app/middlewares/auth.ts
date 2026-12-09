@@ -12,7 +12,7 @@ declare global {
     namespace Express {
         interface Request {
             user?: {
-                id: string;
+                userId: string;
                 name: string;
                 email: string;
                 role: Role;
@@ -69,7 +69,7 @@ export const auth = (...requiredRoles: Role[]) => {
             }
 
             req.user = {
-                id: user.id,
+                userId: user.id,
                 name: user.name,
                 email: user.email,
                 role: user.role,

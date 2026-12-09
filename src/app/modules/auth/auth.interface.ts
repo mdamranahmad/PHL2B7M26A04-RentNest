@@ -15,6 +15,13 @@ import { Role, UserStatus } from "../../../../generated/prisma/enums";
 //     properties?: string;
 // }
 
+export interface IUser {
+    userId: string;
+    email: string;
+    name: string;
+    role: string;
+}
+
 export interface IUserRegisterPayload {
     name: string;
     email: string;

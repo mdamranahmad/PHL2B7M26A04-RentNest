@@ -7,6 +7,7 @@ import {
 } from "../../../../generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 import {
+    IApproveApplicationPayload,
     ILlAppQuery,
     IPropertyQuery,
     IUpdateStatus,
@@ -17,6 +18,9 @@ import {
     UserApplicationScalarWhereInput,
     UserWhereInput,
 } from "../../../../generated/prisma/models";
+import { IUser } from "../auth/auth.interface";
+import { AppError } from "../../middlewares/appError";
+import httpStatus from "http-status";
 
 // ================================================================
 // A function to get all pending application
@@ -102,6 +106,82 @@ const getPendingApplications = async (query: ILlAppQuery) => {
             totalPages: Math.ceil(totalAppCount / limit),
         },
     };
+};
+
+// ================================================================
+// A function to approve user application to be a registered landlord
+// ================================================================
+const approveApplication = async (
+    payload: IApproveApplicationPayload,
+    reviewer: IUser,
+) => {
+    const { applicationId, regiAppStatus, rejectReason } = payload;
+
+    const isApplicationExists = await prisma.userApplication.findUnique({
+        where: { id: applicationId },
+        include: { user: { omit: { passwordHash: true } } },
+    });
+
+    if (!isApplicationExists) {
+        throw new AppError(httpStatus.NOT_FOUND, "Application not found!");
+    }
+
+    if (isApplicationExists.isDeleted) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Application Deleted!");
+    }
+
+    if (
+        isApplicationExists.regiAppStatus !==
+        LlRegiAppStatus.PENDING_VERIFICATION
+    ) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "Application is not pending!",
+        );
+    }
+
+    if (isApplicationExists.user.isDeleted) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User is deleted!");
+    }
+
+    if (!isApplicationExists.user.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User email not varified!");
+    }
+
+    if (isApplicationExists.user.role === Role.LANDLORD) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "User is already registered as landlord!",
+        );
+    }
+
+    if (regiAppStatus === LlRegiAppStatus.REJECTED && !rejectReason) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "Rejection reason is required to reject an application!",
+        );
+    }
+
+    const approvedApplication = await prisma.userApplication.update({
+        where: { id: applicationId },
+        data: {
+            regiAppStatus,
+            rejectReason:
+                regiAppStatus === LlRegiAppStatus.REJECTED
+                    ? rejectReason
+                    : null,
+            reviewedBy: reviewer.name,
+            reviewerId: reviewer.userId,
+            reviewedAt: new Date(),
+            user: {
+                update: {
+                    role: Role.LANDLORD,
+                },
+            },
+        },
+    });
+
+    return approvedApplication;
 };
 
 // ================================================================
@@ -403,6 +483,7 @@ const getAllRentalRequests = async () => {
 
 export const adminService = {
     getPendingApplications,
+    approveApplication,
     getAllUsers,
     updateUserStatus,
     getAllProperties,

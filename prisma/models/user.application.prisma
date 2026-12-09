@@ -5,8 +5,10 @@ model UserApplication {
   email         String
   titleDeeds    Json?
   regiAppStatus LlRegiAppStatus @default(PENDING_VERIFICATION)
+  rejectReason  String?
   reviewedBy    String?
   reviewerId    String?
+  reviewedAt    DateTime?
   userId        String
   user          User            @relation(fields: [userId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   isDeleted     Boolean @default(false)

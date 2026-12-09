@@ -24,6 +24,28 @@ const getPendingApplications = catchAsync(
 );
 
 // ================================================================
+// A function to approve user application to be a registered landlord
+// ================================================================
+const approveApplication = catchAsync(async (req: Request, res: Response) => {
+    const user = req.user;
+
+    if (!user) {
+        throw new AppError(httpStatus.FORBIDDEN, "User Not Logged In!");
+    }
+
+    const payload = req.body;
+
+    const result = await adminService.approveApplication(payload, user);
+
+    sendResponse(res, {
+        success: true,
+        statusCode: httpStatus.OK,
+        message: "Application Approved!",
+        data: result,
+    });
+});
+
+// ================================================================
 // A function to get all user profiles from the system
 // ================================================================
 const getAllUsers = catchAsync(async (req: Request, res: Response) => {
@@ -91,6 +113,7 @@ const getAllRentalRequests = catchAsync(async (req: Request, res: Response) => {
 
 export const adminController = {
     getPendingApplications,
+    approveApplication,
     getAllUsers,
     updateUserStatus,
     getAllProperties,

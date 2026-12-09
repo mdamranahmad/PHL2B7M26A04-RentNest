@@ -9,6 +9,7 @@ const router = Router();
 router.use(auth(Role.ADMIN));
 
 router.get("/pending-applications", adminController.getPendingApplications);
+router.patch("/pending-applications", adminController.approveApplication);
 router.get("/users", adminController.getAllUsers);
 router.patch("/users/:id", adminController.updateUserStatus);
 router.get("/properties", adminController.getAllProperties);

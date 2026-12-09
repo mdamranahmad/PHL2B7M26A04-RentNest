@@ -1,6 +1,7 @@
 import { Category, User } from "../../../../generated/prisma/client";
 import {
     AvailabilityStatus,
+    LlRegiAppStatus,
     UserStatus,
 } from "../../../../generated/prisma/enums";
 import {
@@ -43,4 +44,10 @@ export interface ILlAppQuery extends UserApplicationScalarWhereInput {
     limit?: string;
     sortOrder?: string;
     sortBy?: string;
+}
+
+export interface IApproveApplicationPayload {
+    applicationId: string;
+    regiAppStatus: LlRegiAppStatus;
+    rejectReason: string;
 }
