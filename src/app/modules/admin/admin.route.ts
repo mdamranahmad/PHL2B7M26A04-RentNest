@@ -8,6 +8,7 @@ const router = Router();
 // Only Admin can access these routes
 router.use(auth(Role.ADMIN));
 
+router.get("/pending-applications", adminController.getPendingApplications);
 router.get("/users", adminController.getAllUsers);
 router.patch("/users/:id", adminController.updateUserStatus);
 router.get("/properties", adminController.getAllProperties);

@@ -33,6 +33,7 @@ export type UserApplicationMinAggregateOutputType = {
   reviewedBy: string | null
   reviewerId: string | null
   userId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -46,6 +47,7 @@ export type UserApplicationMaxAggregateOutputType = {
   reviewedBy: string | null
   reviewerId: string | null
   userId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -60,6 +62,7 @@ export type UserApplicationCountAggregateOutputType = {
   reviewedBy: number
   reviewerId: number
   userId: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -75,6 +78,7 @@ export type UserApplicationMinAggregateInputType = {
   reviewedBy?: true
   reviewerId?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +92,7 @@ export type UserApplicationMaxAggregateInputType = {
   reviewedBy?: true
   reviewerId?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -102,6 +107,7 @@ export type UserApplicationCountAggregateInputType = {
   reviewedBy?: true
   reviewerId?: true
   userId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -189,6 +195,7 @@ export type UserApplicationGroupByOutputType = {
   reviewedBy: string | null
   reviewerId: string | null
   userId: string
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: UserApplicationCountAggregateOutputType | null
@@ -224,6 +231,7 @@ export type UserApplicationWhereInput = {
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
+  isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -239,6 +247,7 @@ export type UserApplicationOrderByWithRelationInput = {
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
@@ -257,6 +266,7 @@ export type UserApplicationWhereUniqueInput = Prisma.AtLeast<{
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
+  isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -272,6 +282,7 @@ export type UserApplicationOrderByWithAggregationInput = {
   reviewedBy?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewerId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserApplicationCountOrderByAggregateInput
@@ -292,6 +303,7 @@ export type UserApplicationScalarWhereWithAggregatesInput = {
   reviewedBy?: Prisma.StringNullableWithAggregatesFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableWithAggregatesFilter<"UserApplication"> | string | null
   userId?: Prisma.StringWithAggregatesFilter<"UserApplication"> | string
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"UserApplication"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"UserApplication"> | Date | string
 }
@@ -305,6 +317,7 @@ export type UserApplicationCreateInput = {
   regiAppStatus?: $Enums.LlRegiAppStatus
   reviewedBy?: string | null
   reviewerId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   user: Prisma.UserCreateNestedOneWithoutUserApplicationsInput
@@ -320,6 +333,7 @@ export type UserApplicationUncheckedCreateInput = {
   reviewedBy?: string | null
   reviewerId?: string | null
   userId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -333,6 +347,7 @@ export type UserApplicationUpdateInput = {
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   user?: Prisma.UserUpdateOneRequiredWithoutUserApplicationsNestedInput
@@ -348,6 +363,7 @@ export type UserApplicationUncheckedUpdateInput = {
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -362,6 +378,7 @@ export type UserApplicationCreateManyInput = {
   reviewedBy?: string | null
   reviewerId?: string | null
   userId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -375,6 +392,7 @@ export type UserApplicationUpdateManyMutationInput = {
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -389,6 +407,7 @@ export type UserApplicationUncheckedUpdateManyInput = {
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -403,6 +422,7 @@ export type UserApplicationCountOrderByAggregateInput = {
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -416,6 +436,7 @@ export type UserApplicationMaxOrderByAggregateInput = {
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -429,6 +450,7 @@ export type UserApplicationMinOrderByAggregateInput = {
   reviewedBy?: Prisma.SortOrder
   reviewerId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -498,6 +520,7 @@ export type UserApplicationCreateWithoutUserInput = {
   regiAppStatus?: $Enums.LlRegiAppStatus
   reviewedBy?: string | null
   reviewerId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -511,6 +534,7 @@ export type UserApplicationUncheckedCreateWithoutUserInput = {
   regiAppStatus?: $Enums.LlRegiAppStatus
   reviewedBy?: string | null
   reviewerId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -554,6 +578,7 @@ export type UserApplicationScalarWhereInput = {
   reviewedBy?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   reviewerId?: Prisma.StringNullableFilter<"UserApplication"> | string | null
   userId?: Prisma.StringFilter<"UserApplication"> | string
+  isDeleted?: Prisma.BoolFilter<"UserApplication"> | boolean
   createdAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"UserApplication"> | Date | string
 }
@@ -567,6 +592,7 @@ export type UserApplicationCreateManyUserInput = {
   regiAppStatus?: $Enums.LlRegiAppStatus
   reviewedBy?: string | null
   reviewerId?: string | null
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -580,6 +606,7 @@ export type UserApplicationUpdateWithoutUserInput = {
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -593,6 +620,7 @@ export type UserApplicationUncheckedUpdateWithoutUserInput = {
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -606,6 +634,7 @@ export type UserApplicationUncheckedUpdateManyWithoutUserInput = {
   regiAppStatus?: Prisma.EnumLlRegiAppStatusFieldUpdateOperationsInput | $Enums.LlRegiAppStatus
   reviewedBy?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewerId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -622,6 +651,7 @@ export type UserApplicationSelect<ExtArgs extends runtime.Types.Extensions.Inter
   reviewedBy?: boolean
   reviewerId?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -637,6 +667,7 @@ export type UserApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   reviewedBy?: boolean
   reviewerId?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -652,6 +683,7 @@ export type UserApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   reviewedBy?: boolean
   reviewerId?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -667,11 +699,12 @@ export type UserApplicationSelectScalar = {
   reviewedBy?: boolean
   reviewerId?: boolean
   userId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingId" | "name" | "email" | "titleDeeds" | "regiAppStatus" | "reviewedBy" | "reviewerId" | "userId" | "createdAt" | "updatedAt", ExtArgs["result"]["userApplication"]>
+export type UserApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "trackingId" | "name" | "email" | "titleDeeds" | "regiAppStatus" | "reviewedBy" | "reviewerId" | "userId" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["userApplication"]>
 export type UserApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -697,6 +730,7 @@ export type $UserApplicationPayload<ExtArgs extends runtime.Types.Extensions.Int
     reviewedBy: string | null
     reviewerId: string | null
     userId: string
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["userApplication"]>
@@ -1132,6 +1166,7 @@ export interface UserApplicationFieldRefs {
   readonly reviewedBy: Prisma.FieldRef<"UserApplication", 'String'>
   readonly reviewerId: Prisma.FieldRef<"UserApplication", 'String'>
   readonly userId: Prisma.FieldRef<"UserApplication", 'String'>
+  readonly isDeleted: Prisma.FieldRef<"UserApplication", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"UserApplication", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"UserApplication", 'DateTime'>
 }

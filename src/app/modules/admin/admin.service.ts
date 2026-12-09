@@ -1,15 +1,108 @@
 import {
     AvailabilityStatus,
     CategoryType,
+    LlRegiAppStatus,
     Role,
     UserStatus,
 } from "../../../../generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
-import { IPropertyQuery, IUpdateStatus, IUserQuery } from "./admin.interface";
+import {
+    ILlAppQuery,
+    IPropertyQuery,
+    IUpdateStatus,
+    IUserQuery,
+} from "./admin.interface";
 import {
     PropertyWhereInput,
+    UserApplicationScalarWhereInput,
     UserWhereInput,
 } from "../../../../generated/prisma/models";
+
+// ================================================================
+// A function to get all pending application
+// ================================================================
+const getPendingApplications = async (query: ILlAppQuery) => {
+    const limit = query.limit ? Number(query.limit) : 10;
+    const page = query.page ? Number(query.page) : 1;
+    const skip = (page - 1) * limit;
+    const sortBy = query.sortBy ? query.sortBy : "createdAt";
+    const sortOrder = query.sortOrder ? query.sortOrder : "desc";
+
+    const andConditions: UserApplicationScalarWhereInput[] = [];
+
+    if (query.searchTerm && typeof query.searchTerm === "string") {
+        andConditions.push({
+            OR: [
+                {
+                    name: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    email: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    trackingId: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    reviewedBy: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+            ],
+        });
+    }
+
+    if (query.regiAppStatus) {
+        andConditions.push({
+            regiAppStatus: query.regiAppStatus as LlRegiAppStatus,
+        });
+    }
+
+    andConditions.push({
+        isDeleted: false,
+    });
+
+    const allLlApp = await prisma.userApplication.findMany({
+        where: { AND: andConditions.length > 0 ? andConditions : undefined },
+        take: limit,
+        skip,
+
+        orderBy: {
+            [sortBy]: sortOrder,
+        },
+
+        include: {
+            user: {
+                omit: {
+                    passwordHash: false,
+                },
+            },
+        },
+    });
+
+    const totalAppCount = await prisma.userApplication.count({
+        where: { AND: andConditions },
+    });
+
+    return {
+        applications: allLlApp,
+        meta: {
+            page,
+            limit,
+            total: totalAppCount,
+            totalPages: Math.ceil(totalAppCount / limit),
+        },
+    };
+};
 
 // ================================================================
 // A function to get all users profile from the system
@@ -309,6 +402,7 @@ const getAllRentalRequests = async () => {
 };
 
 export const adminService = {
+    getPendingApplications,
     getAllUsers,
     updateUserStatus,
     getAllProperties,

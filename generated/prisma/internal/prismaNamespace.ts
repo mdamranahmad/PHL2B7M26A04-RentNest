@@ -1314,6 +1314,7 @@ export const UserApplicationScalarFieldEnum = {
   reviewedBy: 'reviewedBy',
   reviewerId: 'reviewerId',
   userId: 'userId',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

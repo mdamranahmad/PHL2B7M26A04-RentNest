@@ -6,6 +6,24 @@ import httpStatus from "http-status";
 import { AppError } from "../../middlewares/appError";
 
 // ================================================================
+// A function to get all pending application
+// ================================================================
+const getPendingApplications = catchAsync(
+    async (req: Request, res: Response) => {
+        const query = req.query;
+
+        const result = await adminService.getPendingApplications(query);
+
+        sendResponse(res, {
+            success: true,
+            statusCode: httpStatus.OK,
+            message: "User Application Retrived Successfully.",
+            data: result,
+        });
+    },
+);
+
+// ================================================================
 // A function to get all user profiles from the system
 // ================================================================
 const getAllUsers = catchAsync(async (req: Request, res: Response) => {
@@ -72,6 +90,7 @@ const getAllRentalRequests = catchAsync(async (req: Request, res: Response) => {
 });
 
 export const adminController = {
+    getPendingApplications,
     getAllUsers,
     updateUserStatus,
     getAllProperties,

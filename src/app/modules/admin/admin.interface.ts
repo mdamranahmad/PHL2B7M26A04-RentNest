@@ -5,6 +5,7 @@ import {
 } from "../../../../generated/prisma/enums";
 import {
     PropertyWhereInput,
+    UserApplicationScalarWhereInput,
     UserWhereInput,
 } from "../../../../generated/prisma/models";
 
@@ -29,6 +30,14 @@ export interface IPropertyQuery extends PropertyWhereInput {
 }
 
 export interface IUserQuery extends UserWhereInput {
+    searchTerm?: string;
+    page?: string;
+    limit?: string;
+    sortOrder?: string;
+    sortBy?: string;
+}
+
+export interface ILlAppQuery extends UserApplicationScalarWhereInput {
     searchTerm?: string;
     page?: string;
     limit?: string;
