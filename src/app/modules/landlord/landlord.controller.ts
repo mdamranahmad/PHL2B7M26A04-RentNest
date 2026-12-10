@@ -10,16 +10,19 @@ import { sendResponse } from "../../utils/sendResponse";
 // ================================================================
 
 const registerAsLandlord = catchAsync(async (req: Request, res: Response) => {
-    const landlordId = req.user?.id as string;
+    const user = req.user;
+    if (!user) {
+        throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
+    }
     // const payload = JSON.parse(req.body.data);
     const files = req.files as { [fieldname: string]: Express.Multer.File[] };
     // const idFrontImage = files?.["idFrontImage"]?.[0];
     // const idBackImage = files?.["idBackImage"]?.[0];
     const titleDeeds = files?.["titleDeeds"] ?? [];
-    const bufferFiles = { 
-        // idFrontImage, 
-        // idBackImage, 
-        titleDeeds 
+    const bufferFiles = {
+        // idFrontImage,
+        // idBackImage,
+        titleDeeds,
     };
     // console.log("req: ", req)
     // console.log(payload, bufferFiles);
@@ -27,7 +30,7 @@ const registerAsLandlord = catchAsync(async (req: Request, res: Response) => {
     const result = await landlordService.registerAsLandlord(
         // payload,
         bufferFiles,
-        landlordId,
+        user,
     );
 
     sendResponse(res, {

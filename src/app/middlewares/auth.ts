@@ -57,9 +57,13 @@ export const auth = (...requiredRoles: Role[]) => {
                 );
             }
 
-            const user = await prisma.user.findUniqueOrThrow({
+            const user = await prisma.user.findUnique({
                 where: { id, name, email, role },
             });
+
+            if (!user) {
+                throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
+            }
 
             if (user.status === "BANNED") {
                 throw new AppError(

@@ -141,7 +141,12 @@ const loginUserWithRefreshToken = catchAsync(
 // A function to fetch user profile from the database
 // ================================================================
 const getProfile = catchAsync(async (req: Request, res: Response) => {
-    const profile = await authService.getProfile(req.user?.id as string);
+    const user = req.user;
+    if (!user) {
+        throw new AppError(httpstatus.FORBIDDEN, "User not logged in!");
+    }
+
+    const profile = await authService.getProfile(user.userId);
 
     sendResponse(res, {
         success: true,
@@ -203,13 +208,12 @@ const resetPassword = catchAsync(async (req: Request, res: Response) => {
 // ================================================================
 const updateUserProfile = catchAsync(async (req: Request, res: Response) => {
     const payload = req.body;
-    const userId = req.user?.id;
-
-    if (!userId) {
-        throw new AppError(httpstatus.UNAUTHORIZED, "Please log in!");
+    const user = req.user;
+    if (!user) {
+        throw new AppError(httpstatus.FORBIDDEN, "User not logged in!");
     }
 
-    const result = await authService.updateUserProfile(payload, userId);
+    const result = await authService.updateUserProfile(payload, user.userId);
 
     sendResponse(res, {
         success: true,
@@ -225,19 +229,18 @@ const updateUserProfile = catchAsync(async (req: Request, res: Response) => {
 const uploadUserProfileIMage = catchAsync(
     async (req: Request, res: Response) => {
         const payload = req.file;
-        const userId = req.user?.id;
+        const user = req.user;
+        if (!user) {
+            throw new AppError(httpstatus.FORBIDDEN, "User not logged in!");
+        }
 
         if (!payload) {
             throw new AppError(httpstatus.NO_CONTENT, "No image uploaded!");
         }
 
-        if (!userId) {
-            throw new AppError(httpstatus.UNAUTHORIZED, "Please log in!");
-        }
-
         const result = await authService.uploadUserProfileIMage(
             payload.buffer,
-            userId,
+            user.userId,
         );
 
         sendResponse(res, {

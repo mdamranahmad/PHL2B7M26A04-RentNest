@@ -19,6 +19,7 @@ import path from "path";
 import ejs from "ejs";
 import { transporter } from "../../lib/nodemailer";
 import config from "../../config";
+import { IUser } from "../auth/auth.interface";
 
 // ================================================================
 // A function to register as landlord into the system
@@ -26,11 +27,11 @@ import config from "../../config";
 const registerAsLandlord = async (
     // payload: IRegisterLandlordPayloadBody,
     bufferFile: IRegisterLandlordPayloadFiles,
-    userId: string,
+    user: IUser,
 ) => {
     // Checks if the user already exists in the system
     const isUserExists = await prisma.user.findUnique({
-        where: { id: userId },
+        where: { id: user.userId },
         select: {
             id: true,
             name: true,
@@ -60,7 +61,7 @@ const registerAsLandlord = async (
         throw new AppError(httpStatus.FORBIDDEN, "Email Not Verified!");
     }
 
-    if (isUserExists.landLord?.userId === userId) {
+    if (isUserExists.landLord?.userId === user.userId) {
         throw new AppError(
             httpStatus.BAD_REQUEST,
             "user already applied as landlord!",

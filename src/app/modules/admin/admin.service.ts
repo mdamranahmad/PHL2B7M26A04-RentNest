@@ -162,7 +162,7 @@ const approveApplication = async (
         );
     }
 
-    const approvedApplication = await prisma.userApplication.update({
+    const reviewedApplication = await prisma.userApplication.update({
         where: { id: applicationId },
         data: {
             regiAppStatus,
@@ -173,15 +173,17 @@ const approveApplication = async (
             reviewedBy: reviewer.name,
             reviewerId: reviewer.userId,
             reviewedAt: new Date(),
-            user: {
-                update: {
-                    role: Role.LANDLORD,
+            ...(regiAppStatus === LlRegiAppStatus.APPROVED && {
+                user: {
+                    update: {
+                        role: Role.LANDLORD,
+                    },
                 },
-            },
+            }),
         },
     });
 
-    return approvedApplication;
+    return reviewedApplication;
 };
 
 // ================================================================

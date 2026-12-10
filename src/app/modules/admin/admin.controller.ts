@@ -40,7 +40,7 @@ const approveApplication = catchAsync(async (req: Request, res: Response) => {
     sendResponse(res, {
         success: true,
         statusCode: httpStatus.OK,
-        message: "Application Approved!",
+        message: `Application ${result.regiAppStatus.toLocaleLowerCase()}!`,
         data: result,
     });
 });
