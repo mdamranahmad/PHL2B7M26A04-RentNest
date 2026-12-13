@@ -51,7 +51,7 @@ app.get("/", (req: Request, res: Response) => {
     res.send("Hello World");
 });
 app.use("/api/v1/auth", authRoutes);
-app.use("/api/categories", categoriesRoutes);
+app.use("/api/v1/categories", categoriesRoutes);
 app.use("/api/v1/landlord", landlordRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/properties", propertyRoutes);

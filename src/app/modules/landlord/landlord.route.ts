@@ -9,14 +9,24 @@ const router = Router();
 // Implementation of auth middleware to ensure only user with admin/landlord role have access to module routes
 router.use(auth(Role.ADMIN, Role.LANDLORD, Role.TENANT));
 
-router.post("/apply", 
+router.post(
+    "/apply",
     upload.fields([
         // {name: "idFrontImage", maxCount: 1},
         // {name: "idBackImage", maxCount: 1},
-        {name: "titleDeeds", maxCount: 10},
-    ]), landlordController.registerAsLandlord);
+        { name: "titleDeeds", maxCount: 10 },
+    ]),
+    landlordController.registerAsLandlord,
+);
 router.get("/properties", landlordController.getAllPropertiesForUser);
-router.post("/properties", landlordController.createProperties);
+router.post(
+    "/properties",
+    upload.fields([
+        { name: "thumbnail", maxCount: 1 },
+        { name: "images", maxCount: 3 },
+    ]),
+    landlordController.createProperties,
+);
 router.put("/properties/:id", landlordController.updateProperties);
 router.delete("/properties/:id", landlordController.deleteProperties);
 router.get("/requests", landlordController.rentalRequestsForLandlord);

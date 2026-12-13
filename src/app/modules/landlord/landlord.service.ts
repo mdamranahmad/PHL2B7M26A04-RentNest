@@ -8,7 +8,9 @@ import { cloudinary } from "../../lib/cloudinary";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../middlewares/appError";
 import {
-    IProperties,
+    ICreatePropertyPayloadBody,
+    ICreatePropertyPayloadBuffers,
+    // IProperties,
     IRegisterLandlordPayloadBody,
     IRegisterLandlordPayloadFiles,
     IUpdateProperties,
@@ -228,43 +230,137 @@ const getAllPropertiesForUser = async (landLordId: string) => {
 // ================================================================
 // A function to create property into the system
 // ================================================================
-const createProperties = async (payload: IProperties, landLordId: string) => {
+const createProperties = async (
+    payload: ICreatePropertyPayloadBody,
+    bufferFiles: ICreatePropertyPayloadBuffers,
+    landLord: IUser,
+) => {
     // Payload Destructure
-    const {
-        title,
-        description,
-        location,
-        price,
-        amenities,
-        thumbnail,
-        images,
-        category,
-        isAvailable,
-    } = payload;
+    const { title, description, location, price, amenities, category } =
+        payload;
 
-    // Check if user exists
-    await prisma.user.findUniqueOrThrow({
-        where: { id: landLordId },
-    });
+    // // Check if user exists
+    // const isLandlordExists = await prisma.landlord.findUnique({
+    //     where: { userId: landLord.userId },
+    //     select: {
+    //         id: true,
+    //         name: true,
+    //         email: true,
+    //         isDeleted: true,
+    //         registrationStatus: true,
+    //         user: {
+    //             select: { emailVerified: true, isDeleted: true, role: true },
+    //         },
+    //     },
+    // });
 
+    // if (!isLandlordExists) {
+    //     throw new AppError(httpStatus.NOT_FOUND, "Landlord does not exists!");
+    // }
+
+    // if (isLandlordExists.isDeleted || isLandlordExists.user.isDeleted) {
+    //     throw new AppError(httpStatus.FORBIDDEN, "User is deleted!");
+    // }
+
+    // if (
+    //     isLandlordExists.registrationStatus !== LlRegiStatus.APPROVED ||
+    //     isLandlordExists.user.role !== Role.LANDLORD
+    // ) {
+    //     throw new AppError(
+    //         httpStatus.FORBIDDEN,
+    //         "Landlord status not approved!",
+    //     );
+    // }
+
+    // if (!isLandlordExists.user.emailVerified) {
+    //     throw new AppError(
+    //         httpStatus.BAD_REQUEST,
+    //         "User email is not varified!",
+    //     );
+    // }
+
+    console.log(payload)
     // Find category for new property
-    const findCategory = await prisma.category.findUniqueOrThrow({
+    const isCategoryExists = await prisma.category.findUnique({
         where: { categoryType: category },
     });
 
+    if (!isCategoryExists) {
+        throw new AppError(
+            httpStatus.NOT_FOUND,
+            "Property category not found!",
+        );
+    }
+
+    const [thumbnailUploadResult, imageUploadResults] = await Promise.all([
+        await new Promise<UploadApiResponse>((resolve, reject) => {
+            cloudinary.uploader
+                .upload_stream(
+                    { resource_type: "image" },
+                    async (error, result) => {
+                        if (error) {
+                            return reject(error);
+                        }
+
+                        if (!result) {
+                            return reject(
+                                new Error(
+                                    "No upload result returned from cloudinary for thumbnail upload!",
+                                ),
+                            );
+                        }
+
+                        resolve(result);
+                    },
+                )
+                .end(bufferFiles.thumbnail?.buffer);
+        }),
+
+        await Promise.all(
+            bufferFiles.images.map((image) => {
+                return new Promise<UploadApiResponse>((resolve, reject) => {
+                    cloudinary.uploader
+                        .upload_stream(
+                            { resource_type: "image" },
+                            async (error, result) => {
+                                if (error) {
+                                    return reject(error);
+                                }
+
+                                if (!result) {
+                                    return reject(
+                                        new Error(
+                                            "No upload result returned from cloudinary for images!",
+                                        ),
+                                    );
+                                }
+
+                                resolve(result);
+                            },
+                        )
+                        .end(image.buffer);
+                });
+            }),
+        ),
+    ]);
+
     // Create new properties in database
-    return await prisma.property.create({
+    await prisma.property.create({
         data: {
             title,
             description,
             location,
             price,
             amenities,
-            thumbnail,
-            images,
-            categoryId: findCategory.id,
-            isAvailable,
-            landLordId,
+            thumbnailUrl: thumbnailUploadResult.secure_url,
+            thumbnailPublicId: thumbnailUploadResult.public_id,
+            images: imageUploadResults.map((image) => ({
+                url: image.secure_url,
+                publicId: image.public_id,
+            })),
+            categoryId: isCategoryExists.id,
+            // landLordId: isLandlordExists.id,
+            landLordId: landLord.userId,
         },
     });
 };

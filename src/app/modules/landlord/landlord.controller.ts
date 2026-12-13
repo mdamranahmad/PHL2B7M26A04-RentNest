@@ -63,13 +63,26 @@ const getAllPropertiesForUser = catchAsync(
 // A function to create property into the system
 // ================================================================
 const createProperties = catchAsync(async (req: Request, res: Response) => {
-    const landlordId = req.user?.id as string;
+    const landlord = req.user;
 
-    const payload = req.body;
+    if (!landlord) {
+        throw new AppError(httpStatus.FORBIDDEN, "Landlord not logged in!");
+    }
+
+    const payload = JSON.parse(req.body.data);
+
+    const files = req.files as { [fieldname: string]: Express.Multer.File[] };
+
+    const thumbnail = files?.["thumbnail"]?.[0] ?? null;
+
+    const images = files?.["images"] ?? [];
+
+    const bufferFiles = { thumbnail, images };
 
     const property = await landlordService.createProperties(
         payload,
-        landlordId,
+        bufferFiles,
+        landlord,
     );
 
     sendResponse(res, {

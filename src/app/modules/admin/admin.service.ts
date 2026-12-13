@@ -183,6 +183,7 @@ const approveApplication = async (
                         role: Role.LANDLORD,
                     },
                 },
+                // Implement landlord record creation
             }),
         },
     });

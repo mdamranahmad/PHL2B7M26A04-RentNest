@@ -11,19 +11,19 @@ import {
 //     role: Role;
 // }
 
-export interface IProperties {
-    title: string;
-    description: string;
-    location: string;
-    price: number;
-    amenities?: string[];
-    thumbnail?: string;
-    images?: string[];
-    isAvailable?: AvailabilityStatus;
-    category?: CategoryType;
-    landLordId?: string;
-    reviews?: string;
-}
+// export interface IProperties {
+//     title: string;
+//     description: string;
+//     location: string;
+//     price: number;
+//     amenities?: string[];
+//     thumbnail?: string;
+//     images?: string[];
+//     isAvailable?: AvailabilityStatus;
+//     category?: CategoryType;
+//     landLordId?: string;
+//     reviews?: string;
+// }
 
 export interface IUpdateProperties {
     title?: string;
@@ -50,4 +50,18 @@ export interface IRegisterLandlordPayloadFiles {
     idFrontImage?: Express.Multer.File | null;
     idBackImage?: Express.Multer.File | null;
     titleDeeds: Express.Multer.File[];
+}
+
+export interface ICreatePropertyPayloadBody {
+    title: string;
+    description: string;
+    location: string;
+    price: number;
+    amenities: string[];
+    category: CategoryType;
+}
+
+export interface ICreatePropertyPayloadBuffers {
+    thumbnail: Express.Multer.File | null;
+    images: Express.Multer.File[];
 }
