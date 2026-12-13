@@ -21,6 +21,10 @@ import {
 import { IUser } from "../auth/auth.interface";
 import { AppError } from "../../middlewares/appError";
 import httpStatus from "http-status";
+import path from "node:path";
+import { transporter } from "../../lib/nodemailer";
+import ejs from "ejs";
+import config from "../../config";
 
 // ================================================================
 // A function to get all pending application
@@ -87,7 +91,7 @@ const getPendingApplications = async (query: ILlAppQuery) => {
         include: {
             user: {
                 omit: {
-                    passwordHash: false,
+                    passwordHash: true,
                 },
             },
         },
@@ -181,6 +185,29 @@ const approveApplication = async (
                 },
             }),
         },
+    });
+
+    const templatePath = path.join(
+        process.cwd(),
+        "src/app/templates/application-reviewed.ejs",
+    );
+
+    const templateData = {
+        appName: "RentNest",
+        applicationId: reviewedApplication.trackingId,
+        name: reviewedApplication.name,
+        status: reviewedApplication.regiAppStatus,
+        rejectionReason: reviewedApplication.rejectReason,
+        supportEmail: "suppert@rentnest.com",
+    };
+
+    const html = await ejs.renderFile(templatePath, templateData);
+
+    await transporter.sendMail({
+        from: config.email_sender,
+        to: reviewedApplication.email,
+        subject: "Your application has been reviewed.",
+        html,
     });
 
     return reviewedApplication;
