@@ -239,47 +239,47 @@ const createProperties = async (
     const { title, description, location, price, amenities, category } =
         payload;
 
-    // // Check if user exists
-    // const isLandlordExists = await prisma.landlord.findUnique({
-    //     where: { userId: landLord.userId },
-    //     select: {
-    //         id: true,
-    //         name: true,
-    //         email: true,
-    //         isDeleted: true,
-    //         registrationStatus: true,
-    //         user: {
-    //             select: { emailVerified: true, isDeleted: true, role: true },
-    //         },
-    //     },
-    // });
+    // Check if user exists
+    const isLandlordExists = await prisma.landlord.findUnique({
+        where: { userId: landLord.userId },
+        select: {
+            id: true,
+            name: true,
+            email: true,
+            isDeleted: true,
+            registrationStatus: true,
+            user: {
+                select: { emailVerified: true, isDeleted: true, role: true },
+            },
+        },
+    });
 
-    // if (!isLandlordExists) {
-    //     throw new AppError(httpStatus.NOT_FOUND, "Landlord does not exists!");
-    // }
+    if (!isLandlordExists) {
+        throw new AppError(httpStatus.NOT_FOUND, "Landlord does not exists!");
+    }
 
-    // if (isLandlordExists.isDeleted || isLandlordExists.user.isDeleted) {
-    //     throw new AppError(httpStatus.FORBIDDEN, "User is deleted!");
-    // }
+    if (isLandlordExists.isDeleted || isLandlordExists.user.isDeleted) {
+        throw new AppError(httpStatus.FORBIDDEN, "User is deleted!");
+    }
 
-    // if (
-    //     isLandlordExists.registrationStatus !== LlRegiStatus.APPROVED ||
-    //     isLandlordExists.user.role !== Role.LANDLORD
-    // ) {
-    //     throw new AppError(
-    //         httpStatus.FORBIDDEN,
-    //         "Landlord status not approved!",
-    //     );
-    // }
+    if (
+        isLandlordExists.registrationStatus !== LlRegiStatus.APPROVED ||
+        isLandlordExists.user.role !== Role.LANDLORD
+    ) {
+        throw new AppError(
+            httpStatus.FORBIDDEN,
+            "Landlord status not approved!",
+        );
+    }
 
-    // if (!isLandlordExists.user.emailVerified) {
-    //     throw new AppError(
-    //         httpStatus.BAD_REQUEST,
-    //         "User email is not varified!",
-    //     );
-    // }
+    if (!isLandlordExists.user.emailVerified) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "User email is not varified!",
+        );
+    }
 
-    console.log(payload)
+    // console.log(payload)
     // Find category for new property
     const isCategoryExists = await prisma.category.findUnique({
         where: { categoryType: category },
@@ -359,8 +359,8 @@ const createProperties = async (
                 publicId: image.public_id,
             })),
             categoryId: isCategoryExists.id,
-            // landLordId: isLandlordExists.id,
-            landLordId: landLord.userId,
+            landLordId: isLandlordExists.id,
+            // landLordId: landLord.userId,
         },
     });
 };

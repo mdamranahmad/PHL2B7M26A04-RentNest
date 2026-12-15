@@ -2,6 +2,7 @@ import {
     AvailabilityStatus,
     CategoryType,
     LlRegiAppStatus,
+    LlRegiStatus,
     Role,
     UserStatus,
 } from "../../../../generated/prisma/enums";
@@ -181,9 +182,15 @@ const approveApplication = async (
                 user: {
                     update: {
                         role: Role.LANDLORD,
+                        landLord: {
+                            create: {
+                                name: isApplicationExists.name,
+                                email: isApplicationExists.email,
+                                registrationStatus: LlRegiStatus.APPROVED,
+                            },
+                        },
                     },
                 },
-                // Implement landlord record creation
             }),
         },
     });
