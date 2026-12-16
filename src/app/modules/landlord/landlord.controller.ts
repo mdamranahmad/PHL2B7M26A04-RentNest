@@ -47,13 +47,16 @@ const registerAsLandlord = catchAsync(async (req: Request, res: Response) => {
 const getAllPropertiesForUser = catchAsync(
     async (req: Request, res: Response) => {
         const landlord = req.user;
+        const query = req.query;
 
         if (!landlord) {
             throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
         }
 
-        const proeprties =
-            await landlordService.getAllPropertiesForUser(landlord);
+        const proeprties = await landlordService.getAllPropertiesForUser(
+            query,
+            landlord,
+        );
 
         sendResponse(res, {
             success: true,
@@ -83,7 +86,7 @@ const createProperties = catchAsync(async (req: Request, res: Response) => {
 
     const bufferFiles = { thumbnail, images };
 
-    const property = await landlordService.createProperties(
+    const result = await landlordService.createProperties(
         payload,
         bufferFiles,
         landlord,
@@ -93,7 +96,7 @@ const createProperties = catchAsync(async (req: Request, res: Response) => {
         success: true,
         statusCode: httpStatus.CREATED,
         message: "Property Created Successfully",
-        data: property,
+        data: result,
     });
 });
 

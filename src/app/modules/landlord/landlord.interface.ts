@@ -3,6 +3,7 @@ import {
     CategoryType,
     Role,
 } from "../../../../generated/prisma/enums";
+import { IUserQuery } from "../admin/admin.interface";
 
 // export interface IUser {
 //     id: string;
@@ -65,3 +66,12 @@ export interface ICreatePropertyPayloadBuffers {
     thumbnail: Express.Multer.File | null;
     images: Express.Multer.File[];
 }
+
+// export interface IGetAllPropForLlQuery extends IUserQuery {
+//     title: string;
+//     description: string;
+//     location: string;
+//     price: number;
+//     amenities: string;
+//     isAvailable: Boolean;
+// }

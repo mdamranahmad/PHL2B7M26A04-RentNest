@@ -22,6 +22,8 @@ import ejs from "ejs";
 import { transporter } from "../../lib/nodemailer";
 import config from "../../config";
 import { IUser } from "../auth/auth.interface";
+import { PropertyWhereInput } from "../../../../generated/prisma/models";
+import { IPropertyQuery } from "../admin/admin.interface";
 
 // ================================================================
 // A function to register as landlord into the system
@@ -219,10 +221,121 @@ const registerAsLandlord = async (
 // ================================================================
 // A function to fetch all proeprties for the user from the system
 // ================================================================
-const getAllPropertiesForUser = async (landLord: IUser) => {
-    return await prisma.property.findMany({
-        where: { landLordId: landLord.userId },
+const getAllPropertiesForUser = async (
+    query: IPropertyQuery,
+    landLord: IUser,
+) => {
+    const islandLordExists = await prisma.landlord.findUnique({
+        where: { userId: landLord.userId },
+        include: {
+            user: {
+                select: {
+                    emailVerified: true,
+                    status: true,
+                    isDeleted: true,
+                    role: true,
+                },
+            },
+        },
     });
+
+    if (!islandLordExists) {
+        throw new AppError(httpStatus.NOT_FOUND, "Landlord does not exists!");
+    }
+
+    if (!islandLordExists.user.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Email not varified!");
+    }
+
+    if (islandLordExists.isDeleted || islandLordExists.user.isDeleted) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User is deleted!");
+    }
+
+    if (islandLordExists.user.status === "BANNED") {
+        throw new AppError(httpStatus.BAD_REQUEST, "User access is limited!");
+    }
+
+    if (islandLordExists.user.role !== Role.LANDLORD) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "User is not registered as a landlord!",
+        );
+    }
+
+    const page = query.page ? Number(query.page) : 1;
+    const limit = query.limit ? Number(query.limit) : 10;
+    const skip = (page - 1) * limit;
+    const sortBy = query.sortBy ? query.sortBy : "createdAt";
+    const sortOrder = query.sortOrder ? query.sortOrder : "desc";
+
+    const andCondition: PropertyWhereInput[] = [];
+
+    // Implement trimming for searchTerm to avaoid api call for empty string
+
+    if (query.searchTerm && typeof query.searchTerm === "string") {
+        andCondition.push({
+            OR: [
+                {
+                    title: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    description: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+                {
+                    location: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                },
+            ],
+        });
+    }
+
+    // Implement filter option based on availability
+    if (query.isAvailable) {
+        andCondition.push({
+            isAvailable: query.isAvailable,
+        });
+    }
+
+    // Implement ammenities search option
+    // implement search option for price range
+
+    // Default condition
+    andCondition.push({
+        landLordId: landLord.userId,
+    });
+
+    const properties = await prisma.property.findMany({
+        where: {
+            AND: andCondition.length > 0 ? andCondition : undefined,
+        },
+        take: limit,
+        skip,
+        orderBy: {
+            [sortBy]: sortOrder,
+        },
+    });
+
+    const totalPropertyCount = await prisma.property.count({
+        where: { AND: andCondition },
+    });
+
+    return {
+        properties,
+        meta: {
+            page,
+            limit,
+            total: totalPropertyCount,
+            totalPages: Math.ceil(totalPropertyCount / limit),
+        },
+    };
 };
 
 // ================================================================
