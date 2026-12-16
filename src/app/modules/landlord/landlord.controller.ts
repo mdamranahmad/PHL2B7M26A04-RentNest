@@ -46,10 +46,14 @@ const registerAsLandlord = catchAsync(async (req: Request, res: Response) => {
 
 const getAllPropertiesForUser = catchAsync(
     async (req: Request, res: Response) => {
-        const landlordId = req.user?.id as string;
+        const landlord = req.user;
+
+        if (!landlord) {
+            throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
+        }
 
         const proeprties =
-            await landlordService.getAllPropertiesForUser(landlordId);
+            await landlordService.getAllPropertiesForUser(landlord);
 
         sendResponse(res, {
             success: true,

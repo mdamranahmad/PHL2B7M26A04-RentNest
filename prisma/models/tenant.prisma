@@ -9,6 +9,7 @@ model Tenant {
   reviews       Review[]
   subscriptions Subscription[]
   payment       Payment[]
+  property      Property[]
   createdAt     DateTime       @default(now())
   updatedAt     DateTime       @updatedAt
 

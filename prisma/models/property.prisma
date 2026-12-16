@@ -13,9 +13,11 @@ model Property {
   updatedAt         DateTime           @updatedAt
   // Relations
   categoryId        String
-  category          Category           @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  category          Category           @relation(fields: [categoryId], references: [id], onDelete: Cascade, onUpdate: Cascade)
   landLordId        String
-  landLord          Landlord           @relation(fields: [landLordId], references: [id], onDelete: Cascade)
+  landLord          Landlord           @relation(fields: [landLordId], references: [userId], onDelete: Cascade, onUpdate: Cascade)
+  tenantId          String?
+  tenant            Tenant?             @relation(fields: [tenantId], references: [userId], onDelete: Cascade, onUpdate: Cascade)
   bookings          Bookings[]
   reviews           Review[]
 

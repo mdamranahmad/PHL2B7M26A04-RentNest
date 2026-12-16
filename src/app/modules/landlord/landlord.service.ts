@@ -219,11 +219,9 @@ const registerAsLandlord = async (
 // ================================================================
 // A function to fetch all proeprties for the user from the system
 // ================================================================
-const getAllPropertiesForUser = async (landLordId: string) => {
+const getAllPropertiesForUser = async (landLord: IUser) => {
     return await prisma.property.findMany({
-        where: {
-            landLordId,
-        },
+        where: { landLordId: landLord.userId },
     });
 };
 
@@ -249,7 +247,12 @@ const createProperties = async (
             isDeleted: true,
             registrationStatus: true,
             user: {
-                select: { emailVerified: true, isDeleted: true, role: true },
+                select: {
+                    id: true,
+                    emailVerified: true,
+                    isDeleted: true,
+                    role: true,
+                },
             },
         },
     });
@@ -359,7 +362,7 @@ const createProperties = async (
                 publicId: image.public_id,
             })),
             categoryId: isCategoryExists.id,
-            landLordId: isLandlordExists.id,
+            landLordId: isLandlordExists.user.id,
             // landLordId: landLord.userId,
         },
     });
