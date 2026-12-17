@@ -8,6 +8,7 @@ model Property {
   thumbnailUrl      String?
   thumbnailPublicId String?
   images            Json?
+  isDeleted         Boolean @default(false)
   isAvailable       AvailabilityStatus @default(Available)
   createdAt         DateTime           @default(now())
   updatedAt         DateTime           @updatedAt

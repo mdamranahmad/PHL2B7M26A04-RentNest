@@ -27,8 +27,8 @@ import { IUserQuery } from "../admin/admin.interface";
 // }
 
 export interface IUpdateProperties {
-    title?: string;
-    description?: string;
+    ?: string;
+    destitlecription?: string;
     location?: string;
     price?: number;
     amenities?: string[];

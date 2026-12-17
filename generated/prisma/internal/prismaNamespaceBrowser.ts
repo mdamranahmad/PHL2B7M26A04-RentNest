@@ -142,11 +142,13 @@ export const PropertyScalarFieldEnum = {
   thumbnailUrl: 'thumbnailUrl',
   thumbnailPublicId: 'thumbnailPublicId',
   images: 'images',
+  isDeleted: 'isDeleted',
   isAvailable: 'isAvailable',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   categoryId: 'categoryId',
-  landLordId: 'landLordId'
+  landLordId: 'landLordId',
+  tenantId: 'tenantId'
 } as const
 
 export type PropertyScalarFieldEnum = (typeof PropertyScalarFieldEnum)[keyof typeof PropertyScalarFieldEnum]

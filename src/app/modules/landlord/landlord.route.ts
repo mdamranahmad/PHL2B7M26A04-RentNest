@@ -7,7 +7,8 @@ import { upload } from "../../lib/multer";
 const router = Router();
 
 // Implementation of auth middleware to ensure only user with admin/landlord role have access to module routes
-router.use(auth(Role.ADMIN, Role.LANDLORD, Role.TENANT));
+// router.use(auth(Role.ADMIN, Role.LANDLORD, Role.TENANT));
+router.use(auth(Role.LANDLORD));
 
 router.post(
     "/apply",
@@ -27,7 +28,7 @@ router.post(
     ]),
     landlordController.createProperties,
 );
-router.put("/properties/:id", landlordController.updateProperties);
+router.patch("/properties/:id", landlordController.updateProperties);
 router.delete("/properties/:id", landlordController.deleteProperties);
 router.get("/requests", landlordController.rentalRequestsForLandlord);
 router.patch("/requests/:id", landlordController.updateRentRequestStatus);

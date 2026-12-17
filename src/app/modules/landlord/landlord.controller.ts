@@ -104,17 +104,26 @@ const createProperties = catchAsync(async (req: Request, res: Response) => {
 // A function to update property listings into the system
 // ================================================================
 const updateProperties = catchAsync(async (req: Request, res: Response) => {
-    const { id, role } = req.user!;
+    const landlord = req.user;
 
-    const propertyId = req.params.id as string;
+    if (!landlord) {
+        throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
+    }
+
+    const propertyId = req.params.id;
+
+    if (typeof propertyId !== "string") {
+        throw new AppError(httpStatus.BAD_REQUEST, "Invalid property id!");
+    }
+
+    // Zod validation will be implemented in here for paylod, containing both propertyID and req.body
 
     const payload = req.body;
 
     const updatedProperty = await landlordService.updateProperties(
         payload,
         propertyId,
-        id,
-        role,
+        landlord,
     );
 
     sendResponse(res, {

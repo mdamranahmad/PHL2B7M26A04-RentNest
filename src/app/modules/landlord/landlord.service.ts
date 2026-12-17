@@ -486,26 +486,28 @@ const createProperties = async (
 // ================================================================
 const updateProperties = async (
     payload: IUpdateProperties,
-    id: string,
-    landLordId: string,
-    role: Role,
+    propertyId: string,
+    landLord: IUser,
 ) => {
+    // payload will be restructured to contain both propertyId and req.body
+
     // check if property exists
-    const isPropertyExists = await prisma.property.findUniqueOrThrow({
-        where: { id },
+    const isPropertyExists = await prisma.property.findUnique({
+        where: { id: propertyId, landLordId: landLord.userId },
     });
 
-    if (isPropertyExists.landLordId === landLordId || role === "ADMIN") {
-        return await prisma.property.update({
-            where: { id },
-            data: { ...payload },
-        });
+    if (!isPropertyExists || isPropertyExists.isDeleted) {
+        throw new AppError(httpStatus.NOT_FOUND, "Property does not exists");
     }
 
-    throw new AppError(
-        httpStatus.UNAUTHORIZED,
-        "You do not have permission to modify this property.",
-    );
+    return await prisma.property.update({
+        where: {
+            id: isPropertyExists.id,
+        },
+        data: {
+            ...payload,
+        },
+    });
 };
 
 // ================================================================

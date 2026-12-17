@@ -42,11 +42,13 @@ export type PropertyMinAggregateOutputType = {
   price: number | null
   thumbnailUrl: string | null
   thumbnailPublicId: string | null
+  isDeleted: boolean | null
   isAvailable: $Enums.AvailabilityStatus | null
   createdAt: Date | null
   updatedAt: Date | null
   categoryId: string | null
   landLordId: string | null
+  tenantId: string | null
 }
 
 export type PropertyMaxAggregateOutputType = {
@@ -57,11 +59,13 @@ export type PropertyMaxAggregateOutputType = {
   price: number | null
   thumbnailUrl: string | null
   thumbnailPublicId: string | null
+  isDeleted: boolean | null
   isAvailable: $Enums.AvailabilityStatus | null
   createdAt: Date | null
   updatedAt: Date | null
   categoryId: string | null
   landLordId: string | null
+  tenantId: string | null
 }
 
 export type PropertyCountAggregateOutputType = {
@@ -74,11 +78,13 @@ export type PropertyCountAggregateOutputType = {
   thumbnailUrl: number
   thumbnailPublicId: number
   images: number
+  isDeleted: number
   isAvailable: number
   createdAt: number
   updatedAt: number
   categoryId: number
   landLordId: number
+  tenantId: number
   _all: number
 }
 
@@ -99,11 +105,13 @@ export type PropertyMinAggregateInputType = {
   price?: true
   thumbnailUrl?: true
   thumbnailPublicId?: true
+  isDeleted?: true
   isAvailable?: true
   createdAt?: true
   updatedAt?: true
   categoryId?: true
   landLordId?: true
+  tenantId?: true
 }
 
 export type PropertyMaxAggregateInputType = {
@@ -114,11 +122,13 @@ export type PropertyMaxAggregateInputType = {
   price?: true
   thumbnailUrl?: true
   thumbnailPublicId?: true
+  isDeleted?: true
   isAvailable?: true
   createdAt?: true
   updatedAt?: true
   categoryId?: true
   landLordId?: true
+  tenantId?: true
 }
 
 export type PropertyCountAggregateInputType = {
@@ -131,11 +141,13 @@ export type PropertyCountAggregateInputType = {
   thumbnailUrl?: true
   thumbnailPublicId?: true
   images?: true
+  isDeleted?: true
   isAvailable?: true
   createdAt?: true
   updatedAt?: true
   categoryId?: true
   landLordId?: true
+  tenantId?: true
   _all?: true
 }
 
@@ -235,11 +247,13 @@ export type PropertyGroupByOutputType = {
   thumbnailUrl: string | null
   thumbnailPublicId: string | null
   images: runtime.JsonValue | null
+  isDeleted: boolean
   isAvailable: $Enums.AvailabilityStatus
   createdAt: Date
   updatedAt: Date
   categoryId: string
   landLordId: string
+  tenantId: string | null
   _count: PropertyCountAggregateOutputType | null
   _avg: PropertyAvgAggregateOutputType | null
   _sum: PropertySumAggregateOutputType | null
@@ -275,13 +289,16 @@ export type PropertyWhereInput = {
   thumbnailUrl?: Prisma.StringNullableFilter<"Property"> | string | null
   thumbnailPublicId?: Prisma.StringNullableFilter<"Property"> | string | null
   images?: Prisma.JsonNullableFilter<"Property">
+  isDeleted?: Prisma.BoolFilter<"Property"> | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFilter<"Property"> | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   categoryId?: Prisma.StringFilter<"Property"> | string
   landLordId?: Prisma.StringFilter<"Property"> | string
+  tenantId?: Prisma.StringNullableFilter<"Property"> | string | null
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   landLord?: Prisma.XOR<Prisma.LandlordScalarRelationFilter, Prisma.LandlordWhereInput>
+  tenant?: Prisma.XOR<Prisma.TenantNullableScalarRelationFilter, Prisma.TenantWhereInput> | null
   bookings?: Prisma.BookingsListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
 }
@@ -296,13 +313,16 @@ export type PropertyOrderByWithRelationInput = {
   thumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
   landLord?: Prisma.LandlordOrderByWithRelationInput
+  tenant?: Prisma.TenantOrderByWithRelationInput
   bookings?: Prisma.BookingsOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
 }
@@ -320,13 +340,16 @@ export type PropertyWhereUniqueInput = Prisma.AtLeast<{
   thumbnailUrl?: Prisma.StringNullableFilter<"Property"> | string | null
   thumbnailPublicId?: Prisma.StringNullableFilter<"Property"> | string | null
   images?: Prisma.JsonNullableFilter<"Property">
+  isDeleted?: Prisma.BoolFilter<"Property"> | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFilter<"Property"> | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   categoryId?: Prisma.StringFilter<"Property"> | string
   landLordId?: Prisma.StringFilter<"Property"> | string
+  tenantId?: Prisma.StringNullableFilter<"Property"> | string | null
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
   landLord?: Prisma.XOR<Prisma.LandlordScalarRelationFilter, Prisma.LandlordWhereInput>
+  tenant?: Prisma.XOR<Prisma.TenantNullableScalarRelationFilter, Prisma.TenantWhereInput> | null
   bookings?: Prisma.BookingsListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
 }, "id">
@@ -341,11 +364,13 @@ export type PropertyOrderByWithAggregationInput = {
   thumbnailUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   thumbnailPublicId?: Prisma.SortOrderInput | Prisma.SortOrder
   images?: Prisma.SortOrderInput | Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PropertyCountOrderByAggregateInput
   _avg?: Prisma.PropertyAvgOrderByAggregateInput
   _max?: Prisma.PropertyMaxOrderByAggregateInput
@@ -366,11 +391,13 @@ export type PropertyScalarWhereWithAggregatesInput = {
   thumbnailUrl?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   thumbnailPublicId?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
   images?: Prisma.JsonNullableWithAggregatesFilter<"Property">
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Property"> | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusWithAggregatesFilter<"Property"> | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Property"> | Date | string
   categoryId?: Prisma.StringWithAggregatesFilter<"Property"> | string
   landLordId?: Prisma.StringWithAggregatesFilter<"Property"> | string
+  tenantId?: Prisma.StringNullableWithAggregatesFilter<"Property"> | string | null
 }
 
 export type PropertyCreateInput = {
@@ -383,11 +410,13 @@ export type PropertyCreateInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
   landLord: Prisma.LandlordCreateNestedOneWithoutPropertiesInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutPropertyInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPropertyInput
 }
@@ -402,11 +431,13 @@ export type PropertyUncheckedCreateInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
   landLordId: string
+  tenantId?: string | null
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPropertyInput
 }
@@ -421,11 +452,13 @@ export type PropertyUpdateInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
   landLord?: Prisma.LandlordUpdateOneRequiredWithoutPropertiesNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutPropertyNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPropertyNestedInput
 }
@@ -440,11 +473,13 @@ export type PropertyUncheckedUpdateInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPropertyNestedInput
 }
@@ -459,11 +494,13 @@ export type PropertyCreateManyInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
   landLordId: string
+  tenantId?: string | null
 }
 
 export type PropertyUpdateManyMutationInput = {
@@ -476,6 +513,7 @@ export type PropertyUpdateManyMutationInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -491,11 +529,13 @@ export type PropertyUncheckedUpdateManyInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PropertyScalarRelationFilter = {
@@ -531,11 +571,13 @@ export type PropertyCountOrderByAggregateInput = {
   thumbnailUrl?: Prisma.SortOrder
   thumbnailPublicId?: Prisma.SortOrder
   images?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
 }
 
 export type PropertyAvgOrderByAggregateInput = {
@@ -550,11 +592,13 @@ export type PropertyMaxOrderByAggregateInput = {
   price?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
   thumbnailPublicId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
 }
 
 export type PropertyMinOrderByAggregateInput = {
@@ -565,11 +609,13 @@ export type PropertyMinOrderByAggregateInput = {
   price?: Prisma.SortOrder
   thumbnailUrl?: Prisma.SortOrder
   thumbnailPublicId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   isAvailable?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  tenantId?: Prisma.SortOrder
 }
 
 export type PropertySumOrderByAggregateInput = {
@@ -709,6 +755,48 @@ export type PropertyUpdateOneRequiredWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.PropertyUpdateToOneWithWhereWithoutReviewsInput, Prisma.PropertyUpdateWithoutReviewsInput>, Prisma.PropertyUncheckedUpdateWithoutReviewsInput>
 }
 
+export type PropertyCreateNestedManyWithoutTenantInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput> | Prisma.PropertyCreateWithoutTenantInput[] | Prisma.PropertyUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutTenantInput | Prisma.PropertyCreateOrConnectWithoutTenantInput[]
+  createMany?: Prisma.PropertyCreateManyTenantInputEnvelope
+  connect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+}
+
+export type PropertyUncheckedCreateNestedManyWithoutTenantInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput> | Prisma.PropertyCreateWithoutTenantInput[] | Prisma.PropertyUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutTenantInput | Prisma.PropertyCreateOrConnectWithoutTenantInput[]
+  createMany?: Prisma.PropertyCreateManyTenantInputEnvelope
+  connect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+}
+
+export type PropertyUpdateManyWithoutTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput> | Prisma.PropertyCreateWithoutTenantInput[] | Prisma.PropertyUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutTenantInput | Prisma.PropertyCreateOrConnectWithoutTenantInput[]
+  upsert?: Prisma.PropertyUpsertWithWhereUniqueWithoutTenantInput | Prisma.PropertyUpsertWithWhereUniqueWithoutTenantInput[]
+  createMany?: Prisma.PropertyCreateManyTenantInputEnvelope
+  set?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  disconnect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  delete?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  connect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  update?: Prisma.PropertyUpdateWithWhereUniqueWithoutTenantInput | Prisma.PropertyUpdateWithWhereUniqueWithoutTenantInput[]
+  updateMany?: Prisma.PropertyUpdateManyWithWhereWithoutTenantInput | Prisma.PropertyUpdateManyWithWhereWithoutTenantInput[]
+  deleteMany?: Prisma.PropertyScalarWhereInput | Prisma.PropertyScalarWhereInput[]
+}
+
+export type PropertyUncheckedUpdateManyWithoutTenantNestedInput = {
+  create?: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput> | Prisma.PropertyCreateWithoutTenantInput[] | Prisma.PropertyUncheckedCreateWithoutTenantInput[]
+  connectOrCreate?: Prisma.PropertyCreateOrConnectWithoutTenantInput | Prisma.PropertyCreateOrConnectWithoutTenantInput[]
+  upsert?: Prisma.PropertyUpsertWithWhereUniqueWithoutTenantInput | Prisma.PropertyUpsertWithWhereUniqueWithoutTenantInput[]
+  createMany?: Prisma.PropertyCreateManyTenantInputEnvelope
+  set?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  disconnect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  delete?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  connect?: Prisma.PropertyWhereUniqueInput | Prisma.PropertyWhereUniqueInput[]
+  update?: Prisma.PropertyUpdateWithWhereUniqueWithoutTenantInput | Prisma.PropertyUpdateWithWhereUniqueWithoutTenantInput[]
+  updateMany?: Prisma.PropertyUpdateManyWithWhereWithoutTenantInput | Prisma.PropertyUpdateManyWithWhereWithoutTenantInput[]
+  deleteMany?: Prisma.PropertyScalarWhereInput | Prisma.PropertyScalarWhereInput[]
+}
+
 export type PropertyCreateWithoutBookingsInput = {
   id?: string
   title: string
@@ -719,11 +807,13 @@ export type PropertyCreateWithoutBookingsInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
   landLord: Prisma.LandlordCreateNestedOneWithoutPropertiesInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutPropertyInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPropertyInput
 }
 
@@ -737,11 +827,13 @@ export type PropertyUncheckedCreateWithoutBookingsInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
   landLordId: string
+  tenantId?: string | null
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPropertyInput
 }
 
@@ -771,11 +863,13 @@ export type PropertyUpdateWithoutBookingsInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
   landLord?: Prisma.LandlordUpdateOneRequiredWithoutPropertiesNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPropertyNestedInput
 }
 
@@ -789,11 +883,13 @@ export type PropertyUncheckedUpdateWithoutBookingsInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPropertyNestedInput
 }
 
@@ -807,10 +903,12 @@ export type PropertyCreateWithoutCategoryInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   landLord: Prisma.LandlordCreateNestedOneWithoutPropertiesInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutPropertyInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPropertyInput
 }
@@ -825,10 +923,12 @@ export type PropertyUncheckedCreateWithoutCategoryInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   landLordId: string
+  tenantId?: string | null
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPropertyInput
 }
@@ -872,11 +972,13 @@ export type PropertyScalarWhereInput = {
   thumbnailUrl?: Prisma.StringNullableFilter<"Property"> | string | null
   thumbnailPublicId?: Prisma.StringNullableFilter<"Property"> | string | null
   images?: Prisma.JsonNullableFilter<"Property">
+  isDeleted?: Prisma.BoolFilter<"Property"> | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFilter<"Property"> | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Property"> | Date | string
   categoryId?: Prisma.StringFilter<"Property"> | string
   landLordId?: Prisma.StringFilter<"Property"> | string
+  tenantId?: Prisma.StringNullableFilter<"Property"> | string | null
 }
 
 export type PropertyCreateWithoutLandLordInput = {
@@ -889,10 +991,12 @@ export type PropertyCreateWithoutLandLordInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutPropertyInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutPropertyInput
 }
@@ -907,10 +1011,12 @@ export type PropertyUncheckedCreateWithoutLandLordInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
+  tenantId?: string | null
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutPropertyInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPropertyInput
 }
@@ -951,11 +1057,13 @@ export type PropertyCreateWithoutReviewsInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
   landLord: Prisma.LandlordCreateNestedOneWithoutPropertiesInput
+  tenant?: Prisma.TenantCreateNestedOneWithoutPropertyInput
   bookings?: Prisma.BookingsCreateNestedManyWithoutPropertyInput
 }
 
@@ -969,11 +1077,13 @@ export type PropertyUncheckedCreateWithoutReviewsInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
   landLordId: string
+  tenantId?: string | null
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutPropertyInput
 }
 
@@ -1003,11 +1113,13 @@ export type PropertyUpdateWithoutReviewsInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
   landLord?: Prisma.LandlordUpdateOneRequiredWithoutPropertiesNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutPropertyNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutPropertyNestedInput
 }
 
@@ -1021,12 +1133,80 @@ export type PropertyUncheckedUpdateWithoutReviewsInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyCreateWithoutTenantInput = {
+  id?: string
+  title: string
+  description: string
+  location: string
+  price: number
+  amenities?: Prisma.PropertyCreateamenitiesInput | string[]
+  thumbnailUrl?: string | null
+  thumbnailPublicId?: string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
+  isAvailable?: $Enums.AvailabilityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutPropertiesInput
+  landLord: Prisma.LandlordCreateNestedOneWithoutPropertiesInput
+  bookings?: Prisma.BookingsCreateNestedManyWithoutPropertyInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyUncheckedCreateWithoutTenantInput = {
+  id?: string
+  title: string
+  description: string
+  location: string
+  price: number
+  amenities?: Prisma.PropertyCreateamenitiesInput | string[]
+  thumbnailUrl?: string | null
+  thumbnailPublicId?: string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
+  isAvailable?: $Enums.AvailabilityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  landLordId: string
+  bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutPropertyInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutPropertyInput
+}
+
+export type PropertyCreateOrConnectWithoutTenantInput = {
+  where: Prisma.PropertyWhereUniqueInput
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput>
+}
+
+export type PropertyCreateManyTenantInputEnvelope = {
+  data: Prisma.PropertyCreateManyTenantInput | Prisma.PropertyCreateManyTenantInput[]
+  skipDuplicates?: boolean
+}
+
+export type PropertyUpsertWithWhereUniqueWithoutTenantInput = {
+  where: Prisma.PropertyWhereUniqueInput
+  update: Prisma.XOR<Prisma.PropertyUpdateWithoutTenantInput, Prisma.PropertyUncheckedUpdateWithoutTenantInput>
+  create: Prisma.XOR<Prisma.PropertyCreateWithoutTenantInput, Prisma.PropertyUncheckedCreateWithoutTenantInput>
+}
+
+export type PropertyUpdateWithWhereUniqueWithoutTenantInput = {
+  where: Prisma.PropertyWhereUniqueInput
+  data: Prisma.XOR<Prisma.PropertyUpdateWithoutTenantInput, Prisma.PropertyUncheckedUpdateWithoutTenantInput>
+}
+
+export type PropertyUpdateManyWithWhereWithoutTenantInput = {
+  where: Prisma.PropertyScalarWhereInput
+  data: Prisma.XOR<Prisma.PropertyUpdateManyMutationInput, Prisma.PropertyUncheckedUpdateManyWithoutTenantInput>
 }
 
 export type PropertyCreateManyCategoryInput = {
@@ -1039,10 +1219,12 @@ export type PropertyCreateManyCategoryInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   landLordId: string
+  tenantId?: string | null
 }
 
 export type PropertyUpdateWithoutCategoryInput = {
@@ -1055,10 +1237,12 @@ export type PropertyUpdateWithoutCategoryInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLord?: Prisma.LandlordUpdateOneRequiredWithoutPropertiesNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutPropertyNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPropertyNestedInput
 }
@@ -1073,10 +1257,12 @@ export type PropertyUncheckedUpdateWithoutCategoryInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPropertyNestedInput
 }
@@ -1091,10 +1277,12 @@ export type PropertyUncheckedUpdateManyWithoutCategoryInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PropertyCreateManyLandLordInput = {
@@ -1107,10 +1295,12 @@ export type PropertyCreateManyLandLordInput = {
   thumbnailUrl?: string | null
   thumbnailPublicId?: string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
   isAvailable?: $Enums.AvailabilityStatus
   createdAt?: Date | string
   updatedAt?: Date | string
   categoryId: string
+  tenantId?: string | null
 }
 
 export type PropertyUpdateWithoutLandLordInput = {
@@ -1123,10 +1313,12 @@ export type PropertyUpdateWithoutLandLordInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
+  tenant?: Prisma.TenantUpdateOneWithoutPropertyNestedInput
   bookings?: Prisma.BookingsUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutPropertyNestedInput
 }
@@ -1141,10 +1333,12 @@ export type PropertyUncheckedUpdateWithoutLandLordInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutPropertyNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPropertyNestedInput
 }
@@ -1159,10 +1353,88 @@ export type PropertyUncheckedUpdateManyWithoutLandLordInput = {
   thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  tenantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+}
+
+export type PropertyCreateManyTenantInput = {
+  id?: string
+  title: string
+  description: string
+  location: string
+  price: number
+  amenities?: Prisma.PropertyCreateamenitiesInput | string[]
+  thumbnailUrl?: string | null
+  thumbnailPublicId?: string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: boolean
+  isAvailable?: $Enums.AvailabilityStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  categoryId: string
+  landLordId: string
+}
+
+export type PropertyUpdateWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  amenities?: Prisma.PropertyUpdateamenitiesInput | string[]
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutPropertiesNestedInput
+  landLord?: Prisma.LandlordUpdateOneRequiredWithoutPropertiesNestedInput
+  bookings?: Prisma.BookingsUpdateManyWithoutPropertyNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyUncheckedUpdateWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  amenities?: Prisma.PropertyUpdateamenitiesInput | string[]
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  bookings?: Prisma.BookingsUncheckedUpdateManyWithoutPropertyNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutPropertyNestedInput
+}
+
+export type PropertyUncheckedUpdateManyWithoutTenantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  location?: Prisma.StringFieldUpdateOperationsInput | string
+  price?: Prisma.IntFieldUpdateOperationsInput | number
+  amenities?: Prisma.PropertyUpdateamenitiesInput | string[]
+  thumbnailUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  thumbnailPublicId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  images?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  isAvailable?: Prisma.EnumAvailabilityStatusFieldUpdateOperationsInput | $Enums.AvailabilityStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  landLordId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -1215,13 +1487,16 @@ export type PropertySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   thumbnailUrl?: boolean
   thumbnailPublicId?: boolean
   images?: boolean
+  isDeleted?: boolean
   isAvailable?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
   landLordId?: boolean
+  tenantId?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
   bookings?: boolean | Prisma.Property$bookingsArgs<ExtArgs>
   reviews?: boolean | Prisma.Property$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
@@ -1237,13 +1512,16 @@ export type PropertySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   thumbnailUrl?: boolean
   thumbnailPublicId?: boolean
   images?: boolean
+  isDeleted?: boolean
   isAvailable?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
   landLordId?: boolean
+  tenantId?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
 }, ExtArgs["result"]["property"]>
 
 export type PropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1256,13 +1534,16 @@ export type PropertySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   thumbnailUrl?: boolean
   thumbnailPublicId?: boolean
   images?: boolean
+  isDeleted?: boolean
   isAvailable?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
   landLordId?: boolean
+  tenantId?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
 }, ExtArgs["result"]["property"]>
 
 export type PropertySelectScalar = {
@@ -1275,17 +1556,20 @@ export type PropertySelectScalar = {
   thumbnailUrl?: boolean
   thumbnailPublicId?: boolean
   images?: boolean
+  isDeleted?: boolean
   isAvailable?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   categoryId?: boolean
   landLordId?: boolean
+  tenantId?: boolean
 }
 
-export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "price" | "amenities" | "thumbnailUrl" | "thumbnailPublicId" | "images" | "isAvailable" | "createdAt" | "updatedAt" | "categoryId" | "landLordId", ExtArgs["result"]["property"]>
+export type PropertyOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "location" | "price" | "amenities" | "thumbnailUrl" | "thumbnailPublicId" | "images" | "isDeleted" | "isAvailable" | "createdAt" | "updatedAt" | "categoryId" | "landLordId" | "tenantId", ExtArgs["result"]["property"]>
 export type PropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
   bookings?: boolean | Prisma.Property$bookingsArgs<ExtArgs>
   reviews?: boolean | Prisma.Property$reviewsArgs<ExtArgs>
   _count?: boolean | Prisma.PropertyCountOutputTypeDefaultArgs<ExtArgs>
@@ -1293,10 +1577,12 @@ export type PropertyInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type PropertyIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
 }
 export type PropertyIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
   landLord?: boolean | Prisma.LandlordDefaultArgs<ExtArgs>
+  tenant?: boolean | Prisma.Property$tenantArgs<ExtArgs>
 }
 
 export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1304,6 +1590,7 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
   objects: {
     category: Prisma.$CategoryPayload<ExtArgs>
     landLord: Prisma.$LandlordPayload<ExtArgs>
+    tenant: Prisma.$TenantPayload<ExtArgs> | null
     bookings: Prisma.$BookingsPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
   }
@@ -1317,11 +1604,13 @@ export type $PropertyPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     thumbnailUrl: string | null
     thumbnailPublicId: string | null
     images: runtime.JsonValue | null
+    isDeleted: boolean
     isAvailable: $Enums.AvailabilityStatus
     createdAt: Date
     updatedAt: Date
     categoryId: string
     landLordId: string
+    tenantId: string | null
   }, ExtArgs["result"]["property"]>
   composites: {}
 }
@@ -1718,6 +2007,7 @@ export interface Prisma__PropertyClient<T, Null = never, ExtArgs extends runtime
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   landLord<T extends Prisma.LandlordDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.LandlordDefaultArgs<ExtArgs>>): Prisma.Prisma__LandlordClient<runtime.Types.Result.GetResult<Prisma.$LandlordPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  tenant<T extends Prisma.Property$tenantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$tenantArgs<ExtArgs>>): Prisma.Prisma__TenantClient<runtime.Types.Result.GetResult<Prisma.$TenantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   bookings<T extends Prisma.Property$bookingsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$bookingsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Property$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Property$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1758,11 +2048,13 @@ export interface PropertyFieldRefs {
   readonly thumbnailUrl: Prisma.FieldRef<"Property", 'String'>
   readonly thumbnailPublicId: Prisma.FieldRef<"Property", 'String'>
   readonly images: Prisma.FieldRef<"Property", 'Json'>
+  readonly isDeleted: Prisma.FieldRef<"Property", 'Boolean'>
   readonly isAvailable: Prisma.FieldRef<"Property", 'AvailabilityStatus'>
   readonly createdAt: Prisma.FieldRef<"Property", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Property", 'DateTime'>
   readonly categoryId: Prisma.FieldRef<"Property", 'String'>
   readonly landLordId: Prisma.FieldRef<"Property", 'String'>
+  readonly tenantId: Prisma.FieldRef<"Property", 'String'>
 }
     
 
@@ -2161,6 +2453,25 @@ export type PropertyDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Properties to delete.
    */
   limit?: number
+}
+
+/**
+ * Property.tenant
+ */
+export type Property$tenantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Tenant
+   */
+  select?: Prisma.TenantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Tenant
+   */
+  omit?: Prisma.TenantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TenantInclude<ExtArgs> | null
+  where?: Prisma.TenantWhereInput
 }
 
 /**

@@ -203,6 +203,7 @@ export type TenantWhereInput = {
   reviews?: Prisma.ReviewListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   payment?: Prisma.PaymentListRelationFilter
+  property?: Prisma.PropertyListRelationFilter
 }
 
 export type TenantOrderByWithRelationInput = {
@@ -218,6 +219,7 @@ export type TenantOrderByWithRelationInput = {
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   subscriptions?: Prisma.SubscriptionOrderByRelationAggregateInput
   payment?: Prisma.PaymentOrderByRelationAggregateInput
+  property?: Prisma.PropertyOrderByRelationAggregateInput
 }
 
 export type TenantWhereUniqueInput = Prisma.AtLeast<{
@@ -236,6 +238,7 @@ export type TenantWhereUniqueInput = Prisma.AtLeast<{
   reviews?: Prisma.ReviewListRelationFilter
   subscriptions?: Prisma.SubscriptionListRelationFilter
   payment?: Prisma.PaymentListRelationFilter
+  property?: Prisma.PropertyListRelationFilter
 }, "id" | "email" | "userId">
 
 export type TenantOrderByWithAggregationInput = {
@@ -276,6 +279,7 @@ export type TenantCreateInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateInput = {
@@ -290,6 +294,7 @@ export type TenantUncheckedCreateInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUpdateInput = {
@@ -304,6 +309,7 @@ export type TenantUpdateInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateInput = {
@@ -318,6 +324,7 @@ export type TenantUncheckedUpdateInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateManyInput = {
@@ -354,6 +361,11 @@ export type TenantScalarRelationFilter = {
   isNot?: Prisma.TenantWhereInput
 }
 
+export type TenantNullableScalarRelationFilter = {
+  is?: Prisma.TenantWhereInput | null
+  isNot?: Prisma.TenantWhereInput | null
+}
+
 export type TenantCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   name?: Prisma.SortOrder
@@ -384,11 +396,6 @@ export type TenantMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type TenantNullableScalarRelationFilter = {
-  is?: Prisma.TenantWhereInput | null
-  isNot?: Prisma.TenantWhereInput | null
-}
-
 export type TenantCreateNestedOneWithoutBookingsInput = {
   create?: Prisma.XOR<Prisma.TenantCreateWithoutBookingsInput, Prisma.TenantUncheckedCreateWithoutBookingsInput>
   connectOrCreate?: Prisma.TenantCreateOrConnectWithoutBookingsInput
@@ -415,6 +422,22 @@ export type TenantUpdateOneRequiredWithoutPaymentNestedInput = {
   upsert?: Prisma.TenantUpsertWithoutPaymentInput
   connect?: Prisma.TenantWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPaymentInput, Prisma.TenantUpdateWithoutPaymentInput>, Prisma.TenantUncheckedUpdateWithoutPaymentInput>
+}
+
+export type TenantCreateNestedOneWithoutPropertyInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPropertyInput, Prisma.TenantUncheckedCreateWithoutPropertyInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPropertyInput
+  connect?: Prisma.TenantWhereUniqueInput
+}
+
+export type TenantUpdateOneWithoutPropertyNestedInput = {
+  create?: Prisma.XOR<Prisma.TenantCreateWithoutPropertyInput, Prisma.TenantUncheckedCreateWithoutPropertyInput>
+  connectOrCreate?: Prisma.TenantCreateOrConnectWithoutPropertyInput
+  upsert?: Prisma.TenantUpsertWithoutPropertyInput
+  disconnect?: Prisma.TenantWhereInput | boolean
+  delete?: Prisma.TenantWhereInput | boolean
+  connect?: Prisma.TenantWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TenantUpdateToOneWithWhereWithoutPropertyInput, Prisma.TenantUpdateWithoutPropertyInput>, Prisma.TenantUncheckedUpdateWithoutPropertyInput>
 }
 
 export type TenantCreateNestedOneWithoutReviewsInput = {
@@ -488,6 +511,7 @@ export type TenantCreateWithoutBookingsInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutBookingsInput = {
@@ -501,6 +525,7 @@ export type TenantUncheckedCreateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutBookingsInput = {
@@ -530,6 +555,7 @@ export type TenantUpdateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutBookingsInput = {
@@ -543,6 +569,7 @@ export type TenantUncheckedUpdateWithoutBookingsInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutPaymentInput = {
@@ -556,6 +583,7 @@ export type TenantCreateWithoutPaymentInput = {
   bookings?: Prisma.BookingsCreateNestedManyWithoutTenantInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutPaymentInput = {
@@ -569,6 +597,7 @@ export type TenantUncheckedCreateWithoutPaymentInput = {
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutTenantInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutPaymentInput = {
@@ -598,6 +627,7 @@ export type TenantUpdateWithoutPaymentInput = {
   bookings?: Prisma.BookingsUpdateManyWithoutTenantNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutPaymentInput = {
@@ -611,6 +641,79 @@ export type TenantUncheckedUpdateWithoutPaymentInput = {
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutTenantNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
+}
+
+export type TenantCreateWithoutPropertyInput = {
+  id?: string
+  name: string
+  email: string
+  isDeleted?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutTenantInput
+  bookings?: Prisma.BookingsCreateNestedManyWithoutTenantInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
+  subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
+  payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+}
+
+export type TenantUncheckedCreateWithoutPropertyInput = {
+  id?: string
+  name: string
+  email: string
+  isDeleted?: boolean
+  userId: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutTenantInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
+  subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
+  payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type TenantCreateOrConnectWithoutPropertyInput = {
+  where: Prisma.TenantWhereUniqueInput
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPropertyInput, Prisma.TenantUncheckedCreateWithoutPropertyInput>
+}
+
+export type TenantUpsertWithoutPropertyInput = {
+  update: Prisma.XOR<Prisma.TenantUpdateWithoutPropertyInput, Prisma.TenantUncheckedUpdateWithoutPropertyInput>
+  create: Prisma.XOR<Prisma.TenantCreateWithoutPropertyInput, Prisma.TenantUncheckedCreateWithoutPropertyInput>
+  where?: Prisma.TenantWhereInput
+}
+
+export type TenantUpdateToOneWithWhereWithoutPropertyInput = {
+  where?: Prisma.TenantWhereInput
+  data: Prisma.XOR<Prisma.TenantUpdateWithoutPropertyInput, Prisma.TenantUncheckedUpdateWithoutPropertyInput>
+}
+
+export type TenantUpdateWithoutPropertyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutTenantNestedInput
+  bookings?: Prisma.BookingsUpdateManyWithoutTenantNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
+  subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
+  payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+}
+
+export type TenantUncheckedUpdateWithoutPropertyInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingsUncheckedUpdateManyWithoutTenantNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
+  subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
+  payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
 }
 
 export type TenantCreateWithoutReviewsInput = {
@@ -624,6 +727,7 @@ export type TenantCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingsCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutReviewsInput = {
@@ -637,6 +741,7 @@ export type TenantUncheckedCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutTenantInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutReviewsInput = {
@@ -666,6 +771,7 @@ export type TenantUpdateWithoutReviewsInput = {
   bookings?: Prisma.BookingsUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutReviewsInput = {
@@ -679,6 +785,7 @@ export type TenantUncheckedUpdateWithoutReviewsInput = {
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutTenantNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutSubscriptionsInput = {
@@ -692,6 +799,7 @@ export type TenantCreateWithoutSubscriptionsInput = {
   bookings?: Prisma.BookingsCreateNestedManyWithoutTenantInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutSubscriptionsInput = {
@@ -705,6 +813,7 @@ export type TenantUncheckedCreateWithoutSubscriptionsInput = {
   bookings?: Prisma.BookingsUncheckedCreateNestedManyWithoutTenantInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutSubscriptionsInput = {
@@ -734,6 +843,7 @@ export type TenantUpdateWithoutSubscriptionsInput = {
   bookings?: Prisma.BookingsUpdateManyWithoutTenantNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
@@ -747,6 +857,7 @@ export type TenantUncheckedUpdateWithoutSubscriptionsInput = {
   bookings?: Prisma.BookingsUncheckedUpdateManyWithoutTenantNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantCreateWithoutUserInput = {
@@ -760,6 +871,7 @@ export type TenantCreateWithoutUserInput = {
   reviews?: Prisma.ReviewCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyCreateNestedManyWithoutTenantInput
 }
 
 export type TenantUncheckedCreateWithoutUserInput = {
@@ -773,6 +885,7 @@ export type TenantUncheckedCreateWithoutUserInput = {
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutReviewerInput
   subscriptions?: Prisma.SubscriptionUncheckedCreateNestedManyWithoutSubscriberInput
   payment?: Prisma.PaymentUncheckedCreateNestedManyWithoutCustomerInput
+  property?: Prisma.PropertyUncheckedCreateNestedManyWithoutTenantInput
 }
 
 export type TenantCreateOrConnectWithoutUserInput = {
@@ -802,6 +915,7 @@ export type TenantUpdateWithoutUserInput = {
   reviews?: Prisma.ReviewUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUpdateManyWithoutTenantNestedInput
 }
 
 export type TenantUncheckedUpdateWithoutUserInput = {
@@ -815,6 +929,7 @@ export type TenantUncheckedUpdateWithoutUserInput = {
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutReviewerNestedInput
   subscriptions?: Prisma.SubscriptionUncheckedUpdateManyWithoutSubscriberNestedInput
   payment?: Prisma.PaymentUncheckedUpdateManyWithoutCustomerNestedInput
+  property?: Prisma.PropertyUncheckedUpdateManyWithoutTenantNestedInput
 }
 
 
@@ -827,6 +942,7 @@ export type TenantCountOutputType = {
   reviews: number
   subscriptions: number
   payment: number
+  property: number
 }
 
 export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -834,6 +950,7 @@ export type TenantCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions
   reviews?: boolean | TenantCountOutputTypeCountReviewsArgs
   subscriptions?: boolean | TenantCountOutputTypeCountSubscriptionsArgs
   payment?: boolean | TenantCountOutputTypeCountPaymentArgs
+  property?: boolean | TenantCountOutputTypeCountPropertyArgs
 }
 
 /**
@@ -874,6 +991,13 @@ export type TenantCountOutputTypeCountPaymentArgs<ExtArgs extends runtime.Types.
   where?: Prisma.PaymentWhereInput
 }
 
+/**
+ * TenantCountOutputType without action
+ */
+export type TenantCountOutputTypeCountPropertyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PropertyWhereInput
+}
+
 
 export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -888,6 +1012,7 @@ export type TenantSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   reviews?: boolean | Prisma.Tenant$reviewsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
   payment?: boolean | Prisma.Tenant$paymentArgs<ExtArgs>
+  property?: boolean | Prisma.Tenant$propertyArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tenant"]>
 
@@ -930,6 +1055,7 @@ export type TenantInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   reviews?: boolean | Prisma.Tenant$reviewsArgs<ExtArgs>
   subscriptions?: boolean | Prisma.Tenant$subscriptionsArgs<ExtArgs>
   payment?: boolean | Prisma.Tenant$paymentArgs<ExtArgs>
+  property?: boolean | Prisma.Tenant$propertyArgs<ExtArgs>
   _count?: boolean | Prisma.TenantCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TenantIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -947,6 +1073,7 @@ export type $TenantPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
     subscriptions: Prisma.$SubscriptionPayload<ExtArgs>[]
     payment: Prisma.$PaymentPayload<ExtArgs>[]
+    property: Prisma.$PropertyPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1355,6 +1482,7 @@ export interface Prisma__TenantClient<T, Null = never, ExtArgs extends runtime.T
   reviews<T extends Prisma.Tenant$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   subscriptions<T extends Prisma.Tenant$subscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$subscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   payment<T extends Prisma.Tenant$paymentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$paymentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  property<T extends Prisma.Tenant$propertyArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Tenant$propertyArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PropertyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1885,6 +2013,30 @@ export type Tenant$paymentArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.PaymentScalarFieldEnum | Prisma.PaymentScalarFieldEnum[]
+}
+
+/**
+ * Tenant.property
+ */
+export type Tenant$propertyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Property
+   */
+  select?: Prisma.PropertySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Property
+   */
+  omit?: Prisma.PropertyOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PropertyInclude<ExtArgs> | null
+  where?: Prisma.PropertyWhereInput
+  orderBy?: Prisma.PropertyOrderByWithRelationInput | Prisma.PropertyOrderByWithRelationInput[]
+  cursor?: Prisma.PropertyWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PropertyScalarFieldEnum | Prisma.PropertyScalarFieldEnum[]
 }
 
 /**
