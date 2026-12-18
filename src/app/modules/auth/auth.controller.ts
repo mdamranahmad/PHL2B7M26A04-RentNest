@@ -252,7 +252,21 @@ const uploadUserProfileIMage = catchAsync(
     },
 );
 
-// const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
+// ================================================================
+// A function to logout user from the system
+// ================================================================
+const logoutUser = catchAsync(async (req: Request, res: Response) => {
+    res.clearCookie("accessToken", defaultCookieOptions);
+
+    res.clearCookie("refreshToken", defaultCookieOptions);
+
+    sendResponse(res, {
+        success: true,
+        statusCode: httpstatus.OK,
+        message: "User logged out successfully.",
+        data: null,
+    });
+});
 // const registerUser = catchAsync(async (async (req: Request, res: Response) => {});
 
 export const authController = {
@@ -266,4 +280,5 @@ export const authController = {
     resetPassword,
     updateUserProfile,
     uploadUserProfileIMage,
+    logoutUser,
 };

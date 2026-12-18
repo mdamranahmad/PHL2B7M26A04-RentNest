@@ -53,4 +53,6 @@ router.patch(
     authController.uploadUserProfileIMage,
 );
 
+router.post("/logout", authController.logoutUser);
+
 export const authRoutes = router;
