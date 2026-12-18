@@ -138,11 +138,21 @@ const updateProperties = catchAsync(async (req: Request, res: Response) => {
 // A function to delete property listings into the system
 // ================================================================
 const deleteProperties = catchAsync(async (req: Request, res: Response) => {
-    const { id } = req.user!;
+    const landlord = req.user;
 
-    const propertyId = req.params.id as string;
+    if (!landlord) {
+        throw new AppError(httpStatus.FORBIDDEN, "User not logged in!");
+    }
 
-    await landlordService.deleteProperties(propertyId, id);
+    const propertyId = req.params.id;
+
+    if (typeof propertyId !== "string") {
+        throw new AppError(httpStatus.BAD_REQUEST, "Invalid property id!");
+    }
+
+    // Zod validation will be implemented in here for paylod, containing both propertyID and req.body
+
+    await landlordService.deleteProperties(propertyId, landlord);
 
     sendResponse(res, {
         success: true,

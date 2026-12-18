@@ -1,8 +1,10 @@
 import { UploadApiResponse } from "cloudinary";
 import {
+    AvailabilityStatus,
     LlRegiAppStatus,
     LlRegiStatus,
     Role,
+    UserStatus,
 } from "../../../../generated/prisma/enums";
 import { cloudinary } from "../../lib/cloudinary";
 import { prisma } from "../../lib/prisma";
@@ -304,6 +306,22 @@ const getAllPropertiesForUser = async (
         });
     }
 
+    // For checking purpose only, will not be available in final version
+    // if (query.isDeleted && query.isDeleted !== undefined) {
+    //     const isDeleted = 
+    //     typeof query.isDeleted === "boolean" ?
+    //     query.isDeleted :
+    //     query.isDeleted === "true" ? 
+    //     true :
+    //     query.isDeleted === "false" ?
+    //     false :
+    //     undefined;
+
+    //     andCondition.push({
+    //         isDeleted: query.isDeleted,
+    //     });
+    // }
+
     // Implement ammenities search option
     // implement search option for price range
 
@@ -500,6 +518,38 @@ const updateProperties = async (
         throw new AppError(httpStatus.NOT_FOUND, "Property does not exists");
     }
 
+    const isLandlordExists = await prisma.user.findUnique({
+        where: {
+            id: landLord.userId,
+        },
+        select: {
+            emailVerified: true,
+            status: true,
+            isDeleted: true,
+            landLord: {
+                select: {
+                    isDeleted: true,
+                },
+            },
+        },
+    });
+
+    if (
+        !isLandlordExists ||
+        isLandlordExists.isDeleted ||
+        isLandlordExists.landLord?.isDeleted
+    ) {
+        throw new AppError(httpStatus.NOT_FOUND, "User not found!");
+    }
+
+    if (!isLandlordExists.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Email not varified!");
+    }
+
+    if (isLandlordExists.status === UserStatus.BANNED) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User has limited access!");
+    }
+
     return await prisma.property.update({
         where: {
             id: isPropertyExists.id,
@@ -511,44 +561,111 @@ const updateProperties = async (
 };
 
 // ================================================================
+// A function to update image of a listed property
+// ================================================================
+// Will be implemented
+
+// ================================================================
 // A function to delete property listings into the system
 // ================================================================
-const deleteProperties = async (id: string, landLordId: string) => {
-    return await prisma.$transaction(async (tx) => {
-        const property = await tx.property.findFirst({
-            where: {
-                id,
-                landLordId,
+const deleteProperties = async (propertyId: string, landLord: IUser) => {
+    const isLandlordExists = await prisma.user.findUnique({
+        where: {
+            id: landLord.userId,
+        },
+        select: {
+            emailVerified: true,
+            status: true,
+            isDeleted: true,
+            landLord: {
+                select: {
+                    isDeleted: true,
+                },
             },
-        });
-
-        if (!property) {
-            throw new AppError(
-                httpStatus.NOT_FOUND,
-                "Property not found or unauthorized access!",
-            );
-        }
-
-        if (property.isAvailable === "RENTED") {
-            throw new AppError(
-                httpStatus.BAD_REQUEST,
-                "Can not delete a rented property!",
-            );
-        }
-
-        await tx.rentalRequest.updateMany({
-            where: {
-                propertyId: id,
-                rentRequestStatus: "PENDING",
-            },
-            data: { rentRequestStatus: "REJECTED" },
-        });
-
-        await tx.property.updateMany({
-            where: { id },
-            data: { isAvailable: "UNAVAILABLE" },
-        });
+        },
     });
+
+    if (
+        !isLandlordExists ||
+        isLandlordExists.isDeleted ||
+        isLandlordExists.landLord?.isDeleted
+    ) {
+        throw new AppError(httpStatus.NOT_FOUND, "User not found!");
+    }
+
+    if (!isLandlordExists.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Email not varified!");
+    }
+
+    if (isLandlordExists.status === UserStatus.BANNED) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User has limited access!");
+    }
+
+    // check if property exists
+    const isPropertyExists = await prisma.property.findUnique({
+        where: { id: propertyId, landLordId: landLord.userId },
+    });
+
+    if (!isPropertyExists || isPropertyExists.isDeleted) {
+        throw new AppError(httpStatus.NOT_FOUND, "Property does not exists");
+    }
+
+    if (isPropertyExists.isAvailable === AvailabilityStatus.RENTED) {
+        throw new AppError(
+            httpStatus.BAD_REQUEST,
+            "Property is in use, can not delet!",
+        );
+    }
+
+    // implement transaction
+    // implement handling of pending rent request status of the involved property
+
+    await prisma.property.update({
+        where: {
+            id: isPropertyExists.id,
+        },
+        data: {
+            isDeleted: true,
+        },
+    });
+
+    return null;
+
+    // return await prisma.$transaction(async (tx) => {
+    //     const property = await tx.property.findFirst({
+    //         where: {
+    //             id,
+    //             landLordId,
+    //         },
+    //     });
+
+    //     if (!property) {
+    //         throw new AppError(
+    //             httpStatus.NOT_FOUND,
+    //             "Property not found or unauthorized access!",
+    //         );
+    //     }
+
+    //     if (property.isAvailable === "RENTED") {
+    //         throw new AppError(
+    //             httpStatus.BAD_REQUEST,
+    //             "Can not delete a rented property!",
+    //         );
+    //     }
+
+    //     await tx.rentalRequest.updateMany({
+    //         where: {
+    //             propertyId: id,
+    //             rentRequestStatus: "PENDING",
+    //         },
+    //         data: { rentRequestStatus: "REJECTED" },
+    //     });
+
+    //     await tx.property.updateMany({
+    //         where: { id },
+    //         data: { isAvailable: "UNAVAILABLE" },
+    //     });
+    // });
 };
 // ================================================================
 // A function to show rental requests for all property listings for logged in user in the system
