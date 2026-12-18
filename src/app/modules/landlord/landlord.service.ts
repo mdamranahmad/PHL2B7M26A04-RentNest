@@ -308,10 +308,10 @@ const getAllPropertiesForUser = async (
 
     // For checking purpose only, will not be available in final version
     // if (query.isDeleted && query.isDeleted !== undefined) {
-    //     const isDeleted = 
+    //     const isDeleted =
     //     typeof query.isDeleted === "boolean" ?
     //     query.isDeleted :
-    //     query.isDeleted === "true" ? 
+    //     query.isDeleted === "true" ?
     //     true :
     //     query.isDeleted === "false" ?
     //     false :
@@ -328,6 +328,7 @@ const getAllPropertiesForUser = async (
     // Default condition
     andCondition.push({
         landLordId: landLord.userId,
+        isDeleted: false,
     });
 
     const properties = await prisma.property.findMany({
