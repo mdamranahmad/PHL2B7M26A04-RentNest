@@ -54,7 +54,7 @@ app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/categories", categoriesRoutes);
 app.use("/api/v1/landlord", landlordRoutes);
 app.use("/api/v1/admin", adminRoutes);
-app.use("/api/properties", propertyRoutes);
+app.use("/api/v1/properties", propertyRoutes);
 app.get("/api/categories", categoriesController.getAllCategories);
 app.use("/api/rentals", rentalRequestRoutes);
 app.use("/api/payment", paymentRoutes);

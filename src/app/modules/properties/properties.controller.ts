@@ -4,6 +4,26 @@ import { sendResponse } from "../../utils/sendResponse";
 import httpStatus from "http-status";
 import { propertyService } from "./properties.service";
 
+// ================================================================
+// A function to fetch all proeprties for the user from the system
+// ================================================================
+const getAllPropertiesForPublic = catchAsync(
+    async (req: Request, res: Response) => {
+        // Implement zod validation for query
+
+        const query = req.query;
+
+        const result = await propertyService.getAllPropertiesForPublic(query);
+
+        sendResponse(res, {
+            success: true,
+            statusCode: httpStatus.OK,
+            message: "Properties retived successfully.",
+            data: result,
+        });
+    },
+);
+
 const getPropertyDetails = catchAsync(async (req: Request, res: Response) => {
     const id = req.params?.id as string;
 
@@ -17,4 +37,7 @@ const getPropertyDetails = catchAsync(async (req: Request, res: Response) => {
     });
 });
 
-export const propertyController = { getPropertyDetails };
+export const propertyController = {
+    getAllPropertiesForPublic,
+    getPropertyDetails,
+};
