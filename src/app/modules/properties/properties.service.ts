@@ -1,9 +1,11 @@
 import { PropertyWhereInput } from "../../../../generated/prisma/models";
 import { prisma } from "../../lib/prisma";
+import { AppError } from "../../middlewares/appError";
 import { IPropertyQuery } from "../admin/admin.interface";
+import httpStatus from "http-status";
 
 // ================================================================
-// A function to fetch all proeprties for the user from the system
+// A function to fetch all proeprties for the public user from the system
 // ================================================================
 const getAllPropertiesForPublic = async (query: IPropertyQuery) => {
     const page = query.page ? Number(query.page) : 1;
@@ -82,18 +84,38 @@ const getAllPropertiesForPublic = async (query: IPropertyQuery) => {
     };
 };
 
-const getPropertyDetails = async (id: string) => {
-    return await prisma.property.findUniqueOrThrow({
-        where: { id },
-        omit: {
-            categoryId: true,
-            landLordId: true,
+// ================================================================
+// A function to fetch details for a property from the system
+// ================================================================
+
+const getPropertyDetails = async (propertyId: string) => {
+    const isPropertyExists = await prisma.property.findUnique({
+        where: {
+            id: propertyId,
         },
         include: {
-            category: { select: { categoryType: true } },
-            landLord: { select: { name: true } },
+            landLord: {
+                select: {
+                    name: true,
+                },
+            },
+            category: true,
+            reviews: {
+                select: {
+                    rating: true,
+                    reviewer: true,
+                    comment: true,
+                    createdAt: true,
+                },
+            },
         },
     });
+
+    if (!isPropertyExists || isPropertyExists.isDeleted) {
+        throw new AppError(httpStatus.NOT_FOUND, "Product Not Found!");
+    }
+
+    return isPropertyExists;
 };
 
 export const propertyService = {
