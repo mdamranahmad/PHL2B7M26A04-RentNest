@@ -6,31 +6,33 @@ import { Request, Response } from "express";
 import { catchAsync } from "../../utils/catchAsync";
 import { AppError } from "../../middlewares/appError";
 import httpstatus from "http-status";
-import { rentalRequestServices } from "./rental.service";
+import { bookingRequestServices } from "./booking.service";
 import { sendResponse } from "../../utils/sendResponse";
-import { IRentalRequest } from "./rentals.interface";
+import { IRentalRequest } from "./booking.interface";
 
-const submitRentalRequest = catchAsync(async (req: Request, res: Response) => {
-    if (!req.user) {
+// ================================================================
+// A function to delete a booking request by rental request id from the system
+// ================================================================
+const submitBookingRequest = catchAsync(async (req: Request, res: Response) => {
+    const tenant = req.user;
+    if (!tenant) {
         throw new AppError(
             httpstatus.UNAUTHORIZED,
-            "Authentication Required! Please Login to Submit A Rental Request",
+            "Authentication Required! Please Login to Submit A Booking Request",
         );
     }
     const { propertyId } = req.body;
 
-    const tenantId = req.user?.id as string;
-
-    const rentalRequest = await rentalRequestServices.submitRentalRequest(
+    const bookingRequest = await bookingRequestServices.submitBookingRequest(
         propertyId,
-        tenantId,
+        tenant,
     );
 
     sendResponse(res, {
         success: true,
         statusCode: httpstatus.CREATED,
-        message: "Rental Request Submitted Successfully",
-        data: rentalRequest,
+        message: "Booking Request Submitted Successfully",
+        data: bookingRequest,
     });
 });
 // ================================================================
@@ -128,8 +130,8 @@ const deleteRentalRequestById = catchAsync(
     },
 );
 
-export const rentalrequestController = {
-    submitRentalRequest,
+export const bookingRequestController = {
+    submitBookingRequest,
     getRentalRequestsByUserId,
     getRentalRequestDetails,
     deleteRentalRequestById,

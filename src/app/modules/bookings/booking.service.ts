@@ -1,51 +1,108 @@
 import {
-    PaymentStatus,
+    AvailabilityStatus,
     BookingStatus,
+    LlRegiStatus,
     Role,
 } from "../../../../generated/prisma/enums";
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../middlewares/appError";
 import httpStatus from "http-status";
-import { IRentalRequest } from "./rentals.interface";
-import { RentalRequestWhereInput } from "../../../../generated/prisma/models";
+import { IRentalRequest } from "./booking.interface";
+import { IUser } from "../auth/auth.interface";
 
 // ================================================================
 // A function to submit a rental requests for  property listings in the system
 // ================================================================
-const submitRentalRequest = async (propertyId: string, tenantId: string) => {
-    await prisma.user.findUniqueOrThrow({
-        where: { id: tenantId },
+const submitBookingRequest = async (propertyId: string, tenant: IUser) => {
+    const isPropertyExists = await prisma.property.findUnique({
+        where: { id: propertyId },
+        select: {
+            id: true,
+            isDeleted: true,
+            isAvailable: true,
+            landLord: {
+                select: {
+                    id: true,
+                    isDeleted: true,
+                    registrationStatus: true,
+                    user: {
+                        select: {
+                            emailVerified: true,
+                            isDeleted: true,
+                        },
+                    },
+                },
+            },
+        },
     });
 
+    if (
+        !isPropertyExists ||
+        isPropertyExists.isDeleted ||
+        isPropertyExists.landLord.isDeleted ||
+        isPropertyExists.landLord.user.isDeleted
+    ) {
+        throw new AppError(httpStatus.NOT_FOUND, "Property not found!");
+    }
+
+    if (
+        isPropertyExists.isAvailable !== AvailabilityStatus.Available ||
+        isPropertyExists.landLord.registrationStatus !==
+            LlRegiStatus.APPROVED ||
+        !isPropertyExists.landLord.user.emailVerified
+    ) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Property not available!");
+    }
+
+    const isUserExists = await prisma.user.findUnique({
+        where: {
+            id: tenant.userId,
+        },
+        select: {
+            emailVerified: true,
+            isDeleted: true,
+            role: true,
+            tenant: {
+                select: {
+                    id: true,
+                    isDeleted: true,
+                },
+            },
+        },
+    });
+
+    if (
+        !isUserExists ||
+        isUserExists.isDeleted ||
+        isUserExists.tenant?.isDeleted
+    ) {
+        throw new AppError(httpStatus.NOT_FOUND, "User not found!");
+    }
+
+    if (!isUserExists.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Email not varified!");
+    }
+
+    if (!isUserExists.tenant) {
+        throw new AppError(httpStatus.BAD_REQUEST, "User is not a tenant!");
+    }
+
+    const tenantId = isUserExists.tenant.id;
+
+    // Implement Idempotency Later
+
     return await prisma.$transaction(async (tx) => {
-        const property = await tx.property.findUnique({
-            where: { id: propertyId },
-        });
-
-        if (!property) {
-            throw new AppError(
-                httpStatus.NOT_FOUND,
-                "The requested proeprty list does not exists.",
-            );
-        }
-
-        if (property.isAvailable !== "Available") {
-            throw new AppError(
-                httpStatus.CONFLICT,
-                "The property is already rented or has pending applications.",
-            );
-        }
-
         await tx.property.update({
             where: { id: propertyId },
             data: { isAvailable: "PENDING" },
         });
-        return await tx.rentalRequest.create({
+
+        return await tx.bookings.create({
             data: {
-                propertyId,
-                rentRequestStatus: "PENDING",
+                propertyId: isPropertyExists.id,
+                bookingStatus: BookingStatus.PENDING,
                 tenantId,
-                landLordId: property.landLordId,
+                landLordId: isPropertyExists.landLord.id,
             },
         });
     });
@@ -181,7 +238,7 @@ const getRentalRequestDetails = async (
 };
 
 // ================================================================
-// A function to delete a rental request by rental request id from the system
+// A function to delete a booking request by rental request id from the system
 // ================================================================
 
 const deleteRentalRequestById = async (id: string, tenantId: string) => {
@@ -208,8 +265,8 @@ const deleteRentalRequestById = async (id: string, tenantId: string) => {
     });
 };
 
-export const rentalRequestServices = {
-    submitRentalRequest,
+export const bookingRequestServices = {
+    submitBookingRequest,
     getRentalRequestsByUserId,
     getRentalRequestDetails,
     deleteRentalRequestById,

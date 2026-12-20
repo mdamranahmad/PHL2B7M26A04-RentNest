@@ -11,9 +11,9 @@ import { adminRoutes } from "./app/modules/admin/admin.route";
 import { propertyRoutes } from "./app/modules/properties/properties.route";
 import { adminController } from "./app/modules/admin/admin.controller";
 import { categoriesController } from "./app/modules/categories/categories.controller";
-import { rentalRequestRoutes } from "./app/modules/rentals/rentals.route";
 import { paymentRoutes } from "./app/modules/payment/payment.route";
 import { reviewRoutes } from "./app/modules/reviews/reviews.route";
+import { bookingRequestRoutes } from "./app/modules/bookings/booking.route";
 
 const app: Application = express();
 
@@ -56,7 +56,7 @@ app.use("/api/v1/landlord", landlordRoutes);
 app.use("/api/v1/admin", adminRoutes);
 app.use("/api/v1/properties", propertyRoutes);
 app.get("/api/categories", categoriesController.getAllCategories);
-app.use("/api/rentals", rentalRequestRoutes);
+app.use("/api/v1/bookings", bookingRequestRoutes);
 app.use("/api/payment", paymentRoutes);
 app.use("/api/reviews", reviewRoutes);
 

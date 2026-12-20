@@ -104,6 +104,8 @@ const loginUser = catchAsync(async (req: Request, res: Response) => {
         maxAge: 7 * 24 * 60 * 60 * 1000,
     });
 
+    console.log(res.getHeader("set-cookie"));
+
     sendResponse(res, {
         success: true,
         statusCode: httpstatus.OK,
