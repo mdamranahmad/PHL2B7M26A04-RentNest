@@ -85,6 +85,7 @@ export const BookingsScalarFieldEnum = {
   propertyId: 'propertyId',
   tenantId: 'tenantId',
   landLordId: 'landLordId',
+  isDeleted: 'isDeleted',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

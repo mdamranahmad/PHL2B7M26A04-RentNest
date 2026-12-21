@@ -418,10 +418,6 @@ export type LandlordUpdateOneRequiredWithoutBookingsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.LandlordUpdateToOneWithWhereWithoutBookingsInput, Prisma.LandlordUpdateWithoutBookingsInput>, Prisma.LandlordUncheckedUpdateWithoutBookingsInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type EnumLlRegiStatusFieldUpdateOperationsInput = {
   set?: $Enums.LlRegiStatus
 }

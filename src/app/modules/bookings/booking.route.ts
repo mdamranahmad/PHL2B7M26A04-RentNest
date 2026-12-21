@@ -8,7 +8,7 @@ const router = Router();
 router.use(auth(Role.ADMIN, Role.LANDLORD, Role.TENANT));
 
 router.post("/", bookingRequestController.submitBookingRequest);
-router.get("/", bookingRequestController.getRentalRequestsByUserId);
+router.get("/", bookingRequestController.getBookingRequestsByUserId);
 router.get("/:id", bookingRequestController.getRentalRequestDetails);
 router.delete("/:id", bookingRequestController.deleteRentalRequestById);
 

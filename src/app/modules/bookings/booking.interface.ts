@@ -1,9 +1,4 @@
-import { RentalRequestWhereInput } from "../../../../generated/prisma/models";
+import { BookingsWhereInput } from "../../../../generated/prisma/models";
+import { ISearchableQuery } from "../admin/admin.interface";
 
-export interface IRentalRequest extends RentalRequestWhereInput {
-    searchTerm?: string;
-    page?: string;
-    limit?: string;
-    sortOrder?: string;
-    sortBy?: string;
-}
+export interface IBookingRequest extends BookingsWhereInput, ISearchableQuery {}

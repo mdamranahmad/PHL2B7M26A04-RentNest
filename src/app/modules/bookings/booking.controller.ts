@@ -39,30 +39,28 @@ const submitBookingRequest = catchAsync(async (req: Request, res: Response) => {
 // A function to get all rental requests for a tenant in the system
 // ================================================================
 
-const getRentalRequestsByUserId = catchAsync(
+const getBookingRequestsByUserId = catchAsync(
     async (req: Request, res: Response) => {
-        const query = req.query;
-        if (!req.user) {
+        const tenant = req.user;
+        if (!tenant) {
             throw new AppError(
                 httpstatus.UNAUTHORIZED,
                 "Authentication Required! Please Login to Submit A Rental Request",
             );
         }
 
-        const { id, role } = req.user;
+        const query = req.query;
 
-        const rentalRequestsForUser =
-            await rentalRequestServices.getRentalRequestsByUserId(
-                id,
-                role,
-                query,
-            );
+        const result = await bookingRequestServices.getBookingRequestsByUserId(
+            tenant,
+            query,
+        );
 
         sendResponse(res, {
             success: true,
             statusCode: httpstatus.OK,
-            message: "Rental Requests Fetched Successfully",
-            data: rentalRequestsForUser,
+            message: "Booking Requests Fetched Successfully",
+            data: result,
         });
     },
 );
@@ -72,7 +70,8 @@ const getRentalRequestsByUserId = catchAsync(
 
 const getRentalRequestDetails = catchAsync(
     async (req: Request, res: Response) => {
-        if (!req.user) {
+        const tenant = req.user;
+        if (!tenant) {
             throw new AppError(
                 httpstatus.UNAUTHORIZED,
                 "Authentication Required! Please Login to Submit A Rental Request",
@@ -132,7 +131,7 @@ const deleteRentalRequestById = catchAsync(
 
 export const bookingRequestController = {
     submitBookingRequest,
-    getRentalRequestsByUserId,
+    getBookingRequestsByUserId,
     getRentalRequestDetails,
     deleteRentalRequestById,
 };

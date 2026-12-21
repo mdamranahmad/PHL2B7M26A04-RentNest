@@ -7,8 +7,9 @@ import {
 import { prisma } from "../../lib/prisma";
 import { AppError } from "../../middlewares/appError";
 import httpStatus from "http-status";
-import { IRentalRequest } from "./booking.interface";
+import { IBookingRequest, IRentalRequest } from "./booking.interface";
 import { IUser } from "../auth/auth.interface";
+import { BookingsWhereInput } from "../../../../generated/prisma/models";
 
 // ================================================================
 // A function to submit a rental requests for  property listings in the system
@@ -112,82 +113,131 @@ const submitBookingRequest = async (propertyId: string, tenant: IUser) => {
 // A function to get all rental requests for a tenant in the system
 // ================================================================
 
-const getRentalRequestsByUserId = async (
-    userId: string,
-    role: Role,
-    query: IRentalRequest,
+const getBookingRequestsByUserId = async (
+    tenant: IUser,
+    query: IBookingRequest,
 ) => {
+    const isTenantExists = await prisma.tenant.findUnique({
+        where: { userId: tenant.userId },
+        include: {
+            user: {
+                select: { emailVerified: true, isDeleted: true },
+            },
+        },
+    });
+
+    if (
+        !isTenantExists ||
+        isTenantExists.isDeleted ||
+        isTenantExists.user.isDeleted
+    ) {
+        throw new AppError(httpStatus.NOT_FOUND, "Tenant not found!");
+    }
+
+    if (!isTenantExists.user.emailVerified) {
+        throw new AppError(httpStatus.BAD_REQUEST, "Email not varified!");
+    }
+
     const limit = query.limit ? Number(query.limit) : 10;
     const page = query.page ? Number(query.page) : 1;
     const skip = (page - 1) * limit;
     const sortBy = query.sortBy ? query.sortBy : "createdAt";
     const sortOrder = query.sortOrder ? query.sortOrder : "desc";
 
-    let roleCondition: RentalRequestWhereInput = {};
+    // let roleCondition: RentalRequestWhereInput = {};
 
-    if (role === Role.LANDLORD) {
-        roleCondition = { landLordId: userId };
-    } else if (role === Role.TENANT) {
-        roleCondition = { tenantId: userId };
-    }
+    // if (role === Role.LANDLORD) {
+    //     roleCondition = { landLordId: userId };
+    // } else if (role === Role.TENANT) {
+    //     roleCondition = { tenantId: userId };
+    // }
 
-    const searchCondition: RentalRequestWhereInput[] = [];
+    const andCondition: BookingsWhereInput[] = [];
 
     if (query.searchTerm && typeof query.searchTerm === "string") {
-        const upperSearchTerm = query.searchTerm.toUpperCase();
-        const isValidRentRequestEnum = Object.values(BookingStatus).includes(
-            upperSearchTerm as BookingStatus,
-        );
-
-        searchCondition.push(
+        andCondition.push(
             {
                 landLord: {
                     name: { contains: query.searchTerm, mode: "insensitive" },
                 },
             },
             {
-                tenant: {
-                    name: { contains: query.searchTerm, mode: "insensitive" },
-                },
-            },
-            {
                 property: {
                     title: { contains: query.searchTerm, mode: "insensitive" },
+                    location: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                    description: {
+                        contains: query.searchTerm,
+                        mode: "insensitive",
+                    },
+                    // amenities: { contains: query.searchTerm, mode: "insensitive" }, will be implemented
                 },
             },
         );
-
-        if (isValidRentRequestEnum) {
-            searchCondition.push({
-                rentRequestStatus: upperSearchTerm as BookingStatus,
-            });
-        }
     }
 
-    const filterConditions: RentalRequestWhereInput[] = [];
-
-    if (query.rentRequestStatus) {
-        filterConditions.push({
-            rentRequestStatus: (
-                query.rentRequestStatus as string
-            ).toUpperCase() as RentRequestStatus,
-        });
+    if (query.bookingStatus) {
+        andCondition.push({ bookingStatus: query.bookingStatus });
     }
 
-    const whereConditions: RentalRequestWhereInput = {
-        AND: [
-            roleCondition,
-            ...filterConditions,
-            ...(searchCondition.length > 0 ? [{ OR: searchCondition }] : []),
-        ],
-    };
+    // default filter
+    andCondition.push({ isDeleted: false });
 
-    const total = await prisma.rentalRequest.count({
-        where: whereConditions,
-    });
+    // const searchCondition: RentalRequestWhereInput[] = [];
 
-    const result = await prisma.rentalRequest.findMany({
-        where: whereConditions,
+    // if (query.searchTerm && typeof query.searchTerm === "string") {
+    //     const upperSearchTerm = query.searchTerm.toUpperCase();
+    //     const isValidRentRequestEnum = Object.values(BookingStatus).includes(
+    //         upperSearchTerm as BookingStatus,
+    //     );
+
+    //     searchCondition.push(
+    //         {
+    //             landLord: {
+    //                 name: { contains: query.searchTerm, mode: "insensitive" },
+    //             },
+    //         },
+    //         {
+    //             tenant: {
+    //                 name: { contains: query.searchTerm, mode: "insensitive" },
+    //             },
+    //         },
+    //         {
+    //             property: {
+    //                 title: { contains: query.searchTerm, mode: "insensitive" },
+    //             },
+    //         },
+    //     );
+
+    //     if (isValidRentRequestEnum) {
+    //         searchCondition.push({
+    //             rentRequestStatus: upperSearchTerm as BookingStatus,
+    //         });
+    //     }
+    // }
+
+    // const filterConditions: RentalRequestWhereInput[] = [];
+
+    // if (query.rentRequestStatus) {
+    //     filterConditions.push({
+    //         rentRequestStatus: (
+    //             query.rentRequestStatus as string
+    //         ).toUpperCase() as RentRequestStatus,
+    //     });
+    // }
+
+    // const whereConditions: RentalRequestWhereInput = {
+    //     AND: [
+    //         roleCondition,
+    //         ...filterConditions,
+    //         ...(searchCondition.length > 0 ? [{ OR: searchCondition }] : []),
+    //     ],
+    // };
+
+    const result = await prisma.bookings.findMany({
+        where: { AND: andCondition.length > 0 ? andCondition : [] },
         skip,
         take: limit,
         orderBy: { [sortBy]: sortOrder },
@@ -199,14 +249,18 @@ const getRentalRequestsByUserId = async (
         },
     });
 
+    const total = await prisma.bookings.count({
+        where: { AND: andCondition },
+    });
+
     return {
-        metadata: {
+        Bookings: result,
+        meta: {
             page,
             limit,
             total,
             totalPage: Math.ceil(total / limit),
         },
-        RentalRequests: result,
     };
 };
 // ================================================================
@@ -267,7 +321,7 @@ const deleteRentalRequestById = async (id: string, tenantId: string) => {
 
 export const bookingRequestServices = {
     submitBookingRequest,
-    getRentalRequestsByUserId,
+    getBookingRequestsByUserId,
     getRentalRequestDetails,
     deleteRentalRequestById,
 };

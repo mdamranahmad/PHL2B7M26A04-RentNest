@@ -30,6 +30,7 @@ export type BookingsMinAggregateOutputType = {
   propertyId: string | null
   tenantId: string | null
   landLordId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -40,6 +41,7 @@ export type BookingsMaxAggregateOutputType = {
   propertyId: string | null
   tenantId: string | null
   landLordId: string | null
+  isDeleted: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -50,6 +52,7 @@ export type BookingsCountAggregateOutputType = {
   propertyId: number
   tenantId: number
   landLordId: number
+  isDeleted: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -62,6 +65,7 @@ export type BookingsMinAggregateInputType = {
   propertyId?: true
   tenantId?: true
   landLordId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -72,6 +76,7 @@ export type BookingsMaxAggregateInputType = {
   propertyId?: true
   tenantId?: true
   landLordId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -82,6 +87,7 @@ export type BookingsCountAggregateInputType = {
   propertyId?: true
   tenantId?: true
   landLordId?: true
+  isDeleted?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -165,6 +171,7 @@ export type BookingsGroupByOutputType = {
   propertyId: string
   tenantId: string
   landLordId: string
+  isDeleted: boolean
   createdAt: Date
   updatedAt: Date
   _count: BookingsCountAggregateOutputType | null
@@ -196,6 +203,7 @@ export type BookingsWhereInput = {
   propertyId?: Prisma.StringFilter<"Bookings"> | string
   tenantId?: Prisma.StringFilter<"Bookings"> | string
   landLordId?: Prisma.StringFilter<"Bookings"> | string
+  isDeleted?: Prisma.BoolFilter<"Bookings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
@@ -210,6 +218,7 @@ export type BookingsOrderByWithRelationInput = {
   propertyId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   property?: Prisma.PropertyOrderByWithRelationInput
@@ -227,6 +236,7 @@ export type BookingsWhereUniqueInput = Prisma.AtLeast<{
   propertyId?: Prisma.StringFilter<"Bookings"> | string
   tenantId?: Prisma.StringFilter<"Bookings"> | string
   landLordId?: Prisma.StringFilter<"Bookings"> | string
+  isDeleted?: Prisma.BoolFilter<"Bookings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
   property?: Prisma.XOR<Prisma.PropertyScalarRelationFilter, Prisma.PropertyWhereInput>
@@ -241,6 +251,7 @@ export type BookingsOrderByWithAggregationInput = {
   propertyId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BookingsCountOrderByAggregateInput
@@ -257,6 +268,7 @@ export type BookingsScalarWhereWithAggregatesInput = {
   propertyId?: Prisma.StringWithAggregatesFilter<"Bookings"> | string
   tenantId?: Prisma.StringWithAggregatesFilter<"Bookings"> | string
   landLordId?: Prisma.StringWithAggregatesFilter<"Bookings"> | string
+  isDeleted?: Prisma.BoolWithAggregatesFilter<"Bookings"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Bookings"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Bookings"> | Date | string
 }
@@ -264,6 +276,7 @@ export type BookingsScalarWhereWithAggregatesInput = {
 export type BookingsCreateInput = {
   id?: string
   bookingStatus: $Enums.BookingStatus
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   property: Prisma.PropertyCreateNestedOneWithoutBookingsInput
@@ -278,6 +291,7 @@ export type BookingsUncheckedCreateInput = {
   propertyId: string
   tenantId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingsInput
@@ -286,6 +300,7 @@ export type BookingsUncheckedCreateInput = {
 export type BookingsUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   property?: Prisma.PropertyUpdateOneRequiredWithoutBookingsNestedInput
@@ -300,6 +315,7 @@ export type BookingsUncheckedUpdateInput = {
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingsNestedInput
@@ -311,6 +327,7 @@ export type BookingsCreateManyInput = {
   propertyId: string
   tenantId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -318,6 +335,7 @@ export type BookingsCreateManyInput = {
 export type BookingsUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -328,6 +346,7 @@ export type BookingsUncheckedUpdateManyInput = {
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -338,6 +357,7 @@ export type BookingsCountOrderByAggregateInput = {
   propertyId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -348,6 +368,7 @@ export type BookingsMaxOrderByAggregateInput = {
   propertyId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -358,6 +379,7 @@ export type BookingsMinOrderByAggregateInput = {
   propertyId?: Prisma.SortOrder
   tenantId?: Prisma.SortOrder
   landLordId?: Prisma.SortOrder
+  isDeleted?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -383,6 +405,10 @@ export type StringFieldUpdateOperationsInput = {
 
 export type EnumBookingStatusFieldUpdateOperationsInput = {
   set?: $Enums.BookingStatus
+}
+
+export type BoolFieldUpdateOperationsInput = {
+  set?: boolean
 }
 
 export type DateTimeFieldUpdateOperationsInput = {
@@ -532,6 +558,7 @@ export type BookingsUncheckedUpdateManyWithoutTenantNestedInput = {
 export type BookingsCreateWithoutLandLordInput = {
   id?: string
   bookingStatus: $Enums.BookingStatus
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   property: Prisma.PropertyCreateNestedOneWithoutBookingsInput
@@ -544,6 +571,7 @@ export type BookingsUncheckedCreateWithoutLandLordInput = {
   bookingStatus: $Enums.BookingStatus
   propertyId: string
   tenantId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingsInput
@@ -584,6 +612,7 @@ export type BookingsScalarWhereInput = {
   propertyId?: Prisma.StringFilter<"Bookings"> | string
   tenantId?: Prisma.StringFilter<"Bookings"> | string
   landLordId?: Prisma.StringFilter<"Bookings"> | string
+  isDeleted?: Prisma.BoolFilter<"Bookings"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Bookings"> | Date | string
 }
@@ -591,6 +620,7 @@ export type BookingsScalarWhereInput = {
 export type BookingsCreateWithoutPaymentsInput = {
   id?: string
   bookingStatus: $Enums.BookingStatus
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   property: Prisma.PropertyCreateNestedOneWithoutBookingsInput
@@ -604,6 +634,7 @@ export type BookingsUncheckedCreateWithoutPaymentsInput = {
   propertyId: string
   tenantId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -627,6 +658,7 @@ export type BookingsUpdateToOneWithWhereWithoutPaymentsInput = {
 export type BookingsUpdateWithoutPaymentsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   property?: Prisma.PropertyUpdateOneRequiredWithoutBookingsNestedInput
@@ -640,6 +672,7 @@ export type BookingsUncheckedUpdateWithoutPaymentsInput = {
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -647,6 +680,7 @@ export type BookingsUncheckedUpdateWithoutPaymentsInput = {
 export type BookingsCreateWithoutPropertyInput = {
   id?: string
   bookingStatus: $Enums.BookingStatus
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   tenant: Prisma.TenantCreateNestedOneWithoutBookingsInput
@@ -659,6 +693,7 @@ export type BookingsUncheckedCreateWithoutPropertyInput = {
   bookingStatus: $Enums.BookingStatus
   tenantId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingsInput
@@ -693,6 +728,7 @@ export type BookingsUpdateManyWithWhereWithoutPropertyInput = {
 export type BookingsCreateWithoutTenantInput = {
   id?: string
   bookingStatus: $Enums.BookingStatus
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   property: Prisma.PropertyCreateNestedOneWithoutBookingsInput
@@ -705,6 +741,7 @@ export type BookingsUncheckedCreateWithoutTenantInput = {
   bookingStatus: $Enums.BookingStatus
   propertyId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   payments?: Prisma.PaymentUncheckedCreateNestedManyWithoutBookingsInput
@@ -741,6 +778,7 @@ export type BookingsCreateManyLandLordInput = {
   bookingStatus: $Enums.BookingStatus
   propertyId: string
   tenantId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -748,6 +786,7 @@ export type BookingsCreateManyLandLordInput = {
 export type BookingsUpdateWithoutLandLordInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   property?: Prisma.PropertyUpdateOneRequiredWithoutBookingsNestedInput
@@ -760,6 +799,7 @@ export type BookingsUncheckedUpdateWithoutLandLordInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingsNestedInput
@@ -770,6 +810,7 @@ export type BookingsUncheckedUpdateManyWithoutLandLordInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -779,6 +820,7 @@ export type BookingsCreateManyPropertyInput = {
   bookingStatus: $Enums.BookingStatus
   tenantId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -786,6 +828,7 @@ export type BookingsCreateManyPropertyInput = {
 export type BookingsUpdateWithoutPropertyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tenant?: Prisma.TenantUpdateOneRequiredWithoutBookingsNestedInput
@@ -798,6 +841,7 @@ export type BookingsUncheckedUpdateWithoutPropertyInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingsNestedInput
@@ -808,6 +852,7 @@ export type BookingsUncheckedUpdateManyWithoutPropertyInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   tenantId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -817,6 +862,7 @@ export type BookingsCreateManyTenantInput = {
   bookingStatus: $Enums.BookingStatus
   propertyId: string
   landLordId: string
+  isDeleted?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -824,6 +870,7 @@ export type BookingsCreateManyTenantInput = {
 export type BookingsUpdateWithoutTenantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   property?: Prisma.PropertyUpdateOneRequiredWithoutBookingsNestedInput
@@ -836,6 +883,7 @@ export type BookingsUncheckedUpdateWithoutTenantInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   payments?: Prisma.PaymentUncheckedUpdateManyWithoutBookingsNestedInput
@@ -846,6 +894,7 @@ export type BookingsUncheckedUpdateManyWithoutTenantInput = {
   bookingStatus?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   propertyId?: Prisma.StringFieldUpdateOperationsInput | string
   landLordId?: Prisma.StringFieldUpdateOperationsInput | string
+  isDeleted?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -887,6 +936,7 @@ export type BookingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   propertyId?: boolean
   tenantId?: boolean
   landLordId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
@@ -902,6 +952,7 @@ export type BookingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exte
   propertyId?: boolean
   tenantId?: boolean
   landLordId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
@@ -915,6 +966,7 @@ export type BookingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exte
   propertyId?: boolean
   tenantId?: boolean
   landLordId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
@@ -928,11 +980,12 @@ export type BookingsSelectScalar = {
   propertyId?: boolean
   tenantId?: boolean
   landLordId?: boolean
+  isDeleted?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BookingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingStatus" | "propertyId" | "tenantId" | "landLordId" | "createdAt" | "updatedAt", ExtArgs["result"]["bookings"]>
+export type BookingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "bookingStatus" | "propertyId" | "tenantId" | "landLordId" | "isDeleted" | "createdAt" | "updatedAt", ExtArgs["result"]["bookings"]>
 export type BookingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   property?: boolean | Prisma.PropertyDefaultArgs<ExtArgs>
   tenant?: boolean | Prisma.TenantDefaultArgs<ExtArgs>
@@ -965,6 +1018,7 @@ export type $BookingsPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     propertyId: string
     tenantId: string
     landLordId: string
+    isDeleted: boolean
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["bookings"]>
@@ -1399,6 +1453,7 @@ export interface BookingsFieldRefs {
   readonly propertyId: Prisma.FieldRef<"Bookings", 'String'>
   readonly tenantId: Prisma.FieldRef<"Bookings", 'String'>
   readonly landLordId: Prisma.FieldRef<"Bookings", 'String'>
+  readonly isDeleted: Prisma.FieldRef<"Bookings", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Bookings", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Bookings", 'DateTime'>
 }
